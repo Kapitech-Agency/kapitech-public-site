@@ -545,16 +545,16 @@ export const About = () => {
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {team.slice(1).map((member, index) => {
               const focusEn = [
-                'Project delivery & operations',
+                'Technical Architecture, Engineering Standards, System Scalability',
                 'Creative direction & brand systems',
-                'Growth, marketing & partnerships',
-                'Project coordination & team execution'
+                'Project Timelines, Client Communications, Cross-Functional Coordination',
+                'Talent Acquisition, Team Culture, Organizational Development'
               ][index];
               const focusId = [
-                'Delivery proyek & operasional',
+                'Arsitektur Teknis, Standar Rekayasa, Skalabilitas Sistem',
                 'Arahan kreatif & sistem brand',
-                'Growth, marketing & partnership',
-                'Koordinasi proyek & eksekusi tim'
+                'Jadwal Proyek, Komunikasi Klien, Koordinasi Lintas Tim',
+                'Rekrutmen Talenta, Budaya Tim, Pengembangan Organisasi'
               ][index];
 
               return (
