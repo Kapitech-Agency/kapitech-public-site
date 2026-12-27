@@ -222,7 +222,7 @@ export const About = () => {
     },
     {
       name: "Reynaldo Fransiskus Anakotta",
-      role: "Co-Founder & Project Manager",
+      role: "Chief Techology Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/3.png",
       bio: "Directs agile project management, sprint delivery, and operational workflows ensuring on-time release."
     },
@@ -234,13 +234,13 @@ export const About = () => {
     },
     {
       name: "Ibrahim M.I",
-      role: "Chief Marketing Officer",
+      role: "Project Executive",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/5.png",
       bio: "Spearheads marketing strategy, client acquisition, brand storytelling, and strategic partnerships."
     },
     {
       name: "Akell Ahmed",
-      role: "Associate Project Manager",
+      role: "Chief People Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/4.png",
       bio: "Coordinates project communications, milestone checklists, and cross-functional team execution."
     }
@@ -255,7 +255,7 @@ export const About = () => {
     },
     {
       name: "Reynaldo Fransiskus Anakotta",
-      role: "Co-Founder & Project Manager",
+      role: "Chief Technology Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/3.png",
       bio: "Mengawasi manajemen proyek agile, eksekusi sprint, dan ketepatan jadwal rilis produk."
     },
@@ -267,13 +267,13 @@ export const About = () => {
     },
     {
       name: "Ibrahim M.I",
-      role: "Chief Marketing Officer",
+      role: "Project Executive",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/5.png",
       bio: "Memimpin strategi pemasaran, akuisisi klien, narasi brand, dan kemitraan strategis global."
     },
     {
       name: "Akell Ahmed",
-      role: "Associate Project Manager",
+      role: "Chief People Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/4.png",
       bio: "Mengoordinasikan komunikasi proyek, checklist milestone, dan kolaborasi eksekusi tim."
     }
