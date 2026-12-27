@@ -224,7 +224,7 @@ export const About = () => {
       name: "Reynaldo Fransiskus Anakotta",
       role: "Chief Techology Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/3.png",
-      bio: "Directs agile project management, sprint delivery, and operational workflows ensuring on-time release."
+      bio: "Leads technical architecture, engineering standards, and system scalability to ensure reliable product delivery."
     },
     {
       name: "Hendri Hassan",
@@ -236,13 +236,13 @@ export const About = () => {
       name: "Ibrahim M.I",
       role: "Project Executive",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/5.png",
-      bio: "Spearheads marketing strategy, client acquisition, brand storytelling, and strategic partnerships."
+      bio: "Manages project timelines, client communications, and cross-functional coordination to ensure smooth delivery."
     },
     {
       name: "Akell Ahmed",
       role: "Chief People Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/4.png",
-      bio: "Coordinates project communications, milestone checklists, and cross-functional team execution."
+      bio: "Leads talent acquisition, team culture, and organizational development to support agency growth."
     }
   ];
 
@@ -257,7 +257,7 @@ export const About = () => {
       name: "Reynaldo Fransiskus Anakotta",
       role: "Chief Technology Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/3.png",
-      bio: "Mengawasi manajemen proyek agile, eksekusi sprint, dan ketepatan jadwal rilis produk."
+      bio: "Memimpin arsitektur teknis, standar rekayasa, dan skalabilitas sistem untuk memastikan keandalan rilis produk."
     },
     {
       name: "Hendri Hassan",
@@ -269,13 +269,13 @@ export const About = () => {
       name: "Ibrahim M.I",
       role: "Project Executive",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/5.png",
-      bio: "Memimpin strategi pemasaran, akuisisi klien, narasi brand, dan kemitraan strategis global."
+      bio: "Mengelola jadwal proyek, komunikasi klien, dan koordinasi lintas tim untuk memastikan kelancaran penyelesaian proyek."
     },
     {
       name: "Akell Ahmed",
       role: "Chief People Officer",
       image: "https://raw.githubusercontent.com/Kapitech-Agency/Kapitech-Agency.github.io/main/public/4.png",
-      bio: "Mengoordinasikan komunikasi proyek, checklist milestone, dan kolaborasi eksekusi tim."
+      bio: "Memimpin rekrutmen talenta, budaya tim, dan pengembangan organisasi untuk mendukung pertumbuhan agensi."
     }
   ];
 
