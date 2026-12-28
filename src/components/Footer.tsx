@@ -232,7 +232,7 @@ export const Footer = () => {
           {/* Col 2: Branding & Design (2 cols) */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-mono uppercase tracking-wider text-brand-red-text mb-5 font-semibold">
-              Branding & Design
+              {language === 'id' ? 'Identitas Brand & Desain' : 'Branding & Design'}
             </h4>
             <ul className="space-y-2.5 text-xs">
               {[...brandingServices.slice(0, 3), ...designServices.slice(0, 3)].map((srv) => (
@@ -251,7 +251,7 @@ export const Footer = () => {
           {/* Col 3: Development & Solutions (2 cols) */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-mono uppercase tracking-wider text-brand-red-text mb-5 font-semibold">
-              Development & Solutions
+              {language === 'id' ? 'Pengembangan & Solusi' : 'Development & Solutions'}
             </h4>
             <ul className="space-y-2.5 text-xs">
               {devServices.map((srv) => (
@@ -280,7 +280,7 @@ export const Footer = () => {
                 { name: t('nav.careers'), href: '/careers' },
                 { name: t('nav.contact'), href: '/contact' },
                 { name: 'FAQ', href: '/faq' },
-                { name: 'Search', href: '/search' }
+                { name: language === 'id' ? 'Cari' : 'Search', href: '/search' }
               ].map((item) => (
                 <li key={item.name}>
                   <Link 
@@ -424,14 +424,6 @@ export const Footer = () => {
         <div className="pt-6 border-t border-dark-subtle flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-text-body">
           <p className="text-center sm:text-left">© 2021-{currentYear} Kapitech. {language === 'id' ? 'Beroperasi di bawah naungan PT Kapitech Digital Indonesia.' : 'Operating under PT Kapitech Digital Indonesia.'} {t('footer.rights')}</p>
           <div className="flex shrink-0 items-center gap-4 sm:gap-6">
-            <a
-              href="https://ams.kapitech.id/"
-              className="text-[#6F7783] hover:text-text-body transition-colors text-[11px] font-mono"
-              title="Kapitech Internal Admin Portal"
-              rel="noreferrer"
-            >
-              <span>Admin Portal</span>
-            </a>
             <button 
               onClick={scrollToTop} 
               id="footer-back-to-top"

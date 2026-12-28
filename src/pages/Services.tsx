@@ -26,7 +26,7 @@ import {
   Briefcase,
   ChevronRight
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../lib/LanguageContext';
 import { fetchServerCmsServices, getCmsServices } from '../lib/cmsStore';
 
@@ -90,7 +90,9 @@ export const Services = () => {
   const [selectedService, setSelectedService] = useState<ServiceDetail | StrategicSolution | null>(null);
   const lastServiceTriggerRef = useRef<HTMLElement | null>(null);
   const serviceModalCloseRef = useRef<HTMLButtonElement | null>(null);
-  const [activeCategory, setActiveCategory] = useState<'All' | 'Branding' | 'Design' | 'Development'>('All');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeCategory = (['Branding', 'Design', 'Development'] as const)
+    .find((category) => category === searchParams.get('category')) || 'All';
   const [cmsServices, setCmsServices] = useState(() => getCmsServices());
 
   useEffect(() => {
@@ -727,7 +729,12 @@ export const Services = () => {
   }, [activeCategory, resolvedAllServices]);
 
   const handleCategoryChange = (category: 'All' | 'Branding' | 'Design' | 'Development') => {
-    setActiveCategory(category);
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (category === 'All') next.delete('category');
+      else next.set('category', category);
+      return next;
+    }, { preventScrollReset: true });
 
     window.requestAnimationFrame(() => {
       document.getElementById('services-catalog-grid')?.scrollIntoView({

@@ -202,7 +202,7 @@ export const Navbar = () => {
 
   const desktopNavItemClass = (active: boolean) =>
     cn(
-      "group relative inline-flex items-center h-9 px-2.5 rounded-full text-[9.5px] font-semibold uppercase tracking-[0.14em] leading-none border transition-[background-color,border-color,color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C0E]",
+      "group relative inline-flex items-center h-9 px-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.06em] leading-none border transition-[background-color,border-color,color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C0E]",
       active
         ? "text-brand-red-text border-white/[0.08] bg-brand-red/[0.08] backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(220, 20, 60,0.08),0_6px_18px_rgba(0,0,0,0.08)]"
         : "text-text-body border-transparent bg-transparent hover:text-white hover:border-white/[0.08] hover:bg-white/[0.035] hover:backdrop-blur-xl hover:backdrop-saturate-150"
@@ -242,7 +242,7 @@ export const Navbar = () => {
       >
         <div
           className={cn(
-            "relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 flex xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] min-h-[48px] shrink-0 items-center",
+            "relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 flex xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-4 min-h-[48px] shrink-0 items-center",
           )}
         >
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group py-1 shrink-0 xl:justify-self-start" aria-label="Kapitech Agency Home">
@@ -252,7 +252,7 @@ export const Navbar = () => {
               className="h-6 sm:h-[22px] md:h-6 w-auto max-h-7 object-contain transition-opacity duration-300 group-hover:opacity-90 shrink-0 select-none"
             />
             {/* Hidden strictly on mobile view to maximize space and preserve top-tier minimal aesthetics */}
-            <span className="hidden xl:inline font-display font-bold text-[15px] sm:text-base md:text-[17px] tracking-[-0.02em] text-white group-hover:text-brand-red-text transition-colors whitespace-nowrap">
+            <span className="hidden 2xl:inline font-display font-bold text-[15px] sm:text-base md:text-[17px] tracking-[-0.02em] text-white group-hover:text-brand-red-text transition-colors whitespace-nowrap">
               Kapitech Agency
             </span>
           </Link>
@@ -366,7 +366,7 @@ export const Navbar = () => {
             {/* Start Project CTA */}
             <Link
               to="/contact#project-inquiry-form"
-              className="group relative isolate inline-flex items-center gap-2 h-10 px-4 rounded-full border border-white/[0.1] bg-dark-base/34 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-dark-base/28 text-[#F3F4F6] text-[10px] font-bold uppercase tracking-[0.12em] transition-[background-color,border-color,color,box-shadow] duration-500 ease-out shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_24px_rgba(0,0,0,0.1)] hover:border-brand-red/50 hover:bg-brand-red/72 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.13),0_10px_28px_rgba(220, 20, 60,0.16)]"
+              className="group relative isolate inline-flex items-center gap-2 h-10 px-4 rounded-full border border-white/[0.1] bg-dark-base/34 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-dark-base/28 text-[#F3F4F6] text-xs font-bold uppercase tracking-[0.06em] transition-[background-color,border-color,color,box-shadow] duration-500 ease-out shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_24px_rgba(0,0,0,0.1)] hover:border-brand-red/50 hover:bg-brand-red/72 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.13),0_10px_28px_rgba(220, 20, 60,0.16)]"
               data-cursor-label="Start"
             >
 
@@ -388,7 +388,7 @@ export const Navbar = () => {
                 aria-pressed={language === 'en'}
                 aria-label="Switch to English"
                 className={cn(
-                  "inline-flex h-8 min-w-[40px] items-center justify-center gap-1.5 rounded-full px-2 text-[9px] font-mono font-bold tracking-[0.12em] transition-[background-color,color,box-shadow] duration-200 cursor-pointer",
+                  "inline-flex h-8 min-w-[40px] items-center justify-center gap-1.5 rounded-full px-2 text-[11px] font-mono font-bold tracking-[0.08em] transition-[background-color,color,box-shadow] duration-200 cursor-pointer",
                   language === 'en'
                     ? "bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]"
                     : "text-text-body hover:text-white hover:bg-white/[0.035]"
@@ -409,7 +409,7 @@ export const Navbar = () => {
                 aria-pressed={language === 'id'}
                 aria-label="Switch to Indonesian"
                 className={cn(
-                  "inline-flex h-8 min-w-[42px] items-center justify-center gap-1.5 rounded-full px-2.5 text-[9px] font-mono font-bold tracking-[0.12em] transition-[background-color,color,box-shadow] duration-200 cursor-pointer",
+                  "inline-flex h-8 min-w-[42px] items-center justify-center gap-1.5 rounded-full px-2.5 text-[11px] font-mono font-bold tracking-[0.08em] transition-[background-color,color,box-shadow] duration-200 cursor-pointer",
                   language === 'id'
                     ? "bg-white/[0.09] text-white shadow-[inset_0_1px 0_rgba(255,255,255,0.07)]"
                     : "text-text-body hover:text-white hover:bg-white/[0.035]"
@@ -439,7 +439,7 @@ export const Navbar = () => {
                 aria-pressed={language === 'en'}
                 aria-label="Switch to English"
                 className={cn(
-                  "min-w-[42px] min-h-[38px] rounded-full px-3 text-[10px] font-mono font-bold tracking-[0.1em] transition-[background-color,color,box-shadow] duration-200 flex items-center justify-center gap-1.5 cursor-pointer",
+                  "min-w-[42px] min-h-[38px] rounded-full px-3 text-[11px] font-mono font-bold tracking-[0.08em] transition-[background-color,color,box-shadow] duration-200 flex items-center justify-center gap-1.5 cursor-pointer",
                   language === 'en'
                     ? "bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]"
                     : "text-text-body hover:bg-white/[0.035] hover:text-white"
@@ -459,7 +459,7 @@ export const Navbar = () => {
                 aria-pressed={language === 'id'}
                 aria-label="Ganti ke Bahasa Indonesia"
                 className={cn(
-                  "min-w-[42px] min-h-[38px] rounded-full px-3 text-[10px] font-mono font-bold tracking-[0.1em] transition-[background-color,color,box-shadow] duration-200 flex items-center justify-center gap-1.5 cursor-pointer",
+                  "min-w-[42px] min-h-[38px] rounded-full px-3 text-[11px] font-mono font-bold tracking-[0.08em] transition-[background-color,color,box-shadow] duration-200 flex items-center justify-center gap-1.5 cursor-pointer",
                   language === 'id'
                     ? "bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]"
                     : "text-text-body hover:bg-white/[0.035] hover:text-white"
@@ -525,7 +525,7 @@ export const Navbar = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 pb-3 border-b border-dark-subtle text-xs font-mono tracking-widest text-brand-red-text uppercase font-semibold">
                     <Sparkles className="w-3.5 h-3.5 text-brand-red-text" />
-                    <span>SOLUTIONS</span>
+                    <span>{language === 'id' ? 'SOLUSI' : 'SOLUTIONS'}</span>
                   </div>
                   <div className="space-y-3">
                     {solutions.map((item) => (
@@ -551,7 +551,7 @@ export const Navbar = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 pb-3 border-b border-dark-subtle text-xs font-mono tracking-widest text-brand-red-text uppercase font-semibold">
                     <Palette className="w-3.5 h-3.5 text-brand-red-text" />
-                    <span>BRANDING</span>
+                    <span>{language === 'id' ? 'IDENTITAS BRAND' : 'BRANDING'}</span>
                   </div>
                   <div className="space-y-3">
                     {branding.map((item) => (
@@ -577,7 +577,7 @@ export const Navbar = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 pb-3 border-b border-dark-subtle text-xs font-mono tracking-widest text-brand-red-text uppercase font-semibold">
                     <Layers className="w-3.5 h-3.5 text-brand-red-text" />
-                    <span>DESIGN</span>
+                    <span>{language === 'id' ? 'DESAIN' : 'DESIGN'}</span>
                   </div>
                   <div className="space-y-3">
                     {design.map((item) => (
@@ -603,7 +603,7 @@ export const Navbar = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 pb-3 border-b border-dark-subtle text-xs font-mono tracking-widest text-brand-red-text uppercase font-semibold">
                     <Code2 className="w-3.5 h-3.5 text-brand-red-text" />
-                    <span>DEVELOPMENT</span>
+                    <span>{language === 'id' ? 'PENGEMBANGAN' : 'DEVELOPMENT'}</span>
                   </div>
                   <div className="space-y-3">
                     {development.map((item) => (
@@ -791,10 +791,10 @@ export const Navbar = () => {
                           >
                             <div className="mt-2 space-y-4 rounded-xl bg-white/[0.018] px-4 py-4">
                               {[
-                                { label: 'SOLUTIONS', items: solutions, base: '/solutions/' },
-                                { label: 'BRANDING', items: branding, base: '/services/' },
-                                { label: 'DESIGN', items: design, base: '/services/' },
-                                { label: 'DEVELOPMENT', items: development, base: '/services/' }
+                                { label: language === 'id' ? 'SOLUSI' : 'SOLUTIONS', items: solutions, base: '/solutions/' },
+                                { label: language === 'id' ? 'IDENTITAS BRAND' : 'BRANDING', items: branding, base: '/services/' },
+                                { label: language === 'id' ? 'DESAIN' : 'DESIGN', items: design, base: '/services/' },
+                                { label: language === 'id' ? 'PENGEMBANGAN' : 'DEVELOPMENT', items: development, base: '/services/' }
                               ].map((group) => (
                                 <div key={group.label}>
                                   <div className="mb-2 text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-brand-red-text">

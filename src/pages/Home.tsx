@@ -255,7 +255,7 @@ export const Home = () => {
   return (
     <div className="kapi-page-bg min-h-screen text-white selection:bg-brand-red selection:text-white">
       {/* Hero Section */}
-      <section className="kapi-page-hero relative sm:min-h-[90vh] flex flex-col justify-center px-4 sm:px-6 md:px-12 pt-24 pb-12 sm:py-32 md:py-36 overflow-hidden">
+      <section className="kapi-page-hero relative sm:min-h-[90vh] flex flex-col justify-center px-4 sm:px-6 md:px-12 pt-24 pb-12 sm:py-24 md:pt-28 md:pb-16 overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-auto" aria-hidden="true">
           <PatternWaves
             preset="silk"
@@ -292,7 +292,7 @@ export const Home = () => {
               </span>
             </div>
             
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[5.25rem] xl:text-[6rem] font-display font-bold leading-[1.03] tracking-[-0.045em] max-w-4xl mb-5 sm:mb-8 text-white">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem] font-display font-bold leading-[1.03] tracking-[-0.045em] max-w-4xl mb-5 sm:mb-8 text-white">
               {language === 'id' ? (
                 <>Ide kreatif dan teknologi untuk <span className="text-brand-red">mengembangkan bisnis</span> Anda.</>
               ) : (
@@ -680,7 +680,7 @@ export const Home = () => {
                       {categoryMeta.action}
                     </span>
                     <Link
-                      to={services[0] ? '/services/' + services[0].slug : '/services'}
+                      to={'/services?category=' + category + '#services-catalog-grid'}
                       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.09] bg-white/[0.025] text-[#A7ACB5] transition-colors duration-300 hover:bg-white/[0.07] hover:text-white"
                       aria-label={categoryMeta.action}
                     >

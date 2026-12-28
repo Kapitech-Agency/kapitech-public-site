@@ -104,13 +104,8 @@ RewriteRule ^ - [L]
 RewriteCond %{REQUEST_FILENAME}/index.html -f
 RewriteRule ^(.+?)/?$ /$1/index.html [L]
 
-# Insight detail routes are CMS-backed and may not have a physical prerendered
-# directory when an article is published after the latest static build.
-# Route them explicitly to the SPA entry before the generic fallback.
-RewriteCond %{REQUEST_URI} ^/insights/[^/]+/?$
-RewriteRule ^ /index.html [L]
-
-# CMS-backed Work details and the legacy contact redirect use React Router.
-RewriteRule ^(work/[^/]+|book-a-call)/?$ /index.html [L]
+# Published detail routes are served from their prerendered directories above.
+# New CMS routes become directly accessible with the next deployment.
+RewriteRule ^book-a-call/?$ /contact#project-inquiry-form [R=302,L,NE]
 
 RewriteRule ^ - [R=404,L]

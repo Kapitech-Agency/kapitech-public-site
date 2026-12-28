@@ -246,8 +246,10 @@ const server = createServer(async (req, res) => {
     }
 
     const pathname = new URL(req.url, 'http://localhost').pathname;
-    if (/^\/(?:insights\/[^/]+|work\/[^/]+|book-a-call)\/?$/.test(pathname)) {
-      await sendFile(req, res, join(distDir, 'index.html'));
+    if (/^\/book-a-call\/?$/.test(pathname)) {
+      res.statusCode = 302;
+      res.setHeader('Location', '/contact' + requestUrl.search + '#project-inquiry-form');
+      res.end();
       return;
     }
 

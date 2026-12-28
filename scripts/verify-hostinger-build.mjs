@@ -185,11 +185,17 @@ const sitemap = await readFile(join(distDir, 'sitemap.xml'), 'utf8');
 if (sitemap.includes('/services/mobile-app-design')) {
   throw new Error('[deploy-check] retired mobile app service must not appear in sitemap.xml');
 }
-if (!htaccess.includes('RewriteCond %{REQUEST_URI} ^/insights/')) {
-  throw new Error('[deploy-check] dist/.htaccess is missing the explicit Insight detail fallback');
+if (!htaccess.includes('RewriteRule ^$ /index.html [L]')) {
+  throw new Error('[deploy-check] homepage must remain reachable before the 404 fallback');
 }
-if (!htaccess.includes('RewriteRule ^ /index.html [L]')) {
-  throw new Error('[deploy-check] dist/.htaccess is missing the React Router fallback');
+if (!htaccess.includes('RewriteCond %{REQUEST_FILENAME}/index.html -f')) {
+  throw new Error('[deploy-check] published detail routes must serve their prerendered entry');
+}
+if (!htaccess.includes('RewriteRule ^ - [R=404,L]')) {
+  throw new Error('[deploy-check] unknown routes must return HTTP 404');
+}
+if (htaccess.includes('RewriteRule ^ /index.html [L]')) {
+  throw new Error('[deploy-check] a blanket SPA fallback would turn unknown detail routes into soft 404s');
 }
 
 const insightAssertions = [
