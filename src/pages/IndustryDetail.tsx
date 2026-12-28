@@ -1,5 +1,6 @@
+import industryAliases from '../data/industryLegacyRoutes.json';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   ArrowDown,
@@ -62,7 +63,7 @@ const getResolvedIndustry = (
 
 const solutionIcons = [Sparkles, Workflow, Layers3, ShieldCheck];
 
-export const IndustryDetail = () => {
+const IndustryDetailContent = () => {
   const { slug = '' } = useParams();
   const { language } = useLanguage();
   const [cmsProjects, setCmsProjects] = useState<ProjectItem[]>(() => getCmsProjects());
@@ -663,6 +664,18 @@ export const IndustryDetail = () => {
       </div>
     </div>
   );
+};
+
+
+
+export const IndustryDetail = () => {
+  const { slug = '' } = useParams();
+  const location = useLocation();
+  const canonicalSlug = (industryAliases as Record<string, string>)[slug];
+  if (canonicalSlug) {
+    return <Navigate to={'/industries/' + canonicalSlug + location.search + location.hash} replace />;
+  }
+  return <IndustryDetailContent />;
 };
 
 export default IndustryDetail;

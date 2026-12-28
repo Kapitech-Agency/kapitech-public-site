@@ -5,6 +5,8 @@ import { fetchPublishedInsightSummaries } from './insightApi.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const manifest = JSON.parse(await readFile(join(root, 'src/data/seoRoutes.json'), 'utf8'));
+const industryAliases = JSON.parse(await readFile(join(root, 'src/data/industryLegacyRoutes.json'), 'utf8'));
+const canonicalIndustries = new Set(manifest.routes.filter((route) => route.kind === 'industry').map((route) => route.path.split('/').pop()));
 const distSitemap = join(root, 'dist', 'sitemap.xml');
 
 const escapeXml = (value) => String(value)
@@ -108,8 +110,12 @@ for (const project of cmsProjects) {
   const loc = manifest.siteUrl + '/work/' + encodeURIComponent(projectSlug);
   urls.set(loc, { loc, lastmod: project.updatedAt || project.createdAt || undefined });
   if (project.industry) {
-    const industryLoc = manifest.siteUrl + '/industries/' + encodeURIComponent(slugify(project.industry));
-    urls.set(industryLoc, { loc: industryLoc, lastmod: undefined });
+    const slug = slugify(project.industry);
+    const canonicalSlug = industryAliases[slug] || slug;
+    if (canonicalIndustries.has(canonicalSlug)) {
+      const industryLoc = manifest.siteUrl + '/industries/' + encodeURIComponent(canonicalSlug);
+      urls.set(industryLoc, { loc: industryLoc, lastmod: undefined });
+    }
   }
 }
 

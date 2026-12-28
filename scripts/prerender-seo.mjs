@@ -16,6 +16,7 @@ import { splitInsightBlocks } from '../src/lib/insightArticlePresentation.mjs';
 import { resolveInsightVisualFallback, resolveInsightVisualUrl } from '../src/lib/insightVisuals.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const industryAliases = JSON.parse(await readFile(join(root, 'src/data/industryLegacyRoutes.json'), 'utf8'));
 const distDir = join(root, 'dist');
 const template = await readFile(join(distDir, 'index.html'), 'utf8');
 const manifest = JSON.parse(await readFile(join(root, 'src/data/seoRoutes.json'), 'utf8'));
@@ -650,7 +651,7 @@ for (const route of manifest.routes) {
   html = setMeta(html, 'name', 'description', route.description);
   const industrySlug = route.path.split('/').filter(Boolean).pop() || '';
   const routeHasPublishedWork = route.kind !== 'industry' || publishedCmsProjects.some((project) =>
-    slugify(project.industry).includes(slugify(industrySlug))
+    (industryAliases[slugify(project.industry)] || slugify(project.industry)) === industrySlug
   );
   html = setMeta(html, 'name', 'robots', route.kind === 'industry' && !routeHasPublishedWork ? 'noindex, follow' : route.robots);
   html = setMeta(html, 'property', 'og:type', 'website');

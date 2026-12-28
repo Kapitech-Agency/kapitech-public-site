@@ -7,6 +7,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)));
+const industryAliases = JSON.parse(await readFile(join(root, 'src/data/industryLegacyRoutes.json'), 'utf8'));
 const distDir = resolve(join(root, 'dist'));
 const parsedPort = Number(process.env.PORT || 3000);
 const port = Number.isInteger(parsedPort) && parsedPort > 0 ? parsedPort : 3000;
@@ -202,6 +203,16 @@ const server = createServer(async (req, res) => {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
       res.end(buildState === 'ready' ? 'ok' : 'starting');
       if (buildState !== 'ready') startBackgroundBuild();
+      return;
+    }
+
+    const requestUrl = new URL(req.url, 'http://localhost');
+    const legacyIndustry = /^\/industries\/([^/]+)\/?$/.exec(requestUrl.pathname);
+    const canonicalIndustry = legacyIndustry && industryAliases[legacyIndustry[1]];
+    if (canonicalIndustry) {
+      res.statusCode = 301;
+      res.setHeader('Location', '/industries/' + canonicalIndustry + requestUrl.search);
+      res.end();
       return;
     }
 
