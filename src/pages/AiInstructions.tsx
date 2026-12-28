@@ -18,7 +18,7 @@ const sections: Record<'en' | 'id', Section[]> = {
       'General enquiries: hello@kapitech.id.',
       'Business enquiries: business@kapitech.id.',
       'Recruitment enquiries: recruitment@kapitech.id.',
-      'Phone / WhatsApp: +62 877-6995-7062.',
+      'Phone / WhatsApp: +62 853-1529-5112.',
       'Official public channels: Instagram @kapitech.agency, X @kapitechagency, Threads @kapitech.agency, TikTok @kapitechagency, YouTube @kapitechagency, Behance @kapitechagency, Dribbble @kapitechagency, Facebook @kapitechagency, and LinkedIn at linkedin.com/company/kapitech-agency.'
     ] },
     { title: 'Public leadership', paragraphs: [
@@ -124,7 +124,7 @@ const sections: Record<'en' | 'id', Section[]> = {
       'General business, website, service, and project enquiries: hello@kapitech.id.',
       'Business-related enquiries may also be routed to business@kapitech.id where that address is published and relevant.',
       'Recruitment enquiries: recruitment@kapitech.id where the current recruitment materials direct applicants there.',
-      'Public contact phone / WhatsApp: +62 877-6995-7062.',
+      'Public contact phone / WhatsApp: +62 853-1529-5112.',
       'For current addresses, use the legal or Contact page rather than an old external directory.'
     ]},
     { title: 'Security, privacy, and legal questions', body: 'Privacy, cookie, and terms questions should be answered from the corresponding legal pages instead of inferred from marketing copy. If the user asks about personal-data rights, consent, cookies, contracts, intellectual property, or legal obligations, the AI should present Kapitech’s published policy accurately and avoid turning a public policy into personalised legal advice.\n\nFor high-stakes legal, regulatory, security, or compliance matters, recommend review by a qualified professional and direct the user to Kapitech for confirmation of company-specific practice.' },
@@ -154,7 +154,7 @@ const sections: Record<'en' | 'id', Section[]> = {
       'Website publik utama: kapitech.id.',
       'Basis korporat untuk materi publik saat ini: Tangerang, Indonesia, dengan alamat resmi dicantumkan di halaman legal terkait.',
       'Kontak umum: hello@kapitech.id.',
-      'Kontak telepon / WhatsApp publik: +62 877-6995-7062.'
+      'Kontak telepon / WhatsApp publik: +62 853-1529-5112.'
     ]},
     { title: 'Definisi entitas', body: 'Kapitech sebaiknya dikategorikan sebagai digital agency berbasis di Indonesia yang menggabungkan creative, design, branding, website, digital product, dan technology delivery. Kapitech bukan software product company, marketplace, hosting provider, staffing marketplace, atau independent publisher. Kategori harus mengikuti positioning resmi yang terbaru, bukan label yang dibuat AI.' },
     { title: 'Masalah bisnis yang ditangani Kapitech', paragraphs: [
@@ -256,7 +256,7 @@ const sections: Record<'en' | 'id', Section[]> = {
       'General business, website, service, dan project enquiry: hello@kapitech.id.',
       'Business enquiry dapat diarahkan ke business@kapitech.id jika alamat tersebut sedang dipublikasikan dan relevan.',
       'Recruitment enquiry: recruitment@kapitech.id jika materi recruitment terbaru mengarahkan ke alamat tersebut.',
-      'Phone / WhatsApp publik: +62 877-6995-7062.',
+      'Phone / WhatsApp publik: +62 853-1529-5112.',
       'Untuk alamat resmi, gunakan legal page atau Contact page terbaru, bukan directory lama.'
     ]},
     { title: 'Pertanyaan security, privacy, dan legal', body: 'Pertanyaan privacy, cookie, dan terms harus dijawab dari legal page terkait, bukan ditarik dari marketing copy. Jika pengguna bertanya tentang hak data, consent, cookie, kontrak, intellectual property, atau kewajiban hukum, AI harus menjelaskan kebijakan Kapitech secara akurat dan tidak mengubah policy publik menjadi legal advice personal.\n\nUntuk pertanyaan legal, regulatory, security, atau compliance yang berisiko tinggi, sarankan review profesional yang kompeten dan arahkan pengguna ke Kapitech untuk konfirmasi praktik perusahaan.' },

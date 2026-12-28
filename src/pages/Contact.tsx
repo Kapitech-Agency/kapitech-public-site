@@ -1145,10 +1145,10 @@ export const Contact = () => {
                       </a>
 
                       <a
-                        href="https://wa.me/6287769957062"
+                        href="https://wa.me/6285315295112"
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={language === 'id' ? 'Hubungi Kapitech lewat WhatsApp: +62 877-6995-7062' : 'Contact Kapitech on WhatsApp: +62 877-6995-7062'}
+                        aria-label={language === 'id' ? 'Hubungi Kapitech lewat WhatsApp: +62 853-1529-5112' : 'Contact Kapitech on WhatsApp: +62 853-1529-5112'}
                         className="group flex min-w-0 items-center gap-3.5 rounded-2xl border border-white/[0.085] bg-white/[0.018] px-4 py-3.5 transition-colors duration-300 hover:border-white/[0.16] hover:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 sm:px-4"
                       >
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.045] text-[#A7ACB5] transition-colors duration-300 group-hover:bg-white/[0.07] group-hover:text-white">
@@ -1159,7 +1159,7 @@ export const Contact = () => {
                           <span className="mt-1 block text-[11px] leading-[1.6] text-text-body">
                             {language === 'id' ? 'Untuk pertanyaan singkat atau komunikasi langsung dengan tim kami.' : 'For quick questions or a direct conversation with our team.'}
                           </span>
-                          <span className="mt-1.5 block text-xs font-medium leading-relaxed text-[#D4D7DE] transition-colors group-hover:text-white">+62 877-6995-7062</span>
+                          <span className="mt-1.5 block text-xs font-medium leading-relaxed text-[#D4D7DE] transition-colors group-hover:text-white">+62 853-1529-5112</span>
                         </span>
                         <ArrowUpRight size={15} aria-hidden="true" className="shrink-0 text-[#727985] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                       </a>

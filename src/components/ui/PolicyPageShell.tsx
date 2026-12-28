@@ -27,7 +27,7 @@ const DEFAULT_RELATED_LINKS: PolicyRelatedLink[] = [
 
 const DEFAULT_CONTACT = {
   email: 'hello@kapitech.id',
-  phone: '+62 877-6995-7062',
+  phone: '+62 853-1529-5112',
   address: 'Linea Residence, Block G No. 5, Jl. Melati Loka, Paku Jaya, Serpong Utara, Kota Tangerang Selatan, Banten 15220, Indonesia'
 };
 

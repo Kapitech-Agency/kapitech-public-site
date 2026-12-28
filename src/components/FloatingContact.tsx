@@ -93,7 +93,7 @@ export const FloatingContact = () => {
     {
       icon: <Phone size={18} />,
       label: language === 'id' ? 'WhatsApp Langsung' : 'Direct WhatsApp',
-      href: 'https://wa.me/6287769957062?text=Halo%20Kapitech%20Agency,%20saya%20ingin%20konsultasi%20proyek.',
+      href: 'https://wa.me/6285315295112?text=Halo%20Kapitech%20Agency,%20saya%20ingin%20konsultasi%20proyek.',
       color: 'bg-emerald-600',
       isExternal: true
     },

@@ -1001,13 +1001,13 @@ export const Navbar = () => {
                   {/* Quick Contact & Footer */}
                   <div className="mt-5 border-t border-white/[0.07] pt-5 space-y-3">
                     <a
-                      href="https://wa.me/6287769957062?text=Halo%20Kapitech%20Agency,%20saya%20ingin%20konsultasi%20proyek."
+                      href="https://wa.me/6285315295112?text=Halo%20Kapitech%20Agency,%20saya%20ingin%20konsultasi%20proyek."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 text-sm text-white transition-colors hover:bg-white/[0.045] active:bg-white/[0.06]"
                     >
                       <Phone size={15} className="text-brand-red-text shrink-0" />
-                      <span className="truncate">+62 877-6995-7062 (WhatsApp)</span>
+                      <span className="truncate">+62 853-1529-5112 (WhatsApp)</span>
                     </a>
                     <a
                       href="mailto:hello@kapitech.id"

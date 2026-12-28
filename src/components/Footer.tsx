@@ -378,8 +378,8 @@ export const Footer = () => {
                 <div className="min-w-0">
                   <span className="block font-mono text-[10px] leading-tight text-text-body/70">{t('footer.phone')}</span>
                   <div className="mt-0.5 flex flex-col items-start text-[11px] font-medium">
-                    <a href="tel:+6287769957062" className="inline-flex min-h-6 items-center text-white transition-colors hover:text-brand-red-text">+62 877-6995-7062</a>
-                    <a href="https://wa.me/6287769957062" className="inline-flex min-h-6 items-center gap-1 text-text-body transition-colors hover:text-brand-red-text">
+                    <a href="tel:+6285315295112" className="inline-flex min-h-6 items-center text-white transition-colors hover:text-brand-red-text">+62 853-1529-5112</a>
+                    <a href="https://wa.me/6285315295112" className="inline-flex min-h-6 items-center gap-1 text-text-body transition-colors hover:text-brand-red-text">
                       WhatsApp <ArrowUpRight size={11} aria-hidden="true" />
                     </a>
                   </div>
