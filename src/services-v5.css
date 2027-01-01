@@ -221,3 +221,11 @@
  html:is([data-route^="/services/"],[data-route^="/solutions/"]) main .service-hero-v7 .wrap>.section-code{margin-top:16px}
  .cms-service-detail{padding-top:40px}
 }
+
+/* Small iPhone widths: the typographic service plate must obey its column,
+   rather than transferring its minimum height through the aspect ratio. */
+@media(max-width:359px){
+ html[data-route="/services"] .service-catalog-v7 .service-detail-panel>.service-detail-visual.cms-service-visual{
+  width:100%;min-width:0;max-width:100%;aspect-ratio:auto;min-height:220px
+ }
+}

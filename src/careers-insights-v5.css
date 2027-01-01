@@ -663,3 +663,20 @@ main .ci-reading-figure .ci-figure-expand:focus-visible{
   outline:none!important;box-shadow:inset 0 0 0 1px #d5d9dc!important;border-color:#d5d9dc!important
  }
 }
+
+/* Long CMS promo labels must retain their complete text at the smallest
+   supported phone width, rather than force a wider page or clip the wave. */
+@media(max-width:359px){
+ .ci-root .ci-reading-main .ci-reading-promo > :is(.primary,.outline){
+  width:100%;min-width:0;max-width:100%;gap:8px;padding-left:12px;
+  white-space:normal;line-height:1.3
+ }
+ .ci-root .ci-reading-promo .cta-editorial .cta-label-window{
+  flex:1 1 auto;min-width:0;height:auto;line-height:1.3;overflow:visible
+ }
+ .ci-root .ci-reading-promo .cta-editorial .cta-label-original{
+  position:static;width:auto;height:auto;clip-path:none;overflow:visible;
+  white-space:normal;overflow-wrap:anywhere
+ }
+ .ci-root .ci-reading-promo .cta-editorial .cta-wave{display:none}
+}
