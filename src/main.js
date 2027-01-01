@@ -28,7 +28,8 @@ async function boot(){
     document.querySelector('meta[name="robots"]')?.setAttribute('content','noindex,nofollow');
     app.innerHTML='<main class="maintenance-v11" role="status"><span class="section-code">KAPITECH / MAINTENANCE</span><h1>We’re working on the site.</h1><p>Kapitech is performing maintenance. Please check back shortly.</p><p>Website Kapitech sedang dalam pemeliharaan.</p></main>';return;
   }
-  if(cfg?.defaultLanguage==='id'||cfg?.defaultLanguage==='en')document.documentElement.dataset.cmsDefaultLanguage=cfg.defaultLanguage;
+  // English is intentionally the public site's entry language; explicit ID
+  // choices are handled by the same-tab language switcher.
   await workPromise;
   if(path==='/')mountHome();else await mountPage();
   if(isProductionRelease){

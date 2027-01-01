@@ -6,7 +6,24 @@ import {mountSoftScroll} from './scroll-v7.js';
 import {isProductionRelease} from './cms-api.js';
 export const prefersReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const logo='<img src="/brand/kapitech-white.png" alt="" class="brand-symbol"><span>KAPITECH<sup>®</sup></span>';
-export const locale=()=>{if(document.documentElement.dataset.languageMounted==='true')return document.documentElement.lang==='id'?'id':'en';try{const saved=localStorage.getItem('kapitech_lang')||localStorage.getItem('kapitech-preview-language');if(saved==='id'||saved==='en')return saved}catch{}return document.documentElement.dataset.cmsDefaultLanguage==='id'?'id':'en'};
+const languageKey=isProductionRelease?'kapitech_lang':'kapitech-preview-language';
+let initialLanguage;
+// English is the primary language for every new visit and reload. Only a
+// deliberate same-tab language choice carries between internal page links.
+export const locale=()=>{
+ if(document.documentElement.dataset.languageMounted==='true')return document.documentElement.lang==='id'?'id':'en';
+ if(initialLanguage)return initialLanguage;
+ initialLanguage='en';
+ try{
+  const navigation=performance.getEntriesByType('navigation')[0]?.type;
+  const internal=!!document.referrer&&new URL(document.referrer).origin===location.origin;
+  if(internal&&navigation!=='reload'&&sessionStorage.getItem(languageKey)==='id')initialLanguage='id';
+  sessionStorage.setItem(languageKey,initialLanguage);
+  localStorage.removeItem(languageKey); // retire only the obsolete persistent language preference
+ }catch{}
+ document.documentElement.lang=initialLanguage;
+ return initialLanguage;
+};
 export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const tr=(en,id)=>'<span data-en="'+esc(en)+'" data-id="'+esc(id)+'">'+esc(en)+'</span>';
 export const pill=(label,href,id=label,mode='primary',arrow='→')=>'<a class="'+mode+' cta-motion" href="'+esc(href)+'">'+tr(label,id)+'<span class="arrow" aria-hidden="true" data-arrow="'+esc(arrow)+'">'+arrow+'</span></a>';
@@ -32,7 +49,7 @@ export function translateStatic(l){document.documentElement.lang=l;document.quer
 export function mountCommon({onLanguage=translateStatic,initialDark=false}={}){
  const header=document.querySelector('#header'),menu=document.querySelector('#menu');
  document.documentElement.dataset.languageMounted='true';
- document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;try{localStorage.setItem(isProductionRelease?'kapitech_lang':'kapitech-preview-language',l)}catch{}document.documentElement.lang=l;onLanguage(l);document.dispatchEvent(new Event('kapitech:language'))}));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;try{sessionStorage.setItem(languageKey,l)}catch{}document.documentElement.lang=l;onLanguage(l);document.dispatchEvent(new Event('kapitech:language'))}));
  const navPhone=matchMedia('(max-width:767px)'),navCompact=matchMedia('(max-width:1000px)');
  const isMenuOpen=()=>menu?.getAttribute('aria-expanded')==='true';
  const menuLabel=open=>document.documentElement.lang==='id'?(open?'Tutup navigasi':'Buka navigasi'):(open?'Close navigation':'Open navigation');

@@ -1799,7 +1799,7 @@
         },
         {
           "title": "Language and functional preference storage",
-          "body": "Kapitech may use local storage such as “kapitech_lang” to remember the selected website language. This is functional rather than behavioural advertising storage. Its purpose is to provide a consistent user experience when you return to or navigate around the site.\n\nClearing this value does not prevent you from visiting the website, but the language preference may return to its default state until you select a language again."
+          "body": "Kapitech may use session storage such as “kapitech_lang” to carry a language choice between internal pages in the same tab. This is functional rather than behavioural advertising storage. English is the default language for a new visit or reload.\n\nClearing this value does not prevent you from visiting the website; you can select a different language again at any time."
         },
         {
           "title": "Optional analytics",
@@ -1857,10 +1857,10 @@
               [
                 "kapitech_lang",
                 "Kapitech website",
-                "Local storage",
-                "Remember the selected website language.",
+                "Session storage",
+                "Carry a language choice between internal pages in the same tab.",
                 "Language preference",
-                "Until cleared or replaced",
+                "New visit, reload, or tab closure",
                 "First party",
                 "Necessary"
               ],
@@ -2057,7 +2057,7 @@
         },
         {
           "title": "Storage bahasa dan preferensi fungsional",
-          "body": "Kapitech dapat menggunakan local storage seperti “kapitech_lang” untuk mengingat bahasa website yang dipilih. Storage ini bersifat fungsional, bukan behavioural advertising. Tujuannya adalah memberikan pengalaman yang konsisten ketika Anda kembali atau berpindah halaman.\n\nMenghapus nilai ini tidak membuat website tidak dapat digunakan, tetapi preferensi bahasa dapat kembali ke default sampai Anda memilih bahasa lagi."
+          "body": "Kapitech dapat menggunakan session storage seperti “kapitech_lang” untuk mempertahankan pilihan bahasa saat berpindah halaman internal di tab yang sama. Storage ini bersifat fungsional, bukan behavioural advertising. Bahasa Inggris adalah bahasa utama saat kunjungan baru atau memuat ulang halaman.\n\nMenghapus nilai ini tidak membuat website tidak dapat digunakan; Anda dapat memilih bahasa lain kembali kapan saja."
         },
         {
           "title": "Analytics opsional",
@@ -2105,10 +2105,10 @@
               [
                 "kapitech_lang",
                 "Website Kapitech",
-                "Local storage",
-                "Menyimpan pilihan bahasa website.",
+                "Session storage",
+                "Mempertahankan pilihan bahasa saat berpindah halaman internal dalam tab yang sama.",
                 "Preferensi bahasa",
-                "Sampai dihapus atau diganti",
+                "Kunjungan baru, muat ulang, atau tab ditutup",
                 "First party",
                 "Necessary"
               ],
