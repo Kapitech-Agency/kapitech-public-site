@@ -6,8 +6,9 @@ export function mountCinema(container){
  const video=container.querySelector('video');
  if(!video)return {dispose(){}};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const desktopHero=container.id==='hero-model'&&!matchMedia('(max-width:900px)').matches;
- let visible=false,disposed=false,failed=false,posterPainted=false,sourceAttached=false;
+ const handset=matchMedia('(max-width:900px)');
+ const desktopHero=container.id==='hero-model'&&!handset.matches;
+ let visible=false,disposed=false,failed=false,posterPainted=false,sourceAttached=false,blocked=false,playPending=false;
  const section=container.closest('.hero-stage,.contact-stage');
  const control=section?.querySelector('[data-cinema-toggle]');
  const poster=video.getAttribute('poster')||'/cinema-v7/poster.webp';
@@ -22,26 +23,53 @@ export function mountCinema(container){
  video.muted=true;video.defaultMuted=true;video.playsInline=true;
  video.autoplay=false;video.loop=true;
  container.dataset.render='autoplay-loop';
- function sync(){
-  if(disposed)return;
+ function syncControl(){
   const userPaused=document.documentElement.dataset.cinemaPaused==='true';
   const still=reduced.matches||failed;
+  const showPlay=userPaused||(handset.matches&&blocked);
+  if(handset.matches)container.classList.toggle('cinema-awaiting-play',blocked&&!userPaused&&visible&&!still);
   container.classList.toggle('cinema-static',still);
   if(control){
    control.hidden=still;
-   control.setAttribute('aria-pressed',String(userPaused));
-   control.setAttribute('aria-label',document.documentElement.lang==='id'?(userPaused?'Putar animasi latar':'Jeda animasi latar'):(userPaused?'Play background motion':'Pause background motion'));
-   control.querySelector('.motion-control-icon').textContent=userPaused?'▶':'Ⅱ';
+   control.setAttribute('aria-pressed',String(showPlay));
+   control.setAttribute('aria-label',document.documentElement.lang==='id'?(showPlay?'Putar animasi latar':'Jeda animasi latar'):(showPlay?'Play background motion':'Pause background motion'));
+   control.querySelector('.motion-control-icon').textContent=showPlay?'▶':'Ⅱ';
    const t=control.querySelector('.motion-control-text');
-   if(t){t.dataset.en=userPaused?'Play motion':'Pause motion';t.dataset.id=userPaused?'Putar gerakan':'Jeda gerakan';t.textContent=document.documentElement.lang==='id'?t.dataset.id:t.dataset.en;}
+   if(t){t.dataset.en=showPlay?'Play motion':'Pause motion';t.dataset.id=showPlay?'Putar gerakan':'Jeda gerakan';t.textContent=document.documentElement.lang==='id'?t.dataset.id:t.dataset.en;}
   }
-  if(still||userPaused||!visible||document.hidden||(!posterPainted&&!desktopHero)){video.pause();return;}
+ }
+ function sync(){
+  if(disposed)return;
+  syncControl();
+  const userPaused=document.documentElement.dataset.cinemaPaused==='true';
+  const still=reduced.matches||failed;
+  if(still||userPaused||!visible||document.hidden||(!posterPainted&&!desktopHero)){
+   if(handset.matches)video.autoplay=false;
+   video.pause();return;
+  }
+  // iOS Safari supports native muted inline autoplay; leave it enabled
+  // only while the film is visible, retaining the offscreen bandwidth gate.
+  if(handset.matches){
+   video.setAttribute('muted','');video.setAttribute('playsinline','');
+   video.autoplay=true;
+  }
   if(!sourceAttached){
    const source=matchMedia('(max-width:900px)').matches&&video.dataset.mobileSrc?video.dataset.mobileSrc:video.dataset.src;
    if(source){video.src=source;video.load();}
    sourceAttached=true;
   }
-  video.play().catch(()=>{if(!disposed&&!document.hidden&&visible)container.classList.add('cinema-awaiting-play')});
+  if(!handset.matches){
+   video.play().catch(()=>{if(!disposed&&!document.hidden&&visible)container.classList.add('cinema-awaiting-play')});
+   return;
+  }
+  if(playPending)return;
+  playPending=true;
+  video.play().then(()=>{playPending=false;blocked=false;syncControl()}).catch(()=>{
+   playPending=false;
+   if(!disposed&&!document.hidden&&visible&&document.documentElement.dataset.cinemaPaused!=='true'){
+    blocked=true;container.classList.add('cinema-awaiting-play');syncControl();
+   }
+  });
  }
  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
   visible=entries.some(e=>e.isIntersecting);
@@ -55,16 +83,25 @@ export function mountCinema(container){
  if(typeof staticFrame.decode==="function")staticFrame.decode().catch(()=>{}).then(markPainted);
  else if(staticFrame.complete)markPainted();else{staticFrame.addEventListener("load",markPainted,{once:true});staticFrame.addEventListener("error",markPainted,{once:true});}
  function ready(){container.classList.add('cinema-loaded');container.classList.remove('cinema-awaiting-play')}
+ function playing(){blocked=false;ready();syncControl()}
  function unavailable(){failed=true;container.dataset.videoError='true';sync()}
- video.addEventListener('playing',ready);video.addEventListener('loadeddata',ready);
+ video.addEventListener('playing',playing);video.addEventListener('loadeddata',()=>{if(!handset.matches||!video.paused)ready()});
  video.addEventListener('error',unavailable);
  video.querySelector('source')?.addEventListener('error',unavailable);
  reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
- function toggle(){document.documentElement.dataset.cinemaPaused=String(document.documentElement.dataset.cinemaPaused!=='true');document.dispatchEvent(new Event('kapitech:cinema-toggle'));}
+ function toggle(){
+  // A first tap on the Play affordance retries the actual film directly
+  // inside the Safari trusted gesture, rather than toggling it to Pause.
+  if(handset.matches&&blocked){
+   blocked=false;playPending=false;document.documentElement.dataset.cinemaPaused='false';sync();return;
+  }
+  document.documentElement.dataset.cinemaPaused=String(document.documentElement.dataset.cinemaPaused!=='true');
+  document.dispatchEvent(new Event('kapitech:cinema-toggle'));
+ }
  control?.addEventListener('click',toggle);document.addEventListener('kapitech:cinema-toggle',sync);document.addEventListener('kapitech:language',sync);
  // Retry only on the next deliberate interaction if a browser has blocked
  // autoplay despite the muted/playsinline flags.
- function retry(){if(container.classList.contains('cinema-awaiting-play'))sync()}
+ function retry(){if(container.classList.contains('cinema-awaiting-play')&&visible&&!handset.matches)sync()}
  document.addEventListener('pointerdown',retry,{once:true,passive:true});
  sync();
  return {dispose(){disposed=true;observer?.disconnect();window.removeEventListener("scroll",checkVisibility);window.removeEventListener("resize",checkVisibility);video.pause();reduced.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);document.removeEventListener('pointerdown',retry);document.removeEventListener('kapitech:cinema-toggle',sync);document.removeEventListener('kapitech:language',sync);control?.removeEventListener('click',toggle);staticFrame.remove();}};

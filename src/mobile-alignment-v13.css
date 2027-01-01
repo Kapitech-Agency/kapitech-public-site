@@ -1,0 +1,208 @@
+/* Mobile visual refinement after reviewing the compiled 390px pages.
+   Deliberately limited to phone layout; desktop layout and motion are unchanged. */
+@media (max-width:767px){
+  /* A shared 8px rhythm: don't double the space at adjacent same-tone sections. */
+  .home-v5 :is(.manifesto,.routes,.expertise-track) .section-kicker,
+  html[data-route] main :is(.agency-journey,.agency-leadership,.studio-capabilities,.contact-directory,.contact-faq-v7,.ways-out) .section-kicker{
+    gap:12px;
+  }
+
+  /* Home: compact long editorial statements and keep related sections together. */
+  .home-v5 .manifesto h2.reveal-heading,
+  .home-v5 .principles .reveal-heading{
+    font-size:clamp(32px,8.5vw,38px);line-height:1.12;letter-spacing:-.045em;
+  }
+  .home-v5 .why-grid{margin-top:24px;gap:12px}
+  .home-v5 .why-grid>p{padding-bottom:8px}
+  .home-v5 .why-grid>div{padding-top:12px}
+  .home-v5 .client-logos-v7{padding-bottom:40px!important}
+  .home-v5 .client-logos-v7+.work-track{padding-top:40px!important}
+  .home-v5 .client-logos-intro{margin:20px 0 18px;gap:10px}
+  .home-v5 .client-logo-grid{gap:4px 12px}
+  .home-v5 .client-logo-cell{min-height:clamp(80px,21vw,94px);padding:10px 4px}
+  .home-v5 .client-logo-note{margin-top:12px}
+  .home-v5 .work-top{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 12px;
+    margin-bottom:20px;justify-items:stretch;
+  }
+  .home-v5 .work-top>div:first-child{min-width:0}
+  .home-v5 .work-top h2{margin:8px 0 0;font-size:clamp(31px,8.2vw,38px);white-space:normal}
+  .home-v5 .work-top>#all-work{align-self:end;justify-self:end;min-height:44px;padding-inline:10px 5px;gap:5px;font-size:12px}
+  .home-v5 .work-top>#all-work .arrow{width:27px;height:27px}
+  .home-v5 .work-grid{gap:20px}
+  .home-v5 .work-foot{margin-top:4px;gap:4px 8px}
+  .home-v5 .work-foot .image-steps{gap:6px}
+  .home-v5 .work-info dl{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.62fr);gap:8px}
+  .home-v5 .work-info dl>div{min-width:0}
+  .home-v5 .route-card,.home-v5 .service-card{padding:20px;gap:0}
+  .home-v5 .route-card h3,.home-v5 .service-card h3{margin:12px 0 8px}
+  .home-v5 .route-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:16px}
+  .home-v5 .route-actions .primary{min-height:44px;min-width:0;padding-left:10px;justify-content:space-between}
+  .home-v5 .route-select{padding-inline:2px;white-space:nowrap;min-height:44px}
+  .home-v5 .service-card .service-icon{margin:0 0 4px;border-radius:12px}
+  .home-v5 .service-card>p{margin:0 0 12px}
+  .home-v5 .service-card .section-code{margin-top:4px}
+  .home-v5 .principles{margin-top:48px;padding-top:24px}
+  .home-v5 .principle-grid{gap:12px;margin-top:24px}
+
+  /* Work: consistent heading/control axis and aligned archive row thumbnails,
+     title, category and arrow. Metadata stays on a deliberate single reading row. */
+  html[data-route="/work"] main .work-v8-home-parity{padding-bottom:40px!important}
+  html[data-route="/work"] main .work-v5-archive{padding-top:40px!important}
+  html[data-route="/work"] main .work-v8-home-parity .work-top{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 12px;margin-bottom:20px;
+  }
+  html[data-route="/work"] main .work-v8-home-parity .work-top h2{
+    margin:8px 0 0;font-size:clamp(31px,8.2vw,38px);white-space:normal;
+  }
+  html[data-route="/work"] main .work-v8-home-parity .work-top>#all-work{justify-self:end;align-self:end;min-height:44px}
+  html[data-route="/work"] main .work-v8-home-parity .work-info dl{
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.62fr);gap:8px;
+  }
+  html[data-route="/work"] main .work-v8-home-parity .work-info dl>div{min-width:0}
+  html[data-route="/work"] main .work-v8-home-parity .work-info dt{font-size:10px}
+  html[data-route="/work"] main .work-v8-home-parity .work-info dd{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+  .work-v5-archive .archive-toolbar{gap:12px;margin-bottom:20px}
+  .work-v5-archive .filter-pills{gap:6px}
+  .work-v5-archive .view-list .archive-row{
+    grid-template-columns:84px minmax(0,1fr) 44px;
+    grid-template-rows:auto auto;column-gap:10px;row-gap:5px;
+    min-height:98px;padding:12px 0;
+  }
+  .work-v5-archive .view-list .archive-thumb{align-self:start;aspect-ratio:5/4;width:100%;min-height:0}
+  .work-v5-archive .view-list .archive-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .work-v5-archive .view-list .archive-project{align-self:start;min-width:0}
+  .work-v5-archive .view-list .archive-project h3{font-size:17px;line-height:1.22;letter-spacing:-.02em;overflow-wrap:break-word}
+  .work-v5-archive .view-list .archive-project>span{margin-top:4px;line-height:1.4}
+  .work-v5-archive .view-list .archive-category{align-self:start;font-size:12px;line-height:1.4}
+
+  /* Services: avoid the stacked 48+48px inter-panel void. Keep section
+     illustration, heading, specs and CTA tied to the same baseline. */
+  html[data-route="/services"] main .service-catalog-v7{padding-top:40px!important;padding-bottom:48px!important}
+  html[data-route="/services"] main .service-catalog-v7 .service-detail-panel{padding-bottom:28px;margin-bottom:28px}
+  html[data-route="/services"] main .service-catalog-v7 .service-detail-panel:last-child{padding-bottom:0;margin-bottom:0}
+  .service-catalog-v7 .service-detail-content{padding-top:18px}
+  .service-catalog-v7 .capability-specs{gap:18px;margin-top:20px;padding-top:16px}
+  .service-catalog-v7 .service-deliverables ul{margin-top:8px;gap:2px}
+  .service-catalog-v7 .capability-context{padding-top:16px}
+  .service-catalog-v7 .capability-project{
+    margin-top:12px;padding:14px 0;grid-template-columns:minmax(0,1fr) 44px;gap:6px 10px;
+  }
+  .service-catalog-v7 .capability-project>span:nth-child(2){margin:0;overflow-wrap:break-word}
+  .service-catalog-v7 .capability-action{margin-top:18px}
+  .service-catalog-v7 .capability-action>a{min-height:48px}
+  .industries-v5 .industry-row summary{grid-template-columns:20px minmax(0,1fr) 44px;gap:8px;padding-inline:14px}
+  .industries-v5 .industry-row summary h3{overflow-wrap:break-word}
+
+  /* Same closing CTA geometry across Work, Services and Agency. */
+  html[data-route] main .ways-out .ways-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  html[data-route] main .ways-out .way-card{
+    min-height:0;padding:20px;gap:10px;border-radius:18px;
+  }
+  html[data-route] main .ways-out .way-card h3{
+    font-size:clamp(25px,6.8vw,30px);line-height:1.13;margin:0;padding-right:43px;
+  }
+  html[data-route] main .ways-out .way-card p{
+    font-size:16px;line-height:1.5;margin:0;padding-right:46px;
+  }
+  html[data-route] main .ways-out .way-card .round{width:44px;height:44px;right:16px;bottom:16px}
+
+  /* Agency: preserve the legible leadership/composition from the approved
+     mobile redesign, and restore the complete map dissolve depth. */
+  html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"]) main .agency-office.agency-office-v7{
+    padding-bottom:var(--office-dissolve)!important;
+  }
+  html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"]) main .agency-office-v7+.ways-out{
+    padding-top:40px!important;
+  }
+  .agency-team-grid .agency-executive{gap:5px 12px}
+  .agency-team-grid .agency-team-bio{padding-right:0;font-size:14px;line-height:1.48}
+  .agency-team-grid .agency-team-label{padding-bottom:8px}
+  .studio-pairs article .outline{align-self:flex-start;max-width:100%}
+
+  /* Careers and Insights: one editorial stack: heading, supporting paragraph,
+     CTA links, metadata. Display contents retains the original logical DOM. */
+  main .ci-root .ci-hero-grid{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "lead" "actions" "meta";
+    align-items:start;gap:18px;padding:24px 0 28px;
+  }
+  main .ci-root .ci-hero-grid>div:first-child,main .ci-root .ci-hero-grid>.ci-hero-side{display:contents}
+  main .ci-root .ci-hero-grid .page-title{grid-area:title;font-size:clamp(40px,10.5vw,48px);margin:0;line-height:1.04;text-wrap:normal;letter-spacing:-.05em}
+  main .ci-root .ci-hero-grid .ci-hero-side>p{grid-area:lead;margin:0;font-size:16px;line-height:1.55;max-width:none}
+  main .ci-root .ci-hero-grid .ci-hero-actions{grid-area:actions;margin:0;gap:8px;max-width:none}
+  main .ci-root .ci-hero-grid .ci-hero-meta{grid-area:meta;margin:8px 0 0;gap:16px}
+  main .ci-root .ci-hero-meta>div{padding-top:12px;gap:4px}
+  main .ci-root .ci-hero-meta>div strong{font-size:40px}
+  main .ci-root .ci-section-head{gap:10px;margin:24px 0}
+  main .ci-root .ci-section-head h2{margin:0}
+  main .ci-root .ci-section-head>p{margin:0}
+  .ci-root .ci-job-toolbar,.ci-root .ci-library-toolbar{gap:12px;margin:20px 0}
+  .ci-root .ci-job-head{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 0}
+  .ci-root .ci-job-head>.ci-number{display:block;grid-column:1;line-height:1.4;margin:0}
+  .ci-root .ci-job-main{grid-column:1;min-width:0}
+  .ci-root .ci-job-main>.ci-kicker{margin:0;font-size:11px}
+  .ci-root .ci-job-main h3{font-size:clamp(26px,7.2vw,32px);line-height:1.14;margin:6px 0 10px;overflow-wrap:break-word}
+  .ci-root .ci-job-main p{margin:0}
+  .ci-root .ci-job-tags{margin-top:12px;gap:6px}
+  .ci-root .ci-job-actions{margin-top:8px;grid-template-columns:48px minmax(0,1fr);gap:8px}
+  .ci-root .ci-job-actions .ci-circle{width:48px;height:48px}
+  .ci-root .ci-network-grid,.ci-root .ci-culture-grid{margin-top:20px;gap:12px}
+  .ci-root .ci-network-card,.ci-root .ci-culture-card{padding:20px;gap:16px}
+  .ci-root .ci-network-card h3{font-size:30px}
+  .ci-root .ci-partner-programme{margin-top:20px;gap:12px}
+  .ci-root .ci-capability-layout{gap:12px}
+  .ci-root .ci-feature{margin:18px 0 28px}
+  .ci-root .ci-feature-text{padding:18px;gap:12px}
+  .ci-root .ci-feature-text h2{font-size:clamp(28px,7.3vw,32px);line-height:1.12}
+  .ci-root .ci-results-head{margin:20px 0;padding-bottom:12px;gap:8px}
+  .ci-root .ci-empty{padding:26px 18px;min-height:0;font-size:15px;line-height:1.55;gap:12px}
+  .ci-root .ci-contact-cta-grid{margin-top:20px;gap:16px}
+
+  /* Contact: make adjacent, similar-color sections feel intentional rather
+     than two independent 64px gaps stacked on top of one another. */
+  html[data-route="/contact"] main .contact-page{padding-bottom:40px!important}
+  html[data-route="/contact"] main .contact-directory{padding-block:40px!important}
+  html[data-route="/contact"] main .contact-office{padding-block:40px!important}
+  html[data-route="/contact"] main .contact-faq-v7{padding-block:40px 64px!important}
+  .contact-form-card{gap:20px}
+  .contact-directory .contact-directory-grid{gap:10px}
+  .contact-directory .contact-channel{gap:12px;padding:18px}
+  .contact-directory .contact-channel-address{padding-top:10px}
+  .contact-faq-list .industry-row summary{padding:14px;min-height:68px}
+  .contact-faq-list .industry-row summary h3{line-height:1.35}
+
+  /* Footer: one aligned compact rhythm, with link hit areas unchanged. */
+  .site-footer-v7 .footer-v6-shell{padding-top:48px}
+  .site-footer-v7 .footer-v6-top{gap:20px;padding-bottom:28px}
+  .site-footer-v7 .footer-v6-follow{gap:18px}
+  .site-footer-v7 .footer-v6-grid{gap:22px 16px;padding-block:28px}
+  .site-footer-v7 .footer-v6-grid>div{gap:4px}
+  .site-footer-v7 .footer-email-list{gap:6px}
+  .site-footer-v7 .footer-email-list>div{gap:0}
+  .site-footer-v7 .footer-office-col,.site-footer-v7 .footer-nav-col,.site-footer-v7 .footer-services-col{padding-top:20px}
+  .site-footer-v7 .footer-v6-grid .section-code{margin-bottom:4px}
+  .site-footer-v7 .footer-contact-actions{gap:8px}
+  .site-footer-v7 .footer-contact-actions>a{min-height:48px;flex-basis:0;min-width:0}
+  .site-footer-v7 .footer-recognition{gap:18px;padding:24px 0 28px}
+  .site-footer-v7 .footer-badges{gap:12px}
+  .site-footer-v7 .footer-v7-bottom{gap:14px;padding-top:20px}
+  .site-footer-v7 .footer-v7-bottom>.footer-copyright-block{padding-top:16px}
+}
+@media(max-width:389px){
+ .home-v5 .work-top,html[data-route="/work"] main .work-v8-home-parity .work-top{
+   grid-template-columns:minmax(0,1fr) auto;gap:8px;
+ }
+ .home-v5 .work-top h2,html[data-route="/work"] main .work-v8-home-parity .work-top h2{
+   font-size:clamp(27px,7.7vw,34px);
+ }
+ .home-v5 .work-top>#all-work,html[data-route="/work"] main .work-v8-home-parity .work-top>#all-work{
+   font-size:11px;min-width:0;max-width:145px;padding-inline:8px 5px;
+ }
+ .home-v5 .route-actions{flex-wrap:wrap}
+ .work-v5-archive .view-list .archive-row{grid-template-columns:76px minmax(0,1fr) 44px;column-gap:8px}
+ .site-footer-v7 .footer-contact-actions>a{font-size:12px;padding-inline:11px 6px}
+}
+@media(max-width:767px){
+ .work-v5-archive .archive-art-unavailable{display:grid;place-items:center;width:100%;height:100%;min-height:55px;padding:5px;text-align:center;color:#555a60;font-size:9px;line-height:1.25;letter-spacing:.025em;background:linear-gradient(145deg,#eff1f2,#e1e4e6)}
+ .work-v5-archive .view-grid .archive-art-unavailable{min-height:110px;font-size:12px}
+}

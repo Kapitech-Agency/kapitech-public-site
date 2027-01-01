@@ -1,0 +1,43 @@
+/* Touch-native motion: masking, color, and fixed-position arrow rotation.
+   No scroll hijacking, no layout movement, no custom hover requirement. */
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+ @keyframes kapi-mobile-enter{from{opacity:.34;clip-path:inset(0 -2px 12% -2px round 0)}to{opacity:1;clip-path:inset(-2px -2px -2px -2px)}}
+ @keyframes kapi-mobile-text{from{opacity:.18;clip-path:inset(0 -5px 65% -5px)}to{opacity:1;clip-path:inset(-5px -5px -8px -5px)}}
+ .mobile-entered{animation:kapi-mobile-enter .72s cubic-bezier(.18,.72,.25,1) both}
+ .mobile-entered:is(h2,h3){animation-name:kapi-mobile-text}
+ .mobile-entered:is(.gallery-stack,.footer-v6-top,.footer-recognition,.contact-form-card,.work-info){animation-name:kapi-mobile-fade}
+ @keyframes kapi-mobile-fade{from{opacity:.32}to{opacity:1}}
+ .editorial-title.editorial-visible{animation:kapi-mobile-text .85s cubic-bezier(.18,.72,.25,1) both}
+ .editorial-title.editorial-visible>.hero-line,.editorial-title.editorial-visible.page-title>span,.editorial-title.editorial-visible.paired-heading>span{animation:kapi-mobile-text .85s cubic-bezier(.18,.72,.25,1) both}
+ .editorial-title.editorial-visible>:nth-child(2){animation-delay:135ms}
+ /* Opening the menu reveals the index in order, with its geometry fixed. */
+ #header.menu-open #primary-nav>a{animation:kapi-mobile-menu .5s cubic-bezier(.18,.72,.25,1) both}
+ #header.menu-open #primary-nav>a:nth-of-type(2){animation-delay:45ms}
+ #header.menu-open #primary-nav>a:nth-of-type(3){animation-delay:80ms}
+ #header.menu-open #primary-nav>a:nth-of-type(4){animation-delay:115ms}
+ #header.menu-open #primary-nav>a:nth-of-type(5){animation-delay:150ms}
+ #header.menu-open #primary-nav>a:nth-of-type(6){animation-delay:185ms}
+ #header.menu-open #primary-nav>a.nav-wave-ready:not(.mobile-tap-motion) .cta-char-track{
+  animation:kapi-menu-wave .64s cubic-bezier(.16,.72,.25,1) both!important;
+  animation-delay:calc(var(--char-delay) * .55)!important
+ }
+ @keyframes kapi-menu-wave{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+ @keyframes kapi-mobile-menu{from{opacity:.1;clip-path:inset(0 0 70% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+ /* Tap feedback runs through the existing per-grapheme masks. It does not
+    delay link navigation and never translates the CTA's actual box. */
+ .mobile-tap-motion .cta-char-track{animation:kapi-touch-wave .5s cubic-bezier(.2,.7,.25,1) both!important;animation-delay:calc(var(--char-delay) * .4)!important}
+ @keyframes kapi-touch-wave{0%{transform:translateY(0)}65%{transform:translateY(-50%)}100%{transform:translateY(-50%)}}
+ .mobile-tap-motion .cta-can-rotate .cta-icon-glyph{animation:kapi-touch-arrow .46s ease both}
+ @keyframes kapi-touch-arrow{0%{rotate:0deg}65%,100%{rotate:-45deg}}
+ .mobile-tap-motion:is(.round,.industry-arrow){animation:kapi-tap-ink .45s ease}
+ @keyframes kapi-tap-ink{50%{box-shadow:inset 0 0 0 1px currentColor;opacity:.68}}
+ /* A blocked muted autoplay can still play from the visible control.
+    Keep the exact poster stable and give the control a clear play state. */
+ .home-v5 .cinema-scene.cinema-awaiting-play .cinema-video{opacity:0}
+ .home-v5 .cinema-scene.cinema-awaiting-play .cinema-poster{animation:kapi-mobile-film-light 5s ease-in-out infinite alternate}
+ html[data-cinema-paused=true] .home-v5 .cinema-scene .cinema-poster{animation:none}
+ @keyframes kapi-mobile-film-light{from{filter:brightness(.91)}to{filter:brightness(1.08)}}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){
+ .mobile-entered,.mobile-entered *,.mobile-tap-motion,.mobile-tap-motion *{animation:none!important;opacity:1;clip-path:none}
+}

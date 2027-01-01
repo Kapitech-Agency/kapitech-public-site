@@ -156,6 +156,15 @@ function initArchive(){
    const subset=projects.filter(p=>(filter==='All'||p.group===filter)&&(!sectors||sectors.includes(p.slug)));
    const list=$('#archive-list');list.className='archive-list view-'+mode;$('#archive-count').textContent=subset.length;
    list.innerHTML=subset.length?subset.map((p,i)=>'<a class="archive-row" href="'+href(p)+'"><div class="archive-thumb">'+art(p.images[0],p.name,'loading="lazy"')+'</div><span class="archive-number section-code">'+pad(i+1)+'</span><div class="archive-project"><h3>'+tr(p.title,p.titleId||p.title)+'</h3><span>'+esc(p.name)+'</span></div><span class="archive-category">'+tr(p.category,p.categoryId||p.category)+'</span><span class="archive-year section-code">'+esc(p.year)+'</span><span class="round archive-arrow">↗</span></a>').join(''):'<div class="work-v5-archive-empty"><p>'+(cmsProjectsState==='error'?tr('Portfolio is temporarily unavailable. Please try again.','Portofolio sementara tidak tersedia. Silakan coba lagi.'):projects.length?tr('No projects match these filters.','Tidak ada proyek yang cocok dengan filter ini.'):tr('No projects have been published yet.','Belum ada proyek yang dipublikasikan.'))+'</p><button type="button" id="work-v5-reset-filters">'+(cmsProjectsState==='error'?tr('Try again','Coba lagi'):tr('Clear filters','Hapus filter'))+'</button></div>';
+   if(matchMedia('(max-width:767px)').matches){
+    list.querySelectorAll('.archive-thumb').forEach(thumb=>{
+     const fallback=()=>{const box=document.createElement('span');box.className='cms-art-empty archive-art-unavailable';box.textContent=locale()==='id'?'Visual tidak tersedia':'No visual';thumb.replaceChildren(box)};
+     const image=thumb.querySelector('img');
+     if(!image){fallback();return}
+     image.addEventListener('error',fallback,{once:true});
+     if(image.complete&&!image.naturalWidth)fallback();
+    });
+   }
    list.querySelectorAll('[data-en][data-id]').forEach(el=>{el.textContent=el.dataset[locale()]});if(!subset.length){list.querySelector('#work-v5-reset-filters')?.addEventListener('click',()=>{if(cmsProjectsState==='error'){location.reload();return;}filter='All';industry='all';syncSelection();$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter==='All')));archiveRows()});list.querySelectorAll('[data-en][data-id]').forEach(el=>{el.textContent=el.dataset[locale()]})}
  }
  $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));archiveRows()}));

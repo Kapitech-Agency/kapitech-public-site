@@ -1,6 +1,7 @@
 import {contactDetails} from './company-data-v5.js';
 import {socialIcons} from './social-icons.js';
 import {mountEditorialMotion} from './motion-v6.js';
+import {mountMobileMotion} from './mobile-motion-v13.js';
 import {mountSoftScroll} from './scroll-v7.js';
 import {isProductionRelease} from './cms-api.js';
 export const prefersReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,5 +66,5 @@ export function mountCommon({onLanguage=translateStatic,initialDark=false}={}){
  let raf=0;function update(){raf=0;header.classList.toggle('scrolled',scrollY>20);const darkSections=[...document.querySelectorAll('[data-dark-zone]')];if(darkSections.length){const dark=darkSections.some(x=>{let r=x.getBoundingClientRect();return r.top<=header.offsetHeight*.55&&r.bottom>header.offsetHeight*.55});header.classList.toggle('dark',dark)}}
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});update();
  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');obs.unobserve(e.target)}}),{threshold:.10,rootMargin:'0px 0px -4%'});document.querySelectorAll('[data-reveal]').forEach(e=>{if(prefersReduced())e.classList.add('in-view');else obs.observe(e)});
- mountEditorialMotion();mountSoftScroll();const current=locale();document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===current)));
+ mountEditorialMotion();mountMobileMotion();mountSoftScroll();const current=locale();document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===current)));
 }
