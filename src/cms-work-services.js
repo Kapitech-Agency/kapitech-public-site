@@ -23,7 +23,7 @@ const selectionKnown=(x)=>curated[x.id]&&x.images.some(m=>localArt.has(m));
 const categoryTranslations={'UI/UX Design':'Desain UI/UX','Video Production':'Produksi video','2D Animation':'Animasi 2D','Branding & Identity':'Branding & identitas','Motion & Graphic Design':'Motion & desain grafis','Creative Design':'Desain kreatif','3D Visualization':'Visualisasi 3D','Company Profile Website':'Website profil perusahaan','E-Commerce Website':'Website e-commerce','Web Application':'Aplikasi web','ERP / CRM System':'Sistem ERP / CRM','IT Support & Infrastructure':'Dukungan & infrastruktur TI'};
 export function normalizeProjects(rows){
  if(!Array.isArray(rows))return null;
- return array(rows).filter(x=>x.isPublished!==false).flatMap(raw=>{
+ return array(rows).filter(x=>x.isPublished===true).flatMap(raw=>{
    const id=txt(raw.id),title=txt(raw.title)||txt(raw.name),slug=slugify(txt(raw.slug)||id||title);if(!id||!title||!slug)return [];
    const local=curated[id],service=txt(raw.service)||'',pillar=txt(raw.pillar);
    const group=pillar==='Visual Experience'||(pillar!=='Innovation Development'&&creativeServices.has(service))?'Creative':'IT Development';
@@ -44,16 +44,25 @@ export function normalizeServices(rows){
 }
 function extract(payload,key){let v=payload;for(let i=0;i<4;i++){if(Array.isArray(v))return v;if(!v||typeof v!=='object')return null;const col=v[key]??v.items??v.records;if(Array.isArray(col))return col;v=v.data??v.result??v.payload}return null}
 export let cmsProjects=[],cmsServices=[],cmsProjectsState='idle',cmsServicesState='idle';
-let inflight;
-export async function loadCmsWorkServices({force=false}={}){
- if(inflight)return inflight;
- if(!force&&cmsProjectsState==='loaded'&&cmsServicesState==='loaded')return;
- cmsProjectsState=cmsServicesState='loading';
- inflight=Promise.all([
-   cmsGet('/api/cms/projects').then(r=>{const p=r?.success?normalizeProjects(extract(r.data,'projects')):null;cmsProjects=p??[];cmsProjectsState=p===null?'error':'loaded'}).catch(()=>{cmsProjects=[];cmsProjectsState='error'}),
-   cmsGet('/api/cms/services').then(r=>{const s=r?.success?normalizeServices(extract(r.data,'services')):null;cmsServices=s??[];cmsServicesState=s===null?'error':'loaded'}).catch(()=>{cmsServices=[];cmsServicesState='error'}),
- ]).finally(()=>{inflight=null});
- return inflight;
+const inflight=new Map();
+function loadPublication(kind,force){
+ if(inflight.has(kind))return inflight.get(kind);
+ const projects=kind==='projects';
+ const state=projects?cmsProjectsState:cmsServicesState;
+ if(!force&&state==='loaded')return Promise.resolve();
+ if(projects)cmsProjectsState='loading';else cmsServicesState='loading';
+ const settle=data=>{
+  if(projects){cmsProjects=data??[];cmsProjectsState=data===null?'error':'loaded';}
+  else{cmsServices=data??[];cmsServicesState=data===null?'error':'loaded';}
+ };
+ const task=cmsGet('/api/cms/'+kind).then(r=>settle(r?.success?(projects?normalizeProjects:normalizeServices)(extract(r.data,kind)):null)).catch(()=>settle(null)).finally(()=>inflight.delete(kind));
+ inflight.set(kind,task);return task;
+}
+export async function loadCmsWorkServices({force=false,projects=true,services=true}={}){
+ const requests=[];
+ if(projects)requests.push(loadPublication('projects',force));
+ if(services)requests.push(loadPublication('services',force));
+ await Promise.all(requests);
 }
 export const findCmsProject=slug=>cmsProjects.find(p=>p.aliases.includes(slugify(slug)));
 export const findCmsService=slug=>cmsServices.find(s=>s.slug===slugify(slug));

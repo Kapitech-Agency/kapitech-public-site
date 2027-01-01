@@ -57,18 +57,20 @@ const projectCategoriesId=['Produk digital / Aplikasi web','Kreatif / Konten sos
 const available=projects.length;
 const shots=projects.flatMap((p,project)=>p.images.map((name,frame)=>({project,frame,name,alt:p.name+' — original portfolio design '+(frame+1)})));
 const shotIndex=(project,frame)=>shots.findIndex(s=>s.project===project&&s.frame===frame);
-const wrapShot=i=>shots[(i+shots.length)%shots.length];
+const wrapShot=i=>shots[((i%shots.length)+shots.length)%shots.length];
 let visualShot=-1,visualDirection=1;
 // Warm the actual portfolio images, so folder movement never exposes a
 // loading rectangle while the next card travels to the foreground.
 const warmed=shots.map(s=>{const image=new Image();image.decoding='sync';image.src=projectAsset(s.name);image.decode().catch(()=>{});return image});
+if(shots.length<2)track.classList.add('is-single');
+if(shots.length>0&&shots.length<4)track.style.setProperty('--actual-stack-layers',String(shots.length-1));
 function makeCard(shot,depth){
  const card=document.createElement('div');card.className='portfolio-stack-card stack-depth-'+depth;
  card.dataset.shot=String(shotIndex(shot.project,shot.frame));card.dataset.depth=String(depth);
- const art=document.createElement('img');art.src=projectAsset(shot.name);art.alt=depth===0?shot.alt:'';art.decoding='sync';
+ const art=document.createElement('img');art.alt=depth===0?shot.alt:'';art.decoding='sync';art.addEventListener('error',()=>card.classList.add('is-unavailable'),{once:true});art.src=projectAsset(shot.name);
  if(depth===0)art.id='stack-current';else card.setAttribute('aria-hidden','true');
  const tab=document.createElement('span');tab.className='portfolio-folder-tab';tab.textContent=pad(shot.frame+1)+' / '+pad(projects[shot.project].images.length)+'  ·  '+projects[shot.project].name;tab.setAttribute('aria-hidden','true');
- card.append(art,tab);return card;
+ const fallback=document.createElement('span');fallback.className='portfolio-image-error';fallback.dataset.en='Image unavailable';fallback.dataset.id='Gambar tidak tersedia';fallback.textContent=fallback.dataset[locale()];card.append(art,tab,fallback);return card;
 }
 function drawStack(next,direction,animate){
  const stack=$('#gallery-stack');
@@ -83,11 +85,9 @@ function drawStack(next,direction,animate){
  for(const card of existing){if(card!==oldFront)card.remove();}
  // Three unmistakable exposed folders behind the current artwork. Each
  // rear tier is a real subsequent image, not a decorative duplicate.
- const rear=makeCard(wrapShot(next+3*direction),3);
- const far=makeCard(wrapShot(next+2*direction),2);
- const near=makeCard(wrapShot(next+direction),1);
+ const tiers=[];for(let depth=Math.min(3,shots.length-1);depth>=1;depth--)tiers.push(makeCard(wrapShot(next+depth*direction),depth));
  const front=makeCard(wrapShot(next),0);
- stack.append(rear,far,near,front);
+ stack.append(...tiers,front);
  stack.style.setProperty('--stack-direction',String(direction));
  stack.dataset.motion=motion?'folder':'still';
  if(motion){
@@ -97,7 +97,7 @@ function drawStack(next,direction,animate){
   oldFront.className='portfolio-stack-card stack-outgoing';
   oldFront.removeAttribute('data-depth');
   front.classList.add('stack-enter');
-  near.classList.add('stack-promote');far.classList.add('stack-arrive');rear.classList.add('stack-rear-arrive');
+  tiers.forEach(t=>t.classList.add({'1':'stack-promote','2':'stack-arrive','3':'stack-rear-arrive'}[t.dataset.depth]));
   oldFront.addEventListener('animationend',()=>{oldFront.remove();if(stack.dataset.motion==='folder')stack.dataset.motion='still';},{once:true});
  }
  visualShot=next;visualDirection=direction;
@@ -120,16 +120,16 @@ function renderWork(index,frame=0,animate=true,directionHint=0){
  $('#image-steps').innerHTML=p.images.map((x,i)=>'<button class="frame-step" aria-label="'+short('Show image ','Tampilkan gambar ')+(i+1)+'" aria-pressed="'+(i===detailFrame)+'" data-frame="'+i+'"></button>').join('');
  $$('#image-steps [data-frame]').forEach(b=>b.addEventListener('click',()=>{
   const n=Number(b.dataset.frame);renderWork(active,n,true,Math.sign(n-detailFrame));lastScrollFrame=n;
-  if(!mobile.matches&&!reduced.matches){const rg=track.offsetHeight-workStage.offsetHeight;window.scrollTo({top:trackTop()+((active+(n+.3)/p.images.length)/available)*rg,behavior:'instant'});}
+  if(shots.length>1&&!mobile.matches&&!reduced.matches){const rg=track.offsetHeight-workStage.offsetHeight;window.scrollTo({top:trackTop()+((active+(n+.3)/p.images.length)/available)*rg,behavior:'instant'});}
  }));
 }
-function goWork(n){const idx=(n+available)%available;renderWork(idx,0,true,Math.sign(n-active));lastScrollIndex=idx;lastScrollFrame=0;if(!mobile.matches&&!reduced.matches){const range=track.offsetHeight-workStage.offsetHeight;window.scrollTo({top:trackTop()+((idx+.075)/available)*range,behavior:'instant'});}}
-$('#work-next').addEventListener('click',()=>goWork(active+1));$('#work-prev').addEventListener('click',()=>goWork(active-1));let touchStart=null;$('#gallery-stack').addEventListener('touchstart',e=>{touchStart=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});$('#gallery-stack').addEventListener('touchend',e=>{if(!touchStart)return;let x=e.changedTouches[0].clientX-touchStart[0],y=e.changedTouches[0].clientY-touchStart[1];touchStart=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)goWork(active+(x<0?1:-1))},{passive:true});
+function goWork(n){if(available<2)return;const idx=(n+available)%available;renderWork(idx,0,true,Math.sign(n-active));lastScrollIndex=idx;lastScrollFrame=0;if(shots.length>1&&!mobile.matches&&!reduced.matches){const range=track.offsetHeight-workStage.offsetHeight;window.scrollTo({top:trackTop()+((idx+.075)/available)*range,behavior:'instant'});}}
+$('#work-next').disabled=available<2;$('#work-prev').disabled=available<2;$('#work-next').addEventListener('click',()=>goWork(active+1));$('#work-prev').addEventListener('click',()=>goWork(active-1));let touchStart=null;$('#gallery-stack').addEventListener('touchstart',e=>{touchStart=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});$('#gallery-stack').addEventListener('touchend',e=>{if(!touchStart)return;let x=e.changedTouches[0].clientX-touchStart[0],y=e.changedTouches[0].clientY-touchStart[1];touchStart=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5){const delta=x<0?1:-1;if(matchMedia('(max-width:767px)').matches){const next=detailFrame+delta;const inside=next>=0&&next<projects[active].images.length;const nextProject=inside?active:(active+delta+available)%available;const nextFrame=inside?next:delta>0?0:projects[nextProject].images.length-1;renderWork(nextProject,nextFrame,true,delta);lastScrollFrame=nextFrame;lastScrollIndex=nextProject}else goWork(active+delta)}},{passive:true});
 
  let lastScrollIndex=0,lastScrollFrame=0,scheduled=false;
  function updateScroll(){
    scheduled=false;
-   if(mobile.matches||reduced.matches)return;
+   if(mobile.matches||reduced.matches||shots.length<2)return;
    const y=scrollY,top=trackTop(),range=track.offsetHeight-workStage.offsetHeight;
    if(y>=top-6&&y<=top+range+6){const q=Math.max(0,Math.min(.999,(y-top)/Math.max(1,range))),z=q*available,i=Math.min(available-1,Math.floor(z)),f=Math.min(projects[i].images.length-1,Math.floor((z-i)*projects[i].images.length));if(i!==lastScrollIndex||f!==lastScrollFrame){lastScrollIndex=i;lastScrollFrame=f;renderWork(i,f);}}
  }
@@ -156,7 +156,7 @@ function initArchive(){
    const subset=projects.filter(p=>(filter==='All'||p.group===filter)&&(!sectors||sectors.includes(p.slug)));
    const list=$('#archive-list');list.className='archive-list view-'+mode;$('#archive-count').textContent=subset.length;
    list.innerHTML=subset.length?subset.map((p,i)=>'<a class="archive-row" href="'+href(p)+'"><div class="archive-thumb">'+art(p.images[0],p.name,'loading="lazy"')+'</div><span class="archive-number section-code">'+pad(i+1)+'</span><div class="archive-project"><h3>'+tr(p.title,p.titleId||p.title)+'</h3><span>'+esc(p.name)+'</span></div><span class="archive-category">'+tr(p.category,p.categoryId||p.category)+'</span><span class="archive-year section-code">'+esc(p.year)+'</span><span class="round archive-arrow">↗</span></a>').join(''):'<div class="work-v5-archive-empty"><p>'+(cmsProjectsState==='error'?tr('Portfolio is temporarily unavailable. Please try again.','Portofolio sementara tidak tersedia. Silakan coba lagi.'):projects.length?tr('No projects match these filters.','Tidak ada proyek yang cocok dengan filter ini.'):tr('No projects have been published yet.','Belum ada proyek yang dipublikasikan.'))+'</p><button type="button" id="work-v5-reset-filters">'+(cmsProjectsState==='error'?tr('Try again','Coba lagi'):tr('Clear filters','Hapus filter'))+'</button></div>';
-   if(matchMedia('(max-width:767px)').matches){
+   {
     list.querySelectorAll('.archive-thumb').forEach(thumb=>{
      const fallback=()=>{const box=document.createElement('span');box.className='cms-art-empty archive-art-unavailable';box.dataset.en='No visual';box.dataset.id='Visual tidak tersedia';box.textContent=box.dataset[locale()];thumb.replaceChildren(box)};
      const image=thumb.querySelector('img');

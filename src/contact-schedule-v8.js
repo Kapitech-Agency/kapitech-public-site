@@ -146,7 +146,13 @@ export function initScheduleV8(form,query){
   details:()=>enabled&&get('date')&&get('time')?{date:get('date'),time:get('time'),timezone:get('zone')}:null,
   reset:()=>{set('date','');set('time','');set('zone',zones[0][0]);showSchedule(false);},
   validate:()=>{
-   if(!enabled)return true;correctValues();const date=get('date'),time=get('time');
+   if(!enabled)return true;
+   const beforeDate=get('date'),beforeTime=get('time');correctValues();const date=get('date'),time=get('time');
+   if((beforeDate&&!date)||(beforeTime&&!time)){
+    const p=pickers[!date?'date':'time'],error=panel.querySelector('#schedule-validation');
+    error.hidden=false;error.textContent=text('Your preferred date or time is no longer available. Please choose again or clear the schedule.','Tanggal atau waktu pilihan Anda tidak lagi tersedia. Silakan memilih kembali atau hapus jadwal.');
+    p.trigger.setAttribute('aria-invalid','true');p.trigger.focus();return false;
+   }
    if(!date&&!time)return true;
    if(date&&time)return true;
    const missing=!date?'date':'time',p=pickers[missing];const error=panel.querySelector('#schedule-validation');error.hidden=false;error.textContent=missing==='date'?text('Choose a preferred date.','Pilih tanggal yang diinginkan.'):text('Choose a preferred time.','Pilih waktu yang diinginkan.');p.trigger.setAttribute('aria-invalid','true');p.trigger.focus();return false;

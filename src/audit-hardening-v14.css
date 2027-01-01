@@ -1,0 +1,26 @@
+/* E2E accessibility correction: retain the approved type hierarchy, spacing
+   and palette; strengthen only muted text below its minimum contrast. */
+.home-v5 .why-grid>div>span{color:#676b71}
+.client-logos-v7 .client-logo-note>span{color:#63686e}
+.work-v5-archive #archive-count{color:#646a70}
+.work-v5-archive .filter-pills button:not([aria-pressed=true])>small{color:#62676c;opacity:1}
+.service-catalog-v7 .service-index a:not(.active) .capability-index-number{color:#62686e}
+.service-catalog-v7 .cms-service-visual>.section-code{color:#5d6267}
+.service-catalog-v7 .cms-service-visual>.cms-service-visual-mark{color:#777d83}
+.studio-story .paired-heading>span+span{color:#7f858b}
+.agency-journey .journey-marker>span{color:#62686e}
+.ci-root button[data-cap-practice]:not([aria-pressed=true])>small{color:#62676c;opacity:1}
+.ci-root .ci-note{color:#666c72}
+.ci-root .ci-feature-text .ci-article-meta{color:#646a70}
+.contact-form-card .start-option input:not(:checked)+span>small{color:#62676d}
+.legal-v7 .lv7-section>.lv7-section-number{color:#666c72}
+.legal-v7 .lv7-index a:not([aria-current="location"]) .lv7-index-number{color:#666c72}
+.legal-v7 .lv7-index a[aria-current="location"] .lv7-index-number{color:#202326}
+/* Clear recovery controls; no fabricated portfolio or editorial imagery. */
+.cms-recovery-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ci-root.ci-detail-unavailable .ci-unavailable-title{font-size:var(--type-section,clamp(38px,6vw,76px));line-height:1.05;letter-spacing:-.045em;font-weight:400}
+.ci-detail-unavailable .wrap>.primary{margin-inline-end:8px}
+.work-v5-archive .archive-art-unavailable{display:grid;place-items:center;min-height:55px;width:100%;height:100%;padding:6px;color:#60666b;font-size:11px;line-height:1.25;text-align:center}
+.audit-media-unavailable{display:grid;place-items:center;min-height:96px;aspect-ratio:16/9;width:100%;color:#5f656b;background:#e9ebed;padding:24px;font-size:14px;text-align:center}
+.journey-art .audit-media-unavailable{aspect-ratio:auto;min-height:55px;height:100%;padding:8px;font-size:11px;background:#24272c;color:#c5c8ce}
+main img[data-media-unavailable=true][hidden]{display:none!important}

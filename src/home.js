@@ -50,9 +50,9 @@ const workBody=projects.length?`<div class="work-grid"><div class="work-info" id
 const serviceEmptyEn=cmsServicesState==='loaded'?(cmsServices.length?'Explore our current service list.':'No services have been published yet.'):'Our service list is temporarily unavailable.';
 const serviceEmptyId=cmsServicesState==='loaded'?(cmsServices.length?'Jelajahi daftar layanan kami saat ini.':'Belum ada layanan yang dipublikasikan.'):'Daftar layanan kami sementara tidak tersedia.';
 document.querySelector('#app').innerHTML=`
-<a class="skip" href="#hero-copy" data-en="Skip to main content" data-id="Lewati ke konten utama">Skip to main content</a>
+<a class="skip" href="#top" data-en="Skip to main content" data-id="Lewati ke konten utama">Skip to main content</a>
 ${headerHTML('/',true)}
-<main id="top" class="home-v5">
+<main id="top" class="home-v5" tabindex="-1">
 <section class="hero-track" data-dark-zone aria-label="The Art of Building" data-label-en="The Art of Building" data-label-id="Seni Membangun"><div class="hero-stage" id="hero-stage">
  <div class="hero-backdrop"></div><div class="hero-floor"></div>
  <div class="hero-content wrap" id="hero-copy">
@@ -85,6 +85,14 @@ const media=n=>projectAsset(n), pad=n=>String(n).padStart(2,'0');
 function lang(l){locale=l;document.documentElement.lang=l;$$('[data-en][data-id]').forEach(el=>{const str=el.dataset[l];if(el.matches('.hero-copy h1, .contact h2')){const parts=str.split('\n');el.textContent='';parts.forEach((p,i)=>{const isHero=el.matches('.hero-copy h1');if(i&&!isHero)el.append(document.createElement('br'));const segment=document.createElement('span');if(isHero)segment.className='hero-line'+(i?' hero-line-right':'');if(false){segment.textContent=p.slice(0,-1);const punct=document.createElement('span');punct.className='red';punct.textContent=p.slice(-1);segment.append(punct);el.append(segment);}else{segment.textContent=p;if(el.matches('.manifesto h2')&&i===0)segment.className='manifesto-first';el.append(segment);}});}else el.textContent=str;});$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));$$('[data-label-en][data-label-id]').forEach(el=>el.setAttribute('aria-label',l==='id'?el.dataset.labelId:el.dataset.labelEn));if(available)renderWork(active,detailFrame,false);renderRoute(route,false);prepareReveal();onScroll();}
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width: 900px), (max-height: 680px)'),compact=matchMedia('(max-width: 767px)');
+const timelineWindow=$('.timeline-window');
+function syncTimelineKeyboard(){
+ if(!timelineWindow)return;
+ if(compact.matches){timelineWindow.tabIndex=0;timelineWindow.setAttribute('role','region');timelineWindow.setAttribute('aria-label',short('Project journey stages','Tahapan perjalanan proyek'))}
+ else{timelineWindow.removeAttribute('tabindex');timelineWindow.removeAttribute('role');timelineWindow.removeAttribute('aria-label')}
+}
+syncTimelineKeyboard();compact.addEventListener('change',syncTimelineKeyboard);
+document.addEventListener('kapitech:language',syncTimelineKeyboard);
 mountCinema($('#hero-model'));mountCinema($('#contact-model'));
 const heroArea=$('.hero-track'), track=$('.work-track'), workStage=$('.work-stage');
 const available=projects.length;

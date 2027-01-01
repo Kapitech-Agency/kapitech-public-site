@@ -279,12 +279,16 @@ export function renderDynamicDetailShell(template){
  const m=normalizeMeta({path:'/dynamic-detail',kind:'notfound',title:siteName,description:'Explore Kapitech’s public work, services and insights.',robots:noindexRobots});
  return renderSeoPage(template,m,{production:true}).replace(/<meta\b[^>]*name="kapitech-route-title"[^>]*>/gi,'').replace(headBlockEnd,metaTag('name','kapitech-route-fallback','dynamic')+'\n'+headBlockEnd);
 }
-export function renderApacheRules(redirectEntries){
+export function renderApacheRules(redirectEntries,{csp=''}={}){
  const entries=redirectEntries instanceof Map?[...redirectEntries]:Object.entries(redirectEntries||{});
  const out=[
   '# Kapitech generated production routing. Source: verified public canonical routes and legacy aliases.',
   'Options -MultiViews -Indexes','RewriteEngine On','RewriteBase /','ErrorDocument 404 /404.html','',
+  '# Canonical apex: forms are authorized only from this origin.',
+  'RewriteCond %{HTTP_HOST} ^www\\.kapitech\\.id$ [NC]',
+  'RewriteRule ^ https://kapitech.id%{REQUEST_URI} [R=301,L,NE]','',
   '<IfModule mod_headers.c>',
+  ...(csp?['  Header always set Content-Security-Policy "'+csp+'"']:[]),
   '  Header always set X-Content-Type-Options "nosniff"',
   '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
   '  Header always set X-Frame-Options "SAMEORIGIN"',

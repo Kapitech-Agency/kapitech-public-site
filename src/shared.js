@@ -29,7 +29,7 @@ export const tr=(en,id)=>'<span data-en="'+esc(en)+'" data-id="'+esc(id)+'">'+es
 export const pill=(label,href,id=label,mode='primary',arrow='→')=>'<a class="'+mode+' cta-motion" href="'+esc(href)+'">'+tr(label,id)+'<span class="arrow" aria-hidden="true" data-arrow="'+esc(arrow)+'">'+arrow+'</span></a>';
 const navs=[['Work','Karya','/work/'],['Services','Layanan','/services/'],['Agency','Agensi',isProductionRelease?'/about/':'/agency/'],['Insights','Insight','/insights/'],['Careers','Karier','/careers/']];
 function navActive(path,href){if((href==='/agency/'||href==='/about/')&&['/about','/studio','/agency'].includes(path.replace(/\/$/,'')))return true;return path.startsWith(href.replace(/\/$/,''));}
-export function headerHTML(path,dark=false){return '<header id="header" class="site-header '+(dark?'dark':'')+'"><div class="nav-shell"><a class="brand" href="/" aria-label="Kapitech home">'+logo+'</a><nav id="primary-nav" aria-label="Main navigation">'+navs.map(([en,id,href])=>'<a href="'+href+'" '+(navActive(path,href)?'aria-current="page"':'')+'>'+tr(en,id)+'</a>').join('')+'<a class="mobile-start" href="/contact/">'+tr('Start a project','Mulai proyek')+' <span aria-hidden="true">→</span></a></nav><div class="nav-right"><div class="languages" role="group" aria-label="Language"><button aria-pressed="true" data-lang="en" aria-label="English">EN</button><button aria-pressed="false" data-lang="id" aria-label="Bahasa Indonesia">ID</button></div>'+pill('Start a project','/contact/','Mulai proyek','primary nav-cta','→').replace('<a ',path.startsWith('/contact')?'<a aria-current="page" ':'<a ')+'<button id="menu" class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button></div></div></header>'}
+export function headerHTML(path,dark=false){return '<header id="header" class="site-header '+(dark?'dark':'')+'"><div class="nav-shell"><a class="brand" href="/" aria-label="Kapitech home">'+logo+'</a><nav id="primary-nav" aria-label="Main navigation">'+navs.map(([en,id,href])=>'<a href="'+href+'" '+(navActive(path,href)?'aria-current="page"':'')+'>'+tr(en,id)+'</a>').join('')+'<a class="mobile-start" href="/contact/">'+tr('Start a project','Mulai proyek')+' <span aria-hidden="true">→</span></a></nav><div class="nav-right"><div class="languages" role="group" aria-label="Language"><button aria-pressed="true" data-lang="en" aria-label="EN — English">EN</button><button aria-pressed="false" data-lang="id" aria-label="ID — Bahasa Indonesia">ID</button></div>'+pill('Start a project','/contact/','Mulai proyek','primary nav-cta','→').replace('<a ',path.startsWith('/contact')?'<a aria-current="page" ':'<a ')+'<button id="menu" class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button></div></div></header>'}
 const legalLinks=[['Privacy Policy','Kebijakan Privasi','/privacy'],['Terms of Service','Syarat & Ketentuan','/terms'],['AI Instructions','Panduan & Etika AI','/ai-instructions'],['Editorial Policy','Kebijakan Editorial','/editorial-policy'],['Cookie Policy','Kebijakan Cookie','/cookie-policy'],['Manage Cookie Preferences','Kelola Preferensi Cookie','/cookie-preferences']];
 const external=(text,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+text+'</a>';
 const recognitions=[
@@ -48,6 +48,22 @@ export function footerHTML(){
 export function translateStatic(l){document.documentElement.lang=l;document.querySelectorAll('[data-en][data-id]').forEach(el=>{el.textContent=el.dataset[l]});document.querySelectorAll('[data-alt-en][data-alt-id]').forEach(el=>el.setAttribute('alt',l==='id'?el.dataset.altId:el.dataset.altEn));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)))}
 export function mountCommon({onLanguage=translateStatic,initialDark=false}={}){
  const header=document.querySelector('#header'),menu=document.querySelector('#menu');
+ // Retry is a deliberate page reload; never amplify a CMS 429 with a loop.
+ document.addEventListener('click',event=>{
+  const retry=event.target.closest('[data-cms-retry]');if(retry){event.preventDefault();location.reload();return}
+  const skip=event.target.closest('a.skip');if(skip){const target=document.getElementById(skip.hash.slice(1));if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'auto'});event.preventDefault()}}
+ });
+ // When published image URLs really fail, present an honest neutral state.
+ // Capture non-bubbling native image errors, including lazy CMS content.
+ const mediaFallback=image=>{
+  if(!image.matches?.('.case-gallery img,.journey-art img,.ci-cover img,.ci-feature-cover img,.ci-detail-cover img,.ci-figure-viewport img')||image.dataset.mediaUnavailable)return;
+  image.dataset.mediaUnavailable='true';const box=document.createElement('span');
+  box.className='audit-media-unavailable';box.dataset.en='Image unavailable';box.dataset.id='Gambar tidak tersedia';box.textContent=box.dataset[locale()];box.setAttribute('role','img');box.setAttribute('aria-label',box.textContent);
+  image.hidden=true;image.insertAdjacentElement('afterend',box);
+ };
+ document.addEventListener('error',event=>{if(event.target instanceof HTMLImageElement)mediaFallback(event.target)},true);
+ document.querySelectorAll('main img').forEach(image=>{if(image.complete&&!image.naturalWidth&&image.currentSrc)mediaFallback(image)});
+ document.addEventListener('kapitech:language',()=>document.querySelectorAll('.audit-media-unavailable').forEach(box=>box.setAttribute('aria-label',box.textContent)));
  document.documentElement.dataset.languageMounted='true';
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;try{sessionStorage.setItem(languageKey,l)}catch{}document.documentElement.lang=l;onLanguage(l);document.dispatchEvent(new Event('kapitech:language'))}));
  const navPhone=matchMedia('(max-width:767px)'),navCompact=matchMedia('(max-width:1000px)');

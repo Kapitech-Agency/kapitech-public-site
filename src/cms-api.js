@@ -1,3 +1,4 @@
+import {buildPublicAttribution} from './public-attribution.js';
 // Public-only bridge for the existing AMS website CMS; no credentials or admin endpoints.
 // The reviewed prototype never writes. Production writes only from the exact live host.
 export const isProductionRelease=import.meta.env.VITE_KAPITECH_RELEASE_MODE==='production';
@@ -45,12 +46,8 @@ export async function cmsGet(endpoint){
 }
 function newSubmissionId(){return 'web_'+(crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''))}
 function safeAttribution(){
- // Original attribution protocol: no persistent identifiers or tracking without consent.
- const current={landing_path:location.pathname,language:document.documentElement.lang||'en'};
- if(document.referrer)try{current.referrer_host=new URL(document.referrer).hostname}catch{}
- let accepted=false;try{accepted=localStorage.getItem('kapitech_cookie_consent')==='accepted'||JSON.parse(localStorage.getItem('kapitech-cookie-preferences-v7')||'{}')?.analytics===true}catch{}
- if(accepted){const url=new URL(location.href);for(const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid','li_fat_id']){const val=url.searchParams.get(key);if(val)current[key]=val.slice(0,200)}}
- return {firstTouch:current,lastTouch:current};
+ let consent=null;try{consent=localStorage.getItem('kapitech_cookie_consent')}catch{}
+ return buildPublicAttribution({pathname:location.pathname,language:document.documentElement.lang,referrer:document.referrer,search:location.search,consent});
 }
 export async function submitPublicLead(payload){
  if(!liveWrites()&&!mockWrites)return errorResult('Submission is disabled in private preview.',403);

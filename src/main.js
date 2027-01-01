@@ -11,6 +11,7 @@ import './v8-system.css';
 import './mobile-system-v12.css';
 import './mobile-alignment-v13.css';
 import './mobile-motion-v13.css';
+import './audit-hardening-v14.css';
 import {cmsGet,isProductionRelease} from './cms-api.js';
 import {loadCmsWorkServices} from './cms-work-services.js';
 import {esc} from './shared.js';
@@ -18,9 +19,14 @@ const path=location.pathname.replace(/\/+$/,'')||'/';
 document.documentElement.dataset.route=path;
 async function boot(){
   const app=document.querySelector('#app');
-  const relevant=/^\/(?:work|services|solutions|industries|search)(?:\/|$)/.test(path)||path==='/';
+  // Only request data used by the current route. Keep no-store publication
+  // reads authoritative and avoid needless calls to the shared API rate limit.
+  const projects=path==='/'||/^\/(?:work|services|solutions|industries|search)(?:\/|$)/.test(path);
+  const query=new URLSearchParams(location.search);
+  const servicePrefill=path==='/contact'&&[query.get('service'),query.get('serviceId')].some(x=>x&&/^[a-z0-9-]{1,160}$/i.test(x));
+  const services=path==='/'||/^\/(?:services|solutions|search)(?:\/|$)/.test(path)||servicePrefill;
   const settingsPromise=cmsGet('/cms/public-settings');
-  const workPromise=relevant?loadCmsWorkServices():Promise.resolve();
+  const workPromise=projects||services?loadCmsWorkServices({projects,services}):Promise.resolve();
   // Wait for first authoritative publication state to avoid leaking stale projects.
   const settings=await settingsPromise;
   const cfg=settings.success?settings.data?.settings:null;

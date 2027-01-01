@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
@@ -122,22 +123,35 @@ if(production){
  for(const [p,title] of Object.entries(previewPages))add({path:p,kind:'preview',cms:null,title:p==='/'?title:title+' · Kapitech Agency',description:'A private motion-first design prototype for Kapitech Agency.',robots:stagingRobots});
 }
 const routes={};
+const inlineScriptHashes=new Set();
+function collectInlineScripts(html){
+ for(const [,attrs,body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+  if(/\bsrc\s*=/.test(attrs)||!body.trim())continue;
+  const type=attrs.match(/\btype\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+  if(type&&!['module','text/javascript','application/javascript'].includes(type))continue;
+  inlineScriptHashes.add("'sha256-"+createHash('sha256').update(body).digest('base64')+"'");
+ }
+}
+
 const publicMarkdown=new Set(production?markdownRoutes([...routeMetas.values()]).map(m=>m.path):[]);
 for(const [p,meta] of routeMetas){
  const entry=p==='/'?'index.html':p.slice(1)+'/index.html';
  const output=path.join(dist,entry);
  await fs.mkdir(path.dirname(output),{recursive:true});
- const html=renderSeoPage(base,meta,{production});
+ const html=renderSeoPage(base,meta,{production});collectInlineScripts(html);
  await fs.writeFile(output,publicMarkdown.has(p)?addMarkdownAlternate(html,meta):html);
  routes[p]={kind:meta.kind,indexable:production&&meta.robots.startsWith('index'),canonical:meta.canonical||p,entry,cms:meta.cms||null,...(meta.slug?{slug:meta.slug}:{}),...(publicMarkdown.has(p)?{markdown:markdownPath(p).slice(1)}:{})};
 }
-await fs.writeFile(path.join(dist,'404.html'),renderSeoPage(base,notFoundMeta(),{production}));
+const errorPage=renderSeoPage(base,notFoundMeta(),{production});collectInlineScripts(errorPage);await fs.writeFile(path.join(dist,'404.html'),errorPage);
 await fs.writeFile(path.join(dist,'robots.txt'),production?productionRobots:'User-agent: *\nDisallow: /\n');
 if(production){
  await fs.writeFile(path.join(dist,'sitemap.xml'),renderSitemap([...routeMetas.values()]),'utf8');
  await writeAiReadability(dist,[...routeMetas.values()],aiRecords,await sourceJson('legal-v7-data.json'));
- await fs.writeFile(path.join(dist,'.htaccess'),addAiApacheRules(renderApacheRules(redirects),[...routeMetas.values()]),'utf8');
- await fs.writeFile(path.join(dist,dynamicDetailEntry),renderDynamicDetailShell(base),'utf8');
+ const dynamicShell=renderDynamicDetailShell(base);
+ collectInlineScripts(dynamicShell);
+ const csp=["default-src 'self'","script-src 'self' "+[...inlineScriptHashes].join(' '),"style-src 'self' 'unsafe-inline'","img-src 'self' https: data: blob:","font-src 'self' data:","media-src 'self' https: blob:","connect-src 'self' https://ams.kapitech.id","object-src 'none'","base-uri 'self'","frame-src 'self'","frame-ancestors 'self'","form-action 'self' https://ams.kapitech.id","upgrade-insecure-requests"].join('; ');
+ await fs.writeFile(path.join(dist,'.htaccess'),addAiApacheRules(renderApacheRules(redirects,{csp}),[...routeMetas.values()]),'utf8');
+ await fs.writeFile(path.join(dist,dynamicDetailEntry),dynamicShell,'utf8');
 }else{
  await fs.rm(path.join(dist,'sitemap.xml'),{force:true});
  await fs.rm(path.join(dist,'.htaccess'),{force:true});
