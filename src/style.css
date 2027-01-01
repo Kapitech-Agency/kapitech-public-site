@@ -1,5 +1,5 @@
-@font-face{font-family:DM Sans;src:url('/fonts/DM-Sans-Regular.ttf') format('truetype');font-display:swap;font-weight:400}
-@font-face{font-family:DM Sans;src:url('/fonts/DM-Sans-Bold.ttf') format('truetype');font-display:swap;font-weight:700}
+@font-face{font-family:DM Sans;src:url('/fonts/DM-Sans-Regular.woff2') format('woff2'),url('/fonts/DM-Sans-Regular.ttf') format('truetype');font-display:swap;font-weight:400}
+@font-face{font-family:DM Sans;src:url('/fonts/DM-Sans-Bold.woff2') format('woff2'),url('/fonts/DM-Sans-Bold.ttf') format('truetype');font-display:swap;font-weight:700}
 :root{--ink:#101112;--paper:#f2f3f4;--red:#ce1438;--muted:#65696e;--line:#d9dbdd;--gutter:clamp(26px,6.65vw,116px);--header:76px;--radius:22px;font-family:DM Sans,Arial,sans-serif;color:var(--ink);background:#fff;font-synthesis:none;scroll-behavior:smooth}
 *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}img{display:block;width:100%;max-width:100%}a,button,input,textarea{outline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red)}h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:400}button{border:0}a,button{touch-action:manipulation}section[id]{scroll-margin-top:var(--header)}
 .wrap{width:100%;max-width:1720px;margin:auto;padding-inline:var(--gutter)}
