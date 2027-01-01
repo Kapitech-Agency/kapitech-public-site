@@ -6,6 +6,7 @@ export function mountCinema(container){
  const video=container.querySelector('video');
  if(!video)return {dispose(){}};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const desktopHero=container.id==='hero-model'&&!matchMedia('(max-width:900px)').matches;
  let visible=false,disposed=false,failed=false,posterPainted=false,sourceAttached=false;
  const section=container.closest('.hero-stage,.contact-stage');
  const control=section?.querySelector('[data-cinema-toggle]');
@@ -34,7 +35,7 @@ export function mountCinema(container){
    const t=control.querySelector('.motion-control-text');
    if(t){t.dataset.en=userPaused?'Play motion':'Pause motion';t.dataset.id=userPaused?'Putar gerakan':'Jeda gerakan';t.textContent=document.documentElement.lang==='id'?t.dataset.id:t.dataset.en;}
   }
-  if(still||userPaused||!visible||document.hidden||!posterPainted){video.pause();return;}
+  if(still||userPaused||!visible||document.hidden||(!posterPainted&&!desktopHero)){video.pause();return;}
   if(!sourceAttached){
    const source=matchMedia('(max-width:900px)').matches&&video.dataset.mobileSrc?video.dataset.mobileSrc:video.dataset.src;
    if(source){video.src=source;video.load();}
