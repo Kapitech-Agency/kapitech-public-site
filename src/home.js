@@ -190,13 +190,28 @@ function stepVisual(i,routeIndex){
 }
 function syncRouteTabs(){const container=$('.route-tabs');if(!container)return;container.dataset.activeRoute=String(route);const tabs=[...container.querySelectorAll('button[role=tab]')];tabs.forEach((tab,j)=>{const selected=j===route;tab.setAttribute('aria-selected',selected?'true':'false');tab.tabIndex=selected?0:-1;tab.classList.toggle('is-selected',selected)});}
 function attachJourneyImageFallbacks(){ $$('.journey-art img').forEach(image=>image.addEventListener('error',()=>{const message=document.createElement('div');message.className='journey-image-unavailable';message.textContent=short('Portfolio image unavailable','Gambar portofolio tidak tersedia');image.replaceWith(message);},{once:true}));}
-function renderRoute(i,reset=true){i=Number(i);route=i;$$('[data-route-card]').forEach((b,j)=>b.classList.toggle('active',j===i));syncRouteTabs();requestAnimationFrame(syncRouteTabs);$('#timeline-strip').innerHTML=routes[i].steps.map((s,j)=>'<article class="timeline-card"><p class="section-code">'+pad(j+1)+' / '+short('PROJECT JOURNEY','ALUR PROYEK')+'</p><h3>'+short(s[0],stepId[i][j][0])+'</h3><p>'+short(s[1],stepId[i][j][1])+'</p><div class="step-visual" aria-hidden="true">'+stepVisual(j,i)+'</div></article>').join('');attachJourneyImageFallbacks();setStep(reset?0:currentStep);}
+function renderRoute(i,reset=true){i=Number(i);if(!Number.isInteger(i)||i<0||i>=routes.length||!Array.isArray(routes[i]?.steps)||!Array.isArray(stepId[i]))return false;const strip=$('#timeline-strip');if(!strip||!$('#timeline-count')||!$('#timeline-progress'))return false;route=i;$$('[data-route-card]').forEach((b,j)=>b.classList.toggle('active',j===i));syncRouteTabs();requestAnimationFrame(syncRouteTabs);strip.innerHTML=routes[i].steps.map((s,j)=>'<article class="timeline-card"><p class="section-code">'+pad(j+1)+' / '+short('PROJECT JOURNEY','ALUR PROYEK')+'</p><h3>'+short(s[0],stepId[i][j][0])+'</h3><p>'+short(s[1],stepId[i][j][1])+'</p><div class="step-visual" aria-hidden="true">'+stepVisual(j,i)+'</div></article>').join('');attachJourneyImageFallbacks();setStep(reset?0:currentStep);return true;}
 let slideProgress=0,slideGoal=0,slideRAF=0;
 function easeTrack(){slideRAF=0;slideProgress+=(slideGoal-slideProgress)*.18;if(Math.abs(slideGoal-slideProgress)<.35)slideProgress=slideGoal;$('#timeline-strip').style.transform=mobile.matches||reduced.matches?'none':'translate3d(-'+slideProgress+'px,0,0)';if(Math.abs(slideGoal-slideProgress)>.35)slideRAF=requestAnimationFrame(easeTrack);}
 function setStep(step,fraction=null){currentStep=Math.max(0,Math.min(4,step));const strip=$('#timeline-strip'),cards=$$('.timeline-card'),first=cards[0];if(!first)return;const gap=Number.parseFloat(getComputedStyle(strip).columnGap)||16;const max=Math.max(0,strip.scrollWidth-strip.parentElement.clientWidth);slideGoal=fraction===null?Math.min(currentStep*(first.offsetWidth+gap),max):Math.max(0,Math.min(1,fraction))*max;if(!slideRAF)slideRAF=requestAnimationFrame(easeTrack);cards.forEach((c,i)=>c.classList.toggle('active',i===currentStep));$('#timeline-count').textContent=pad(currentStep+1)+' / 05';$('#timeline-progress').style.width=((fraction===null?(currentStep+1)/5:(.2+.8*fraction))*100)+'%';}
 function goStep(n){setStep(n);const flow=$('#route-flow');if(!mobile.matches&&!reduced.matches)window.scrollTo({top:flow.offsetTop+(flow.offsetHeight-$('.timeline-stage').offsetHeight)*(currentStep/4),behavior:'instant'});else $$('.timeline-card')[currentStep]?.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});}
-$$('[data-route]').forEach(b=>b.addEventListener('click',()=>{renderRoute(Number(b.dataset.route));goStep(0);if(mobile.matches)$('#route-flow').scrollIntoView({behavior:'smooth'});}));
-$$('[data-route-tab]').forEach(b=>{const i=Number(b.dataset.routeTab);b.addEventListener('click',()=>{renderRoute(i);goStep(0)});b.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:2))%3;renderRoute(j);$$('[data-route-tab]')[j].focus();goStep(0)}})});
+// The document also has data-route (the current URL); only Home's journey
+// controls may change the selected workflow. Prevent stale/invalid indices.
+$$('#how .route-select[data-route]').forEach(b=>b.addEventListener('click',()=>{if(!renderRoute(b.dataset.route))return;goStep(0);if(mobile.matches)$('#route-flow').scrollIntoView({behavior:'smooth'});}));
+$$('#route-flow .route-tabs button[data-route-tab]').forEach(b=>{
+ b.addEventListener('click',()=>{if(renderRoute(b.dataset.routeTab))goStep(0)});
+ b.addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  const i=Number(b.dataset.routeTab),count=routes.length;
+  if(!Number.isInteger(i)||i<0||i>=count||!count)return;
+  e.preventDefault();
+  const j=(i+(e.key==='ArrowRight'?1:count-1))%count;
+  if(renderRoute(j)){
+   $('#route-flow .route-tabs button[data-route-tab="'+j+'"]')?.focus();
+   goStep(0);
+  }
+ });
+});
 let lastStepClick=0;for(const [selector,delta] of [['#timeline-prev',-1],['#timeline-next',1]]){const btn=$(selector);let intended=null;btn.addEventListener('pointerdown',e=>{intended=currentStep+delta;e.preventDefault()});btn.addEventListener('click',()=>{const now=performance.now();if(now-lastStepClick<350)return;lastStepClick=now;goStep(intended??currentStep+delta);intended=null;});}
 let lastScrollIndex=0,lastScrollFrame=0,scheduled=false;
 function onScroll(){scheduled=false;const y=window.scrollY;const h=window.innerHeight;
