@@ -32,8 +32,36 @@ export function mountCommon({onLanguage=translateStatic,initialDark=false}={}){
  const header=document.querySelector('#header'),menu=document.querySelector('#menu');
  document.documentElement.dataset.languageMounted='true';
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;try{localStorage.setItem(isProductionRelease?'kapitech_lang':'kapitech-preview-language',l)}catch{}document.documentElement.lang=l;onLanguage(l);document.dispatchEvent(new Event('kapitech:language'))}));
- menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.setAttribute('aria-label',open?'Open navigation':'Close navigation');header.classList.toggle('menu-open',!open)});
- document.querySelectorAll('#primary-nav a').forEach(a=>a.addEventListener('click',()=>{menu?.setAttribute('aria-expanded','false');header.classList.remove('menu-open')}));
+ const navPhone=matchMedia('(max-width:767px)'),navCompact=matchMedia('(max-width:1000px)');
+ const isMenuOpen=()=>menu?.getAttribute('aria-expanded')==='true';
+ const menuLabel=open=>document.documentElement.lang==='id'?(open?'Tutup navigasi':'Buka navigasi'):(open?'Close navigation':'Open navigation');
+ function setMenu(open,restoreFocus=false){
+  if(!menu||!header)return;
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',menuLabel(open));
+  header.classList.toggle('menu-open',open);
+  document.documentElement.classList.toggle('kapi-mobile-menu-open',open&&navPhone.matches);
+  if(!open&&restoreFocus)menu.focus({preventScroll:true});
+ }
+ if(menu){
+  menu.setAttribute('aria-label',menuLabel(false));
+  menu.addEventListener('click',()=>setMenu(!isMenuOpen()));
+  document.querySelectorAll('#primary-nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('kapitech:language',()=>menu.setAttribute('aria-label',menuLabel(isMenuOpen())));
+  document.addEventListener('keydown',e=>{
+   if(!isMenuOpen())return;
+   if(e.key==='Escape'){e.preventDefault();setMenu(false,true);return}
+   if(e.key==='Tab'&&navPhone.matches){
+    const focusable=[...header.querySelectorAll('a[href],button:not([disabled])')].filter(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden');
+    const first=focusable[0],last=focusable.at(-1);
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
+   }
+  });
+  document.addEventListener('pointerdown',e=>{if(isMenuOpen()&&!navPhone.matches&&!header.contains(e.target))setMenu(false)});
+  navCompact.addEventListener('change',()=>{if(!navCompact.matches)setMenu(false)});
+  navPhone.addEventListener('change',()=>{document.documentElement.classList.toggle('kapi-mobile-menu-open',isMenuOpen()&&navPhone.matches)});
+ }
  let raf=0;function update(){raf=0;header.classList.toggle('scrolled',scrollY>20);const darkSections=[...document.querySelectorAll('[data-dark-zone]')];if(darkSections.length){const dark=darkSections.some(x=>{let r=x.getBoundingClientRect();return r.top<=header.offsetHeight*.55&&r.bottom>header.offsetHeight*.55});header.classList.toggle('dark',dark)}}
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});update();
  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');obs.unobserve(e.target)}}),{threshold:.10,rootMargin:'0px 0px -4%'});document.querySelectorAll('[data-reveal]').forEach(e=>{if(prefersReduced())e.classList.add('in-view');else obs.observe(e)});

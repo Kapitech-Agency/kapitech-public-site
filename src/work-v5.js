@@ -144,7 +144,7 @@ function initArchive(){
  const rawFilter=new URLSearchParams(location.search).get('industry'),legacy={energy:'industrial','gold-retail':'commerce',corporate:'industrial',automotive:'mobility',creative:'media',banking:'fintech',workforce:'saas'},pending=industryAliases[rawFilter]||legacy[rawFilter]||rawFilter;
  if(workIndustries().some(x=>x.id===pending))industry=pending;
  function syncSelection(){const choice=options.find(o=>o.dataset.industry===industry);options.forEach(o=>o.setAttribute('aria-selected',String(o===choice)));selection.innerHTML=choice.innerHTML}
- function setOpen(open,focus=true){select.setAttribute('aria-expanded',String(open));listbox.hidden=!open;if(open&&focus)options.find(o=>o.dataset.industry===industry).focus();else if(!open&&focus)select.focus()}
+ function setOpen(open,focus=true){select.setAttribute('aria-expanded',String(open));listbox.hidden=!open;const mobile=matchMedia('(max-width:767px)').matches;if(open&&focus){const option=options.find(o=>o.dataset.industry===industry);option?.focus({preventScroll:mobile});if(mobile&&option){listbox.scrollTop=Math.max(0,option.offsetTop-listbox.clientHeight/2)}}else if(!open&&focus)select.focus({preventScroll:mobile})}
  function choose(value){industry=value;syncSelection();setOpen(false);archiveRows()}
  select.addEventListener('click',()=>setOpen(select.getAttribute('aria-expanded')!=='true'));
  select.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();setOpen(true);if(e.key==='Home')options[0].focus();if(e.key==='End')options.at(-1).focus()}});

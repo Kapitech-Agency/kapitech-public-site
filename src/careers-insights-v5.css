@@ -531,3 +531,135 @@ main .ci-reading-figure .ci-figure-expand:focus-visible{
 .ci-table-scroll table caption{padding:12px 15px;text-align:left;font-size:13px;color:#646a70;border-bottom:1px solid #dfe1e3}
 .ci-detail-unavailable{padding-top:calc(var(--header) + var(--section-space))!important;min-height:50vh}
 .ci-reading-figure .ci-figure-viewport img{aspect-ratio:auto}
+
+/* Mobile editorial composition: a single reading/action axis rather than
+   compressed desktop grids. Desktop (>767px) remains unchanged. */
+@media(max-width:767px){
+ .ci-root{--ci-mobile-gap:16px}
+ main .ci-root :is(.ci-opportunities,.ci-disciplines,.ci-network,.ci-culture,.ci-library,.ci-contact-cta,.ci-related,.ci-reading){padding-block:72px!important}
+ main .ci-root :is(.ci-hero,.ci-detail-hero){padding-block:calc(var(--header) + 40px) 32px!important}
+ main .ci-root .ci-detail-hero{padding-bottom:0!important}
+ main .ci-root .ci-hero-grid{gap:32px;padding:40px 0 32px}
+ .ci-root .ci-hero .page-title,.ci-root.ci-insights .ci-hero .page-title{font-size:clamp(48px,10vw,64px);line-height:.98;letter-spacing:-.06em;text-wrap:balance}
+ .ci-root .ci-hero-side>p,.ci-root .ci-section-head>p,.ci-root .ci-contact-cta-grid p{font-size:16px;line-height:1.55}
+ .ci-root .ci-hero-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:24px 0 0;max-width:420px}
+ .ci-root .ci-hero-actions>a{width:100%;justify-content:space-between;min-height:48px}
+ main .ci-root .ci-hero-meta{margin-top:24px;gap:16px;padding:0}
+ .ci-root .ci-hero-meta>div{padding-top:16px;gap:8px}
+ .ci-root .ci-hero-meta>div strong{font-size:44px}
+ .ci-root .ci-hero-meta>div span{font-size:13px;line-height:1.45}
+ .ci-root .ci-hero-rail{font-size:10px;gap:12px;padding-top:16px;flex-wrap:wrap}
+ .ci-root .ci-section-head{grid-template-columns:1fr;gap:16px;margin:32px 0}
+ .ci-root .ci-section-head h2,.ci-root .ci-contact-cta h2,.ci-root .ci-results-head h2{font-size:clamp(34px,8.6vw,44px);line-height:1.06;letter-spacing:-.05em;text-wrap:balance}
+ .ci-root .ci-job-toolbar,.ci-root .ci-library-toolbar{flex-direction:column;align-items:stretch;gap:16px;margin:24px 0}
+ .ci-root .ci-filter{gap:8px;flex-wrap:wrap}
+ .ci-root .ci-filter button{min-height:44px;padding:9px 13px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+ .ci-root .ci-job{padding:0;background:none}
+ .ci-root .ci-job-head{grid-template-columns:24px minmax(0,1fr);gap:12px;padding:24px 0}
+ .ci-root .ci-job-main h3{font-size:30px;line-height:1.1;margin:8px 0 12px;overflow-wrap:anywhere}
+ .ci-root .ci-job-main p,.ci-root .ci-job-detail ul,.ci-root .ci-compensation p{font-size:16px;line-height:1.55}
+ .ci-root .ci-job-tags{margin-top:16px;gap:8px}
+ .ci-root .ci-job-actions{grid-column:1/-1;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center}
+ .ci-root .ci-job-actions .ci-circle{width:48px;height:48px}
+ .ci-root .ci-job-actions .ci-button{justify-content:space-between;width:100%;min-height:48px}
+ .ci-root .ci-job-detail{grid-template-columns:1fr;padding:24px 0;margin:0;gap:24px}
+ .ci-root .ci-compensation{padding:16px}
+ .ci-root .ci-capability-layout{gap:16px}
+ .ci-root .ci-capability-index,.ci-root .ci-capability-current{padding:16px}
+ .ci-root .ci-capability-tabs{grid-template-columns:1fr;gap:8px}
+ .ci-root .ci-capability-tabs button{min-height:48px;padding:12px 14px}
+ .ci-root .ci-capability-tab-label{font-size:15px}
+ .ci-root .ci-capability-title h3,.ci-root .ci-network-card h3{font-size:34px}
+ .ci-root .ci-capability-title p,.ci-root .ci-capability-body p,.ci-root .ci-capability-body li,.ci-root .ci-partner-programme p,.ci-root .ci-culture-card p{font-size:16px;line-height:1.5}
+ .ci-root .ci-capability-return{min-height:44px;display:flex;align-items:center}
+ .ci-root .ci-network-grid,.ci-root .ci-culture-grid{grid-template-columns:1fr;gap:16px;margin-top:24px}
+ .ci-root .ci-network-card{min-height:0;padding:24px;gap:24px}
+ .ci-root .ci-network-card .ci-card-heading{margin:0}
+ .ci-root .ci-network-card p{font-size:16px}
+ .ci-root .ci-network-card .ci-button{width:100%;min-height:48px}
+ .ci-root .ci-network-meta{margin-top:32px;gap:16px}
+ .ci-root .ci-partner-programme{gap:16px;margin-top:24px}
+ .ci-root .ci-partner-programme>div{padding:20px}
+ .ci-root .ci-partner-step-list{grid-template-columns:1fr}
+ .ci-root .ci-partner-step-list article,.ci-root .ci-partner-step-list article:first-child,.ci-root .ci-partner-step-list article:last-child{display:grid;grid-template-columns:28px minmax(0,1fr);padding:16px 0;gap:12px;border-right:0;border-bottom:1px solid #3a3d42}
+ .ci-root .ci-partner-step-list article:last-child{border-bottom:0}
+ .ci-root .ci-culture-card{padding:24px}
+ .ci-root .ci-culture-card h3{font-size:27px}
+ .ci-root .ci-contact-cta-grid{gap:24px;margin-top:24px}
+ .ci-root .ci-contact-cta-grid .outline{width:100%;min-height:48px;justify-content:space-between}
+ .ci-root .ci-search{width:100%;min-height:48px}
+ .ci-root .ci-search input{font-size:16px}
+ .ci-root .ci-feature{grid-template-columns:1fr;margin:24px 0 48px}
+ .ci-root .ci-feature-cover{aspect-ratio:16/9;min-height:0}
+ .ci-root .ci-feature-text,.ci-root .ci-article-content{padding:20px;gap:16px}
+ .ci-root .ci-feature-text h2{font-size:32px;line-height:1.1;letter-spacing:-.045em}
+ .ci-root .ci-article-grid,.ci-root .ci-related .ci-article-grid{grid-template-columns:1fr;gap:20px}
+ .ci-root .ci-article-content h3,.ci-root .ci-related .ci-article-content h3{font-size:28px;line-height:1.12}
+ .ci-root .ci-article-content p,.ci-root .ci-related .ci-article-content p,.ci-root .ci-feature-text p{font-size:16px;line-height:1.55}
+ .ci-root .ci-feature-cta,.ci-root .ci-article-foot{min-height:44px;width:100%;justify-content:space-between}
+ .ci-root .ci-results-head{align-items:flex-start;flex-wrap:wrap;gap:12px;margin:24px 0;padding-bottom:16px}
+ .ci-root .ci-detail-hero .section-kicker{margin-bottom:24px}
+ .ci-root .ci-detail-hero h1{font-size:clamp(36px,8.8vw,46px);line-height:1.08;letter-spacing:-.045em;margin:16px 0}
+ .ci-root .ci-detail-excerpt{font-size:18px;line-height:1.55}
+ .ci-root .ci-detail-author{flex-direction:column;align-items:flex-start;margin:24px 0;padding-top:16px;gap:16px}
+ .ci-root .ci-detail-author .ci-button{min-height:44px;max-width:100%;white-space:normal}
+ .ci-root .ci-reading-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ .ci-root .ci-sidebar{display:grid;gap:12px}
+ .ci-root .ci-toc{border:1px solid #d9dce0;background:#f7f8f9;border-radius:16px;padding:0 16px;overflow:hidden}
+ .ci-root .ci-toc>span.ci-kicker{display:none}
+ .ci-root .ci-toc-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;background:none;border:0;text-align:left;font-size:16px;color:#151719;padding:12px 0;font-weight:600}
+ .ci-root .ci-toc-toggle .ci-chevron{width:18px;height:18px;flex:none;transition:transform .2s}
+ .ci-root .ci-toc-toggle[aria-expanded=true] .ci-chevron{transform:rotate(90deg)}
+ .ci-root .ci-toc nav{display:flex;flex-direction:column;margin:0;padding-bottom:8px}
+ .ci-root .ci-toc-toggle[aria-expanded=false]+nav{display:none}
+ .ci-root .ci-toc nav a{min-height:44px;font-size:15px;line-height:1.4;padding:12px 0}
+ .ci-root .ci-toc nav a:last-child{border-bottom:0}
+ .ci-root .ci-share{margin:0;padding:16px}
+ .ci-root .ci-share-actions{gap:12px}
+ .ci-root .ci-share-button{width:48px;height:48px;padding:12px}
+ .ci-root .ci-reading-main{font-size:16px;line-height:1.7}
+ .ci-root .ci-reading-main h2{font-size:32px;line-height:1.15;margin:40px 0 16px}
+ .ci-root .ci-reading-main h3{font-size:24px;line-height:1.2;margin:32px 0 12px}
+ .ci-root .ci-reading-main .ci-reading-callout,.ci-root .ci-reading-main .ci-reading-promo{padding:20px;margin:24px 0}
+ .ci-root .ci-reading-main .ci-takeaways{margin-top:0}
+ .ci-root .ci-reading-main blockquote{font-size:20px;padding:12px 16px;margin:24px 0}
+ .ci-root .ci-reading-main .ci-reading-figure{margin:24px 0;border-radius:16px}
+ .ci-root .ci-reading-figure figcaption{flex-direction:column;align-items:stretch;gap:12px;padding:16px;font-size:14px}
+ .ci-root .ci-figure-expand{align-self:stretch;justify-content:space-between;min-height:44px;padding:8px 14px;font-size:14px}
+ .ci-root .ci-reading-faq summary{font-size:16px;min-height:64px;padding:16px;gap:12px}
+ .ci-root .ci-faq-chevron{width:36px;height:36px}
+ .ci-root .ci-faq-answer{margin-inline:16px}
+ .ci-root .ci-dialog{width:100%;max-width:none;height:calc(100dvh - 12px);max-height:none;margin:auto 0 0;border-radius:24px 24px 0 0;overflow:auto}
+ .ci-root .ci-dialog-content{padding:24px 20px max(24px, env(safe-area-inset-bottom))}
+ .ci-root .ci-dialog-head{gap:12px;position:sticky;top:-24px;background:#fafafa;padding-block:16px;z-index:3}
+ .ci-root .ci-dialog-head h2{font-size:28px}
+ .ci-root .ci-dialog-close{width:48px;height:48px}
+ .ci-root .ci-form-grid{grid-template-columns:1fr;gap:16px}
+ .ci-root .ci-form-label :is(input,select,textarea){font-size:16px;min-height:48px}
+ .ci-root .ci-form-checks label{font-size:14px;min-height:44px;align-items:flex-start;gap:12px;padding:8px 0}
+ .ci-root .ci-form-checks input{width:20px;height:20px}
+ .ci-root .ci-form-submit{display:grid;grid-template-columns:1fr;gap:12px}
+ .ci-root .ci-form-submit button{min-height:48px;width:100%}
+ .ci-root .ci-resume-feedback button{min-height:44px}
+ .ci-root .ci-graphic-dialog{width:calc(100vw - 16px);height:calc(100dvh - 16px);border-radius:16px}
+ .ci-root .ci-graphic-header{padding:12px;gap:8px}
+ .ci-root .ci-graphic-view-switch button{min-height:44px;padding:8px 12px}
+ .ci-root .ci-graphic-close{width:44px;height:44px}
+ .ci-root .ci-graphic-foot{padding:16px;flex-direction:column;gap:8px}
+ .ci-root .ci-graphic-foot p{font-size:13px}
+}
+.ci-toc-toggle{display:none}
+@media(min-width:581px) and (max-width:767px){
+ .ci-root .ci-article-grid,.ci-root .ci-related .ci-article-grid,.ci-root .ci-culture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ci-root .ci-capability-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:389px){.ci-root .wrap{padding-inline:20px}}
+@media(min-width:390px) and (max-width:767px){.ci-root .wrap{padding-inline:24px}}
+@media(max-width:767px){
+ .ci-root .ci-dialog :is(button,input,select,textarea):focus-visible{
+  outline:none!important;box-shadow:inset 0 0 0 1px #62686e!important;border-color:#62686e!important
+ }
+ .ci-root .ci-graphic-dialog button:focus-visible{
+  outline:none!important;box-shadow:inset 0 0 0 1px #d5d9dc!important;border-color:#d5d9dc!important
+ }
+}

@@ -8,6 +8,7 @@ import './v5-global.css';
 import './v6-system.css';
 import './v7-system.css';
 import './v8-system.css';
+import './mobile-system-v12.css';
 import {cmsGet,isProductionRelease} from './cms-api.js';
 import {loadCmsWorkServices} from './cms-work-services.js';
 import {esc} from './shared.js';

@@ -322,6 +322,13 @@ function initGraphicDialog(root){
 export function initInsightDetail(){
  const root=$('.ci-insight-detail');if(!root)return;
  initGraphicDialog(root);
+ const toc=$('.ci-toc',root), tocNav=toc&&$('nav',toc);
+ if(tocNav){
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='ci-toc-toggle';
+  tocNav.id='ci-article-contents';toggle.setAttribute('aria-controls',tocNav.id);toggle.setAttribute('aria-expanded','false');
+  toggle.innerHTML=tr('In this article','Dalam artikel ini')+chevron;toc.insertBefore(toggle,tocNav);
+  toggle.addEventListener('click',()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true')));
+ }
  if(isProductionRelease)$$('[data-lang]').forEach(button=>button.addEventListener('click',()=>{const a=root.dataset.articleAlternateSlug;if(a&&button.dataset.lang===root.dataset.articleAlternateLanguage&&validInsightSlug(a))location.assign('/insights/'+a+'/')}));
  const share=$('.ci-share',root);
  if(share){

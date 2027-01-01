@@ -274,3 +274,239 @@ main .agency-office.agency-office-v7+.ways-out{background:var(--paper)}
 .contact-form-card [data-contact-error]{border-color:#9e1836!important;box-shadow:inset 0 0 0 1px #9e1836!important}
 /* Preserve the deployed /book-a-call -> /contact#project-inquiry-form anchor. */
 .contact-inquiry-anchor{min-width:0;scroll-margin-top:calc(var(--header) + 24px)}
+
+/* V11-M: mobile-first Agency and Contact compositions. Desktop is untouched. */
+@media(max-width:767px){
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"],[data-route="/contact"]) main{
+   --mobile-editorial-section:64px;--mobile-editorial-gap:24px;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"]) main :is(.studio-story,.agency-journey,.agency-leadership,.studio-capabilities,.agency-office,.ways-out),
+ html[data-route="/contact"] main :is(.contact-directory,.contact-office,.contact-faq-v7){
+   padding-block:var(--mobile-editorial-section)!important;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"]) main .page-intro,
+ html[data-route="/contact"] main .contact-page{
+   padding-top:calc(var(--header) + 40px)!important;padding-bottom:64px!important;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"]) main .page-intro .intro-grid{
+   display:block;margin-top:24px;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"]) main .page-title,
+ html[data-route="/contact"] main .contact-page h1{
+   font-size:clamp(40px,10.6vw,44px)!important;line-height:1.04;letter-spacing:-.052em;max-width:100%;overflow-wrap:normal;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"],[data-route="/contact"]) main .paired-heading{
+   font-size:clamp(34px,8.6vw,40px)!important;line-height:1.07;letter-spacing:-.043em;max-width:100%;overflow-wrap:normal;margin-block:24px;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"],[data-route="/contact"]) main :is(.page-lead,.studio-duo>p,.agency-heading-split>p,.office-aerial-copy>p,.industry-intro>p,.studio-pairs p,.way-card p){
+   font-size:16px;line-height:1.55;overflow-wrap:break-word;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"]) main .page-lead{margin-top:20px}
+ .studio-evidence{padding-bottom:64px}
+ .studio-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio-stats>div{min-width:0;padding:16px 12px;gap:8px;min-height:110px;justify-content:space-between}
+ .studio-stats>div:nth-child(odd){padding-left:0}
+ .studio-stats>div:nth-child(even){padding-right:0;border-right:0}
+ .studio-stats strong{font-size:clamp(39px,10vw,48px);line-height:.98;letter-spacing:-.05em}
+ .studio-stats>div>.section-code{font-size:10px;line-height:1.45;overflow-wrap:normal}
+ .studio-duo{display:block}
+ .studio-duo .paired-heading{margin-bottom:16px}
+ .studio-duo>p{padding-bottom:0;margin-bottom:24px}
+ .studio-art{display:grid;grid-template-columns:1fr;gap:12px;margin-top:0}
+ .studio-art img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover}
+ .studio-art img:nth-child(2){width:84%;justify-self:end}
+ .agency-heading-split{display:block;margin:24px 0 28px!important}
+ .agency-heading-split .paired-heading{margin:0 0 16px!important}
+ .agency-heading-split>p{margin:0}
+ .journey-track{display:block;border-top:1px solid #cdd0d2}
+ .journey-milestone,.journey-milestone:first-child,.journey-milestone:last-child,.journey-milestone:nth-child(2),.journey-milestone:nth-child(3),.journey-milestone:nth-child(4){
+   display:grid;grid-template-columns:79px minmax(0,1fr);align-items:start;gap:8px 16px;padding:20px 0!important;border-right:0;border-bottom:1px solid #cdd0d2
+ }
+ .journey-marker{grid-column:1;grid-row:1;justify-content:flex-start;gap:9px;padding:2px 0 0;font-size:11px}
+ .journey-marker i{width:7px;height:7px}
+ .journey-milestone>strong{grid-column:1;grid-row:2;margin:0;font-size:32px;letter-spacing:-.055em;line-height:1.12}
+ .journey-milestone h3{grid-column:2;grid-row:1;margin:0;font-size:20px;line-height:1.18;letter-spacing:-.025em}
+ .journey-milestone>p{grid-column:2;grid-row:2;font-size:15px;line-height:1.5;margin:0}
+ .agency-team-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .agency-executive{--exec-inset:10px;--exec-corner:18px;display:grid;grid-template-columns:minmax(100px,.72fr) minmax(0,1fr);grid-template-areas:"photo name" "photo bio";gap:4px 12px;padding:var(--exec-inset);align-items:start}
+ .agency-photo{grid-area:photo;width:100%;height:100%;min-height:150px;aspect-ratio:auto;border-radius:calc(var(--exec-corner) - var(--exec-inset))}
+ .agency-photo>img{object-position:center;position:absolute;inset:0;height:100%;width:100%}
+ .agency-photo-index{bottom:6px;left:6px;border-radius:3px;padding:4px 6px;font-size:10px}
+ .agency-team-label{grid-area:name;padding:3px 0 8px;min-height:0;border-bottom:1px solid #ffffff22}
+ .agency-team-label>h3{min-height:0;font-size:20px;line-height:1.12;letter-spacing:-.035em;margin:0 0 5px;overflow-wrap:normal}
+ .agency-role{font-size:13px;line-height:1.4;color:#d1d4d7}
+ .agency-team-bio{grid-area:bio;margin:4px 0 0;padding:0 1px 2px 0;font-size:13.5px;line-height:1.45;color:#b5b9bd;overflow-wrap:break-word}
+ .studio-pairs{grid-template-columns:1fr;gap:12px}
+ .studio-pairs article{padding:20px;gap:12px;border-radius:18px}
+ .studio-pairs h3{font-size:29px;line-height:1.1;letter-spacing:-.045em;margin:0}
+ .studio-pairs p{margin:0 0 4px}
+ .studio-pairs .service-icon{width:48px;height:48px;border-radius:12px}
+ .studio-pairs article .outline{min-height:48px}
+ .studio-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-top:32px!important}
+ .studio-values article{padding-top:12px;min-width:0}
+ .studio-values h3{font-size:22px;margin:8px 0;letter-spacing:-.035em}
+ .studio-values p{font-size:15px;line-height:1.5}
+ /* The aerial is re-composed vertically: title, map scene, readable office
+    card, attribution, and a full-width dissolve into the next surface. */
+ main .agency-office.agency-office-v7{
+   --office-dissolve:128px;
+   padding-top:64px!important;padding-bottom:var(--office-dissolve)!important;
+   background:
+    linear-gradient(to bottom,transparent 0%,transparent calc(100% - var(--office-dissolve)),color-mix(in srgb,var(--paper) 5%,transparent) calc(100% - var(--office-dissolve)*.82),color-mix(in srgb,var(--paper) 22%,transparent) calc(100% - var(--office-dissolve)*.64),color-mix(in srgb,var(--paper) 49%,transparent) calc(100% - var(--office-dissolve)*.47),color-mix(in srgb,var(--paper) 77%,transparent) calc(100% - var(--office-dissolve)*.28),color-mix(in srgb,var(--paper) 95%,transparent) calc(100% - var(--office-dissolve)*.12),var(--paper) calc(100% - 5px),var(--paper) 100%),
+    linear-gradient(180deg,#0d1115 0%,#0d1115c7 18%,#0d111542 43%,#0d11158c 70%,#0d1115b8 100%),
+    url('/agency/linea-aerial-v8.webp') center 54%/cover no-repeat!important;
+   background-color:#0d1115!important;
+ }
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"],[data-route="/contact"]) main .agency-office .office-aerial-copy{display:block;margin:24px 0 28px!important}
+ html:is([data-route="/about"],[data-route="/agency"],[data-route="/studio"],[data-route="/contact"]) main .office-aerial-copy .paired-heading{margin:0 0 16px!important}
+ .office-aerial-copy>p{margin:0}
+ main .agency-office.agency-office-v7 .office-aerial,main .contact-office .office-aerial{
+   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px;min-height:0;aspect-ratio:auto;
+ }
+ main .agency-office.agency-office-v7 .office-aerial{padding:0!important}
+ main .contact-office .office-aerial{padding:14px!important;border-radius:18px}
+ main .agency-office.agency-office-v7 .office-aerial-top,main .contact-office .office-aerial-top{
+   position:static;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 116px;
+ }
+ .office-aerial-top .section-code{font-size:9px!important;line-height:1.35;max-width:48%;word-break:normal;overflow-wrap:break-word}
+ .office-aerial-top .section-code:last-child{text-align:right}
+ .office-aerial .agency-office-card{width:100%;max-width:none;padding:18px;border-radius:14px;gap:12px;background:#10161be8;min-width:0}
+ .office-aerial .agency-office-card>h3{font-size:25px;line-height:1.12;letter-spacing:-.035em;margin:0}
+ .office-aerial .agency-office-card p{font-size:15px;line-height:1.5}
+ .office-aerial .agency-contact-lines{font-size:15px;gap:0;padding:4px 0 0}
+ .office-aerial .agency-contact-lines>a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere;max-width:100%}
+ .office-aerial .agency-office-card .outline{min-height:48px;max-width:100%}
+ main .agency-office.agency-office-v7 .office-aerial-credit,main .contact-office .office-aerial-credit{position:static;margin:0;font-size:11px;line-height:1.45;max-width:none;text-shadow:0 1px 4px #000}
+ .office-aerial-credit>a{display:inline-block}
+ main .contact-office .office-aerial-image{object-position:center 32%;object-fit:cover}
+ main .contact-office .office-aerial-overlay{background:linear-gradient(0deg,#0d1115 0%,#0d11158c 44%,#0d11151a 78%,#0d111580 100%)}
+ main .agency-office-v7+.ways-out{padding-top:40px!important}
+ .ways-grid{grid-template-columns:1fr;gap:12px}
+ .way-card{min-height:0;padding:20px;gap:12px;border-radius:18px}
+ .way-card h3{font-size:28px;line-height:1.1;margin-right:0;padding-right:48px}
+ .way-card p{padding-right:45px;margin:0}
+ .way-card .round{width:44px;height:44px;right:16px;bottom:16px}
+
+ /* Contact: full-width controls, denser but readable brief flow. */
+ html[data-route="/contact"] main .contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+ .contact-page-copy{position:relative;top:auto;min-width:0}
+ html[data-route="/contact"] main .contact-page h1{margin:24px 0 16px}
+ .contact-page-copy .page-lead{margin:0 0 24px}
+ .contact-process{margin:24px 0;border-top:1px solid #d6d9dc}
+ .contact-process li{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;font-size:15px;line-height:1.4}
+ .contact-page-copy .contact-email,.contact-page-copy .contact-direct-phone{display:flex;align-items:center;min-height:44px;margin:0;font-size:17px;line-height:1.35}
+ .contact-page-copy .contact-direct-phone{font-size:15px}
+ .contact-inquiry-anchor,.contact-form-card{min-width:0;width:100%;box-sizing:border-box}
+ .contact-form-card{gap:24px;padding:16px;border-radius:20px}
+ .contact-form-card legend,.form-label,.schedule-field-label{font-size:15px;line-height:1.45}
+ .contact-form-card legend{margin:0 0 12px}
+ .form-label{gap:8px;min-width:0}
+ .form-label input,.form-label textarea{font-size:16px!important;line-height:1.4;padding:13px 12px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border-radius:12px}
+ .form-label input{min-height:48px}
+ .form-label textarea{min-height:126px}
+ .form-row{grid-template-columns:minmax(0,1fr);gap:20px}
+ .contact-options{grid-template-columns:minmax(0,1fr);gap:8px}
+ .start-option>span{position:relative;display:flex;flex-direction:column;justify-content:center;padding:12px 42px 12px 14px;min-height:68px;border-radius:12px}
+ .start-option strong{font-size:15px;line-height:1.3}
+ .start-option small{font-size:13px;line-height:1.4;margin:4px 0 0}
+ .start-option>span::after{content:"";position:absolute;right:15px;top:50%;width:17px;height:17px;transform:translateY(-50%);border:1px solid #aaaeb2;border-radius:50%;background:#fff}
+ .start-option input:checked+span::after{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 4px #242628}
+ .radio-pills{display:flex;flex-wrap:wrap;gap:8px}
+ .radio-pills label{min-height:44px;display:flex;align-items:stretch}
+ .radio-pills label>span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;font-size:14px;line-height:1.2;white-space:nowrap}
+ .contact-schedule{--schedule-inset:12px;--schedule-radius:16px;min-width:0}
+ .schedule-toggle{min-height:82px;grid-template-columns:32px minmax(0,1fr) 30px;padding:12px;gap:9px}
+ .schedule-toggle strong{font-size:15px}
+ .schedule-toggle small,.schedule-note{font-size:13px;line-height:1.45}
+ .schedule-toggle-icon{width:32px;height:32px;border-radius:8px}
+ .schedule-expand{width:30px;height:30px}
+ .schedule-options{gap:16px}
+ .schedule-date-time{grid-template-columns:minmax(0,1fr);gap:16px}
+ .schedule-field-trigger{height:50px;padding:0 12px;font-size:16px;gap:8px}
+ .schedule-actions{gap:8px}
+ .schedule-actions #schedule-summary{font-size:12px;line-height:1.45}
+ .schedule-clear{min-height:44px;height:auto;font-size:13px;padding:9px 12px}
+ .schedule-popover,.schedule-date-popover,.schedule-time-popover,.schedule-zone-popover{
+   position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;min-width:0;max-width:none;max-height:min(62svh,440px);
+   padding:12px 12px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;
+   border:1px solid #d3d5d8;border-bottom:0;box-shadow:0 -14px 54px #11181e3d;z-index:9999;
+   overflow-y:auto;overscroll-behavior:contain;
+ }
+ body:has(.schedule-picker.picker-open)::after{content:"";position:fixed;inset:0;background:#10151b60;z-index:9998;pointer-events:auto}
+ .calendar-head{grid-template-columns:44px 1fr 44px;gap:8px;margin-bottom:8px}
+ .calendar-head strong{font-size:17px}
+ .calendar-nav{height:44px;width:44px;border-radius:10px}
+ .calendar-week{gap:2px}
+ .calendar-grid{gap:2px}
+ .calendar-weekdays>span{font-size:12px;padding:6px 0}
+ .calendar-day{height:44px;font-size:14px;border-radius:8px}
+ .calendar-footer{margin-top:8px;padding-top:8px}
+ .calendar-footer button{min-height:44px;padding-inline:20px;font-size:14px}
+ .schedule-list-option{min-height:48px;font-size:16px;padding:10px 12px}
+ .schedule-time-popover::before,.schedule-zone-popover::before{display:block;position:sticky;top:0;isolation:isolate;background:#fff;padding:8px 12px 12px;font-size:16px;font-weight:600;color:#242628}
+ .schedule-time-popover::before{content:"Preferred time"}
+ .schedule-zone-popover::before{content:"Time zone"}
+ html:lang(id) .schedule-time-popover::before{content:"Waktu pilihan"}
+ html:lang(id) .schedule-zone-popover::before{content:"Zona waktu"}
+ .contact-attachments{gap:10px}
+ .contact-nda,.contact-consent{border-radius:12px;padding:12px;grid-template-columns:20px minmax(0,1fr);gap:10px;min-height:52px;font-size:14px;line-height:1.45}
+ .contact-nda>input,.contact-consent>input{width:20px;height:20px;min-width:20px;margin:1px 0 0}
+ .contact-nda strong{font-size:15px}
+ .contact-nda small{font-size:13px;line-height:1.45}
+ .contact-brief-field input[type=file]{font-size:14px!important;padding:10px 8px;min-height:52px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .contact-brief-field input::file-selector-button{min-height:32px;margin-right:6px;padding:7px 8px;font-size:12px}
+ .contact-brief-meta,#brief-status{font-size:13px}
+ #contact-submit,.contact-send-another{min-height:52px;align-self:stretch;justify-content:space-between;width:100%;font-size:15px}
+ #contact-submit .arrow,.contact-send-another .arrow{width:40px;height:40px}
+ .contact-form-card .form-note{font-size:13px;line-height:1.5;margin:-8px 0 0}
+ #contact-result:not(:empty){font-size:15px}
+ .contact-directory .paired-heading{margin:24px 0}
+ .contact-directory-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .contact-directory-office{grid-column:auto}
+ .contact-channel{padding:18px;border-radius:16px;gap:16px;min-width:0}
+ .contact-channel h3{font-size:23px;line-height:1.15;margin:12px 0 6px}
+ .contact-channel p{font-size:15px;line-height:1.5}
+ .contact-channel-address{font-size:15px;min-height:44px;padding-top:10px;line-height:1.35;overflow-wrap:anywhere}
+ .contact-faq-v7 .industry-intro{display:block;margin:24px 0!important}
+ .contact-faq-v7 .industry-intro .paired-heading{margin:0 0 16px!important}
+ .contact-faq-v7 .industry-intro>p{margin:0}
+ .contact-faq-list{display:flex;flex-direction:column;gap:10px}
+ .contact-faq-list .industry-row{border-radius:16px}
+ .contact-faq-list .industry-row summary{grid-template-columns:21px minmax(0,1fr) 34px;gap:9px;padding:16px 14px;min-height:72px;align-items:center}
+ .contact-faq-list .industry-row summary h3{font-size:17px;line-height:1.35;letter-spacing:-.02em;margin:0}
+ .contact-faq-list .industry-arrow{height:34px;width:34px}
+ .contact-faq-list .industry-detail{padding:0 15px 16px 43px}
+ .contact-faq-list .industry-detail p{font-size:15px;line-height:1.6}
+}
+@media(min-width:600px) and (max-width:767px){
+ .agency-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .agency-executive{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "name" "bio";gap:10px}
+ .agency-photo{aspect-ratio:1.05;height:auto;min-height:0}
+ .agency-team-label{min-height:75px}
+ .agency-team-bio{font-size:14px}
+ .studio-art{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+ .studio-art img:nth-child(2){width:100%}
+ .studio-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-form-card{padding:24px}
+ .contact-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .start-option>span{min-height:105px;padding:12px 12px 32px}
+ .start-option>span::after{top:auto;bottom:10px;right:12px;transform:none}
+ .contact-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-directory-office{grid-column:span 2}
+ .schedule-popover,.schedule-date-popover,.schedule-time-popover,.schedule-zone-popover{left:50%;right:auto;width:min(96vw,480px);transform:translateX(-50%);border-radius:20px 20px 0 0}
+}
+/* Touch tablets retain the desktop composition but gain comfortable picker
+   interaction targets and an unclipped consultation sheet. */
+@media(min-width:768px) and (max-width:1024px) and (pointer:coarse){
+ .contact-form-card :is(input:not([type=radio]):not([type=checkbox]),textarea){font-size:16px;min-height:48px}
+ .schedule-field-trigger{min-height:48px;font-size:15px}
+ .schedule-popover,.schedule-date-popover,.schedule-time-popover,.schedule-zone-popover{
+   position:fixed;top:auto;bottom:0;left:50%;right:auto;width:min(480px,96vw);min-width:0;max-width:none;max-height:min(65svh,460px);transform:translateX(-50%);
+   padding:14px 14px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -14px 54px #11181e3d;z-index:9999;overflow:auto;overscroll-behavior:contain
+ }
+ body:has(.schedule-picker.picker-open)::after{content:"";position:fixed;inset:0;background:#10151b60;z-index:9998;pointer-events:auto}
+ .calendar-head{grid-template-columns:44px 1fr 44px}
+ .calendar-nav{width:44px;height:44px}
+ .calendar-day{height:44px;font-size:14px}
+ .calendar-footer button,.schedule-clear,.schedule-list-option{min-height:44px}
+}
