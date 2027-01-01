@@ -5,6 +5,7 @@ import {
  staticManifest,industryAliases,siteUrl,slugify,validSlug,canonicalPath,canonicalIndustrySlug,
  staticMeta,projectMeta,serviceMeta,industryMeta,articleMeta,notFoundMeta,renderSeoPage,renderSitemap,renderApacheRules,renderDynamicDetailShell,dynamicDetailEntry,productionRobots,stagingRobots
 } from './production-seo.mjs';
+import {addMarkdownAlternate,writeAiReadability,addAiApacheRules,markdownPath,markdownRoutes} from './ai-readability.mjs';
 
 const production=process.env.VITE_KAPITECH_RELEASE_MODE==='production';
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
@@ -18,9 +19,13 @@ for(const [route,item] of Object.entries(prior?.routes||{})){
  if(route==='/'||!item.entry)continue;
  const expected=canonicalPath(route).slice(1)+'/index.html';
  if(item.entry===expected)await fs.rm(path.join(dist,expected),{force:true});
+ if(item.markdown===markdownPath(route).slice(1))await fs.rm(path.join(dist,item.markdown),{force:true});
 }
+if(prior?.routes?.['/']?.markdown==='index.md')await fs.rm(path.join(dist,'index.md'),{force:true});
+await fs.rm(path.join(dist,'llms.txt'),{force:true});
 const base=(await fs.readFile(path.join(dist,'index.html'),'utf8')).replace(/<script type="module" crossorigin/g,'<script type="module" blocking="render" crossorigin');
 const routeMetas=new Map();
+let aiRecords={projects:[],services:[],articles:[]};
 const redirects=new Map();
 const add=meta=>{
  if(!meta)return;
@@ -81,6 +86,7 @@ if(production){
  }
  const detailBySlug=new Map(insightSnap.map(x=>[x.slug,x]));
  const articles=rawArticles.map(raw=>({...raw,...detailBySlug.get(raw.slug),status:raw.status}));
+ aiRecords={projects,services,articles};
  for(const raw of articles){
   const m=articleMeta(raw,articles);if(!m)throw new Error('[seo] invalid published insight metadata: '+raw.id);add(m);
  }
@@ -116,18 +122,21 @@ if(production){
  for(const [p,title] of Object.entries(previewPages))add({path:p,kind:'preview',cms:null,title:p==='/'?title:title+' · Kapitech Agency',description:'A private motion-first design prototype for Kapitech Agency.',robots:stagingRobots});
 }
 const routes={};
+const publicMarkdown=new Set(production?markdownRoutes([...routeMetas.values()]).map(m=>m.path):[]);
 for(const [p,meta] of routeMetas){
  const entry=p==='/'?'index.html':p.slice(1)+'/index.html';
  const output=path.join(dist,entry);
  await fs.mkdir(path.dirname(output),{recursive:true});
- await fs.writeFile(output,renderSeoPage(base,meta,{production}));
- routes[p]={kind:meta.kind,indexable:production&&meta.robots.startsWith('index'),canonical:meta.canonical||p,entry,cms:meta.cms||null,...(meta.slug?{slug:meta.slug}:{})};
+ const html=renderSeoPage(base,meta,{production});
+ await fs.writeFile(output,publicMarkdown.has(p)?addMarkdownAlternate(html,meta):html);
+ routes[p]={kind:meta.kind,indexable:production&&meta.robots.startsWith('index'),canonical:meta.canonical||p,entry,cms:meta.cms||null,...(meta.slug?{slug:meta.slug}:{}),...(publicMarkdown.has(p)?{markdown:markdownPath(p).slice(1)}:{})};
 }
 await fs.writeFile(path.join(dist,'404.html'),renderSeoPage(base,notFoundMeta(),{production}));
 await fs.writeFile(path.join(dist,'robots.txt'),production?productionRobots:'User-agent: *\nDisallow: /\n');
 if(production){
  await fs.writeFile(path.join(dist,'sitemap.xml'),renderSitemap([...routeMetas.values()]),'utf8');
- await fs.writeFile(path.join(dist,'.htaccess'),renderApacheRules(redirects),'utf8');
+ await writeAiReadability(dist,[...routeMetas.values()],aiRecords,await sourceJson('legal-v7-data.json'));
+ await fs.writeFile(path.join(dist,'.htaccess'),addAiApacheRules(renderApacheRules(redirects),[...routeMetas.values()]),'utf8');
  await fs.writeFile(path.join(dist,dynamicDetailEntry),renderDynamicDetailShell(base),'utf8');
 }else{
  await fs.rm(path.join(dist,'sitemap.xml'),{force:true});

@@ -7,6 +7,7 @@ export const staticManifest=read('../src/seo-production-static.json');
 export const industryAliases=read('../src/cms-industry-aliases.json');
 const legal=read('../src/legal-v7-data.json');
 const approvedInsightCovers=read('../src/insight-artwork-map-v11.json');
+const industriesForHtml=read('../src/cms-industry-catalog.json');
 export const siteUrl=staticManifest.siteUrl;
 export const siteName=staticManifest.siteName;
 export const defaultImage=staticManifest.defaultImage;
@@ -99,7 +100,7 @@ export function projectMeta(raw,{image}={}){
  const cmsImage=[raw.image,...(Array.isArray(raw.gallery)?raw.gallery:[])].find(usable);
  const cover=safeImage(image)||safeImage(cmsImage)||safeImage(curated[raw.id])||defaultImage;
  const meta=normalizeMeta({path,kind:'project',cms:'projects',slug,displayName:name,title:clean(raw.seoTitle)||titleFor(name),
-  description:desc,image:cover,lastmod:date(raw.updatedAt)||date(raw.createdAt),robots:defaultRobots});
+  description:desc,htmlHeading:name,htmlSummary:clean(raw.desc)||clean(raw.description)||desc,image:cover,lastmod:date(raw.updatedAt)||date(raw.createdAt),robots:defaultRobots});
  meta.entities=[{'@type':'CreativeWork','@id':siteUrl+path+'#case-study',name,description:desc,url:siteUrl+path,creator:orgRef,image:cover,
   ...(clean(raw.industry)?{about:clean(raw.industry)}:{}),...(clean(raw.service)?{keywords:[clean(raw.service),clean(raw.industry)].filter(Boolean).join(', ')}:{})}];
  return meta;
@@ -109,7 +110,7 @@ export function serviceMeta(raw){
  const slug=slugify(raw.slug||raw.id||raw.title),path=(String(raw.type).toLowerCase()==='solution'?'/solutions/':'/services/')+slug,name=clean(raw.title),original=baseStatic.get(path);
  const desc=clean(raw.seoDescription)||clean(raw.heroSubtitle)||clean(raw.description)||original?.description||'Explore this Kapitech service and discuss your project.';
  const meta=normalizeMeta({path,kind:'service',cms:'services',slug,displayName:name,title:clean(raw.seoTitle)||original?.title||titleFor(name),
-  description:desc,image:raw.ogImage||raw.image,lastmod:date(raw.updatedAt)||date(raw.createdAt),robots:defaultRobots});
+  description:desc,htmlHeading:clean(raw.heroHeadline)||name,htmlSummary:clean(raw.heroSubtitle)||clean(raw.description)||desc,image:raw.ogImage||raw.image,lastmod:date(raw.updatedAt)||date(raw.createdAt),robots:defaultRobots});
  meta.entities=[{'@type':'Service','@id':siteUrl+path+'#service',name,description:desc,url:siteUrl+path,provider:orgRef,...(clean(raw.category||raw.type)?{serviceType:clean(raw.category||raw.type)}:{})}];
  return meta;
 }
@@ -133,7 +134,7 @@ export function articleMeta(raw,publishedArticles=[],approvedCover){
  const mapped=approvedCover||approvedInsightCovers.find(x=>x.slug===slug)?.coverImage;
  const cover=safeImage(mapped)||safeImage(raw.ogImage)||safeImage(raw.coverImage)||defaultImage;
  const description=clean(raw.seoDescription)||clean(raw.excerpt)||clean(raw.title);
- const meta=normalizeMeta({path,canonical,kind:'article',cms:'articles',slug,displayName:clean(raw.title),title:clean(raw.seoTitle)||titleFor(clean(raw.title)),description,lang,image:cover,
+ const meta=normalizeMeta({path,canonical,kind:'article',cms:'articles',slug,displayName:clean(raw.title),title:clean(raw.seoTitle)||titleFor(clean(raw.title)),description,htmlSummary:clean(raw.excerpt)||description,lang,image:cover,
   publishedAt:date(raw.publishedAt),lastmod:date(raw.updatedAt)||date(raw.publishedAt),robots:defaultRobots});
  const alternates=new Map([[lang,slug]]);
  for(const candidate of Array.isArray(raw.alternateLanguages)?raw.alternateLanguages:[]){
@@ -154,6 +155,59 @@ const headBlockStart='<!-- KAPITECH_SEO_BEGIN -->';
 const headBlockEnd='<!-- KAPITECH_SEO_END -->';
 const headBlockRegex=/<!-- KAPITECH_SEO_BEGIN -->[\s\S]*?<!-- KAPITECH_SEO_END -->/gi;
 const managedTags=/<title\b[^>]*>[\s\S]*?<\/title>|<meta\b[^>]*(?:name="(?:robots|description|title|kapitech-release-mode|kapitech-route-title|author|twitter:[^"]+)"|property="(?:og:[^"]+|article:[^"]+)")[^>]*>|<link\b[^>]*rel="(?:canonical|alternate)"[^>]*>|<script\b[^>]*id="kapitech-(?:site|page|insight|cms-service)-jsonld"[^>]*>[\s\S]*?<\/script>/gi;
+// Visible server-readable HTML for clients without JavaScript. This is real
+// page content (not crawler-specific text). The existing application mount
+// fully replaces #app, so only one H1 is present before and after hydration.
+const fallbackContent={
+ '/':['Creative ideas. Built to work.','Creative and technology for brands and businesses. From the first idea to the experience people use. Kapitech is a creative and IT development agency, based in Jakarta and Tangerang.'],
+ '/work':['Work made real. See the details.'],
+ '/services':['What we build, with purpose.','Creative and IT development form the core of our studio. We also produce video content for brands and campaigns.'],
+ '/about':['Creative minds. Technical hands.','Kapitech combines creativity and technology to make ideas work for real people and businesses.'],
+ '/contact':['Let’s talk about your project.','A few details are enough to start. Tell us what you need and we can discuss the best approach for your project.'],
+ '/careers':['Build good things. With good people.'],
+ '/insights':['Ideas for better digital experiences.','Practical lessons from designing products, solving problems, and building useful digital experiences.'],
+ '/faq':['Answers before you start a project.'],
+ '/search':['Find what you need.'],
+ '/cookie-preferences':['Cookie preferences.','Choose whether to allow optional analytics and attribution. Your preferences are remembered by this browser.'],
+ '/404':['This page is not available.'],
+ '/dynamic-detail':['Explore Kapitech.','Live project, service and insight detail pages require JavaScript to load current public information.']
+};
+const fallbackMarker='data-kapitech-html-fallback';
+const fallbackStyleMarker='data-kapitech-html-fallback-style';
+const fallbackStyle='<style '+fallbackStyleMarker+'>html[data-kapitech-enhancing] #app > ['+fallbackMarker+']{display:none}#app > ['+fallbackMarker+']{box-sizing:border-box;min-height:100vh;padding:clamp(24px,5vw,80px);display:grid;align-content:start;gap:clamp(36px,8vw,120px);background:#f2f3f4;color:#17191c;font:400 1rem/1.65 system-ui,sans-serif}#app > ['+fallbackMarker+'][data-dark]{background:#050607;color:#f5f3f1}#app > ['+fallbackMarker+'] nav ul{display:flex;flex-wrap:wrap;gap:12px 24px;list-style:none;padding:0;margin:0}#app > ['+fallbackMarker+'] a{color:inherit;text-decoration:underline;text-underline-offset:.2em}#app > ['+fallbackMarker+'] a:focus-visible{outline:2px solid currentColor;outline-offset:4px}#app > ['+fallbackMarker+'] main{max-width:70rem}#app > ['+fallbackMarker+'] h1{font-size:clamp(2.4rem,7vw,6.4rem);line-height:1.06;letter-spacing:-.045em;margin:0 0 1.5rem;font-weight:500}#app > ['+fallbackMarker+'] p{max-width:48rem;margin:0 0 1rem;white-space:pre-line;overflow-wrap:anywhere}#app > ['+fallbackMarker+'] article{margin-top:3rem}#app > ['+fallbackMarker+'] article section{padding:2rem 0;border-top:1px solid currentColor}#app > ['+fallbackMarker+'] article h2{font-size:clamp(1.25rem,3vw,2rem);line-height:1.3;margin:0 0 1rem}#app > ['+fallbackMarker+'] .fallback-table{max-width:100%;overflow:auto}#app > ['+fallbackMarker+'] table{border-collapse:collapse;width:100%}#app > ['+fallbackMarker+'] th,#app > ['+fallbackMarker+'] td{text-align:left;vertical-align:top;padding:.75rem;border:1px solid currentColor}</style>';
+// Progressive enhancement: preserve V11's established initial loading canvas
+// when JS runs, but reveal the semantic document after a bounded wait if the
+// application cannot mount. Without JS the document is visible immediately.
+// The selector is scoped to this one temporary node, not the real live UI.
+const fallbackEnhancement='<script data-kapitech-html-fallback-enhancement>(()=>{const root=document.documentElement;root.setAttribute("data-kapitech-enhancing","");let observer;const show=()=>{root.removeAttribute("data-kapitech-enhancing");observer?.disconnect()};const timer=setTimeout(show,4000);const mounted=()=>{const app=document.getElementById("app");if(!app)return;if(!app.querySelector(":scope > [data-kapitech-html-fallback]")){clearTimeout(timer);show();return}observer=new MutationObserver(()=>{if(!app.querySelector(":scope > [data-kapitech-html-fallback]")){clearTimeout(timer);show()}});observer.observe(app,{childList:true})};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mounted,{once:true});else mounted()})();</script>';
+function fallbackPolicyText(document,lang){
+ const sections=document?.sections?.[lang];if(!Array.isArray(sections))return '';
+ const paragraphs=items=>items.filter(x=>typeof x==='string'&&x.trim()).map(x=>'<p>'+escapeHtml(x)+'</p>').join('');
+ const table=t=>t&&Array.isArray(t.headers)&&Array.isArray(t.rows)?'<div class="fallback-table" tabindex="0" role="region" aria-label="'+(lang==='id'?'Rincian cookie':'Cookie details')+'"><table>'+(t.caption?'<caption>'+escapeHtml(t.caption)+'</caption>':'')+'<thead><tr>'+t.headers.map(x=>'<th scope="col">'+escapeHtml(x)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(row=>'<tr>'+row.map((x,i)=>i===0?'<th scope="row">'+escapeHtml(x)+'</th>':'<td>'+escapeHtml(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
+ return '<article>'+(document.updated?.[lang]?'<p>'+escapeHtml(document.updated[lang])+'</p>':'')+sections.map(section=>'<section><h2>'+escapeHtml(section.title)+'</h2>'+paragraphs([...(typeof section.body==='string'?section.body.split(/\n\n/):[]),...(Array.isArray(section.paragraphs)?section.paragraphs:[])])+table(section.table)+'</section>').join('')+'</article>';
+}
+function fallbackFaqText(lang){
+ const id=lang==='id';return '<article>'+faqSource.map(x=>'<section><h2>'+escapeHtml(id?x.questionId:x.question)+'</h2><p>'+escapeHtml(id?x.answerId:x.answer)+'</p></section>').join('')+'</article>';
+}
+function fallbackHtml(meta){
+ const lang=meta.lang==='id'?'id':'en',en=lang==='en';
+ const policy=legal[meta.path.slice(1)];
+ const industry=meta.kind==='industry'?industriesForHtml.find(x=>x.slug===meta.path.split('/').pop()):null;
+ const routeText=fallbackContent[meta.path]||[];
+ const h=clean(policy?.title?.[lang])||clean(industry?.title)||clean(routeText[0])||clean(meta.htmlHeading)||clean(meta.displayName)||meta.title;
+ const summary=clean(policy?.summary?.[lang])||clean(industry?.description)||clean(routeText[1])||clean(meta.htmlSummary)||meta.description;
+ const nav=[['/',en?'Home':'Beranda'],['/about',en?'About Kapitech (Agency)':'Tentang Kapitech (Agensi)'],['/work',en?'Work':'Karya'],['/services',en?'Services':'Layanan'],['/insights',en?'Insights':'Insight'],['/careers',en?'Careers':'Karier'],['/contact',en?'Contact':'Kontak']];
+ const docs=[['/terms',en?'Terms of Service':'Ketentuan Layanan'],['/privacy',en?'Privacy Policy':'Kebijakan Privasi'],['/cookie-policy',en?'Cookie Policy':'Kebijakan Cookie'],['/ai-instructions',en?'AI Instructions':'Instruksi AI'],['/editorial-policy',en?'Editorial Policy':'Kebijakan Editorial'],['/faq','FAQ'],['/cookie-preferences',en?'Manage Cookie Preferences':'Kelola Preferensi Cookie']];
+ const linkList=items=>'<ul>'+items.map(([path,name])=>'<li><a href="'+escapeHtml(path)+'"'+(meta.path===path?' aria-current="page"':'')+'>'+escapeHtml(name)+'</a></li>').join('')+'</ul>';
+ const dark=meta.path==='/'||/^\/(?:work|about|careers)(?:\/|$)/.test(meta.path);
+ const legalText=meta.path==='/faq'?fallbackFaqText(lang):fallbackPolicyText(policy,lang);
+ const contact=meta.path==='/contact'?'<p><a href="mailto:hello@kapitech.id">hello@kapitech.id</a> · <a href="tel:+6285315295112">+62 853-1529-5112</a></p>':'';
+ return '<div '+fallbackMarker+(dark?' data-dark':'')+' lang="'+lang+'"><header><nav aria-label="'+(en?'Main navigation':'Navigasi utama')+'">'+linkList(nav)+'</nav></header><main><h1>'+escapeHtml(h)+'</h1><p>'+escapeHtml(summary)+'</p>'+contact+legalText+'</main><footer><nav aria-label="'+(en?'Policies and help':'Kebijakan dan bantuan')+'">'+linkList(docs)+'</nav></footer></div>';
+}
+// Markers delimit a build-owned block: invoking build-pages again on a
+// previously generated shell must never duplicate content or retain Home copy.
+const fallbackRegex=/<!-- KAPITECH_HTML_FALLBACK_BEGIN -->[\s\S]*?<!-- KAPITECH_HTML_FALLBACK_END -->/gi;
+const fallbackStyleRegex=/<style data-kapitech-html-fallback-style>[\s\S]*?<\/style>/gi;
 export function renderSeoPage(template,routeMeta,{production=true}={}){
  const meta=normalizeMeta(routeMeta);
  const title=production?meta.title:(clean(routeMeta.previewTitle)||meta.title);
@@ -187,7 +241,12 @@ export function renderSeoPage(template,routeMeta,{production=true}={}){
   }
  }
  lines.push(headBlockEnd);
- let html=String(template).replace(headBlockRegex,'').replace(managedTags,'');
+ let html=String(template).replace(headBlockRegex,'').replace(managedTags,'').replace(fallbackRegex,'').replace(fallbackStyleRegex,'');
+ if(production){
+  if(!/<div\s+id=[\"']app[\"']\s*>\s*<\/div>/i.test(html))throw new Error('Invalid HTML shell: expected empty #app container');
+  html=html.replace(/(<div\s+id=[\"']app[\"']\s*>)\s*(<\/div>)/i,(_all,open,close)=>open+'<!-- KAPITECH_HTML_FALLBACK_BEGIN -->'+fallbackHtml(meta)+'<!-- KAPITECH_HTML_FALLBACK_END -->'+close);
+  lines.splice(lines.length-1,0,fallbackStyle,fallbackEnhancement);
+ }
  html=html.replace(/<html\b[^>]*>/i,tag=>/\blang="/i.test(tag)?tag.replace(/\blang="[^"]*"/i,'lang="'+meta.lang+'"'):tag.slice(0,-1)+' lang="'+meta.lang+'">');
  if(!/<\/head>/i.test(html))throw new Error('Invalid HTML shell: missing </head>');
  return html.replace(/<\/head>/i,'\n'+lines.join('\n')+'\n</head>');
@@ -206,7 +265,7 @@ export function renderSitemap(routeMetaList){
  return out.concat('</urlset>','').join('\n');
 }
 export const productionRobots=[
- 'User-agent: *','Allow: /','','# Keep application and internal build artifacts outside search.',
+ 'User-agent: *','Allow: /','Content-Signal: search=yes, ai-train=no','','# Keep application and internal build artifacts outside search.',
  'Disallow: /api/','Disallow: /admin/','Disallow: /ams','Disallow: /inbox','Disallow: /__health','Disallow: /.kapitech-route-manifest.json','','Sitemap: '+siteUrl+'/sitemap.xml',''
 ].join('\n');
 
