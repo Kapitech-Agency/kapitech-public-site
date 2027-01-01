@@ -143,7 +143,7 @@ export function addAiApacheRules(rules,allMetas){
   'RewriteCond %{THE_REQUEST} "^[A-Z]+[[:space:]]+/[^? ]+\\.md(?:[? ])" [NC]',
   'RewriteRule ^ - [E=KAPITECH_DIRECT_MD:1]'
  ].join('\n')).replace(anchor,insert.join('\n')+'\n'+anchor);
- const head=['','# Public text variants and canonical alternate discovery.','<IfModule mod_mime.c>','  AddType text/markdown .md','  AddCharset UTF-8 .md','</IfModule>','<IfModule mod_headers.c>','  <FilesMatch "\\.(?:html|md)$">','    Header always merge Vary "Accept"','  </FilesMatch>','  <FilesMatch "\\.md$">','    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"','  </FilesMatch>','  <Files "llms.txt">','    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"','  </Files>','  Header always set X-Robots-Tag "noindex, follow" env=KAPITECH_DIRECT_MD','  <FilesMatch "\\.html$">','    Header always merge Link "<'+siteUrl+'/llms.txt>; rel=alternate; type=\\"text/plain\\""','  </FilesMatch>'];
+ const head=['','# Public text variants and canonical alternate discovery.','<IfModule mod_mime.c>','  AddType text/markdown .md','  AddCharset UTF-8 .md','</IfModule>','<IfModule mod_headers.c>','  <FilesMatch "\\.(?:html|md)$">','    Header always merge Vary "Accept"','  </FilesMatch>','  <FilesMatch "\\.md$">','    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"','  </FilesMatch>','  <Files "llms.txt">','    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"','  </Files>','  Header always set X-Robots-Tag "noindex, follow" env=KAPITECH_DIRECT_MD','  <FilesMatch "\\.html$">','    Header always merge Link "<'+siteUrl+'/llms.txt>; rel=alternate"','  </FilesMatch>'];
  head.push('</IfModule>','');
  return result+'\n'+head.join('\n');
 }
