@@ -1,29 +1,7 @@
-# Kapitech Public Site
-
-Public-facing website for Kapitech Agency.
-
-## Included
-
-- Public agency pages and routing
-- Public-facing navigation, footer, contact and career forms
-- Portfolio, services, case studies and company pages
-- Public CMS hydration hooks with local fallbacks
-- Public assets and SEO files
-
-## Stack
-
-React 19, Vite, TypeScript, Tailwind CSS v4, Motion, Lucide Icons and React Router.
-
-## Development
-
-`bun install`
-
-`bun run dev`
-
-## Verification
-
-`bun run lint`
-
-`bun run build`
-
-This repository contains the Public Site only. AMS/admin/server/database code is intentionally excluded.
+# Kapitech public website — V11
+Approved V11 visual design, connected to the existing AMS public CMS. The production build uses Node 22 and Vite, produces static HTML with canonical metadata, redirects and Apache routing in dist. No admin credentials, production mock writes, or AMS database changes are part of this release.
+- npm ci
+- npm run lint
+- npm run build
+- npm run test
+Hostinger's existing static deployment builds with npm run build. Public CMS reads and submission receipts use the existing AMS public API. New CMS detail pages are resolved at runtime; SEO documents and sitemap reflect the published CMS build snapshot.

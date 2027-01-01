@@ -1,5 +1,3 @@
-Kapitech deployment health check
-Baseline commit: 1806745b9054fe16341ef4eed57fcd17c91a8b0e
-Required deployed baseline: 1806745b9054fe16341ef4eed57fcd17c91a8b0e
-Build: Hostinger Node.js 22 / npm run build
-Expected deployment root: public_html
+Kapitech public website — V11 CMS release
+Approved visual source: 51790d25a734b5dba8b7f589f97f4d73818bf6da
+Previous production: a09083d0810895fcb3ceecbbbdad2b911a382438

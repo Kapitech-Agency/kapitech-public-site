@@ -1,0 +1,739 @@
+{
+  "projects": [
+    {
+      "id": "verified_case_reve_space_custom_web_cms",
+      "slug": "reve-space-custom-website-cms",
+      "title": "Reve Space Custom Website & CMS",
+      "industry": "Photography & Creative Services",
+      "aliases": [
+        "reve-space-custom-website-and-cms",
+        "verified-case-reve-space-custom-web-cms"
+      ]
+    },
+    {
+      "id": "verified_case_sababay_winery_event_video",
+      "slug": "sababay-winery-event-video-tron-opening-bali",
+      "title": "Sababay Winery Event Video — Tron Opening in Bali",
+      "industry": "Winery & Events",
+      "aliases": [
+        "sababay-winery-event-video-tron-opening-in-bali",
+        "verified-case-sababay-winery-event-video"
+      ]
+    },
+    {
+      "id": "verified_case_navees_gold_video_social",
+      "slug": "navees-gold-video-production-social-content",
+      "title": "Navees Gold Video Production & Social Content",
+      "industry": "Gold Retail & Financial Products",
+      "aliases": [
+        "navees-gold",
+        "navees-gold-video-production-and-social-content",
+        "verified-case-navees-gold-video-social"
+      ]
+    },
+    {
+      "id": "verified_case_pertamina_sales_management_system",
+      "slug": "pertamina-sales-management-system",
+      "title": "Pertamina Sales Management System",
+      "industry": "Energy & Enterprise Operations",
+      "aliases": [
+        "pertamina-sales-management",
+        "pertamina-sales-management-system",
+        "verified-case-pertamina-sales-management-system"
+      ]
+    },
+    {
+      "id": "verified_case_sombong_padel_event_design",
+      "slug": "sombong-padel-night-design-mockup",
+      "title": "Sombong Padel Night Design & Mockup",
+      "industry": "Events & Sports",
+      "aliases": [
+        "sombong-padel-night-design-and-mockup",
+        "verified-case-sombong-padel-event-design"
+      ]
+    },
+    {
+      "id": "verified_case_ina_solusi_company_website",
+      "slug": "pt-ina-solusi-indonesia-corporate-website",
+      "title": "PT INA Solusi Indonesia Corporate Website",
+      "industry": "Corporate Services",
+      "aliases": [
+        "ina-solusi-indonesia",
+        "pt-ina-solusi-indonesia-corporate-website",
+        "verified-case-ina-solusi-company-website"
+      ]
+    },
+    {
+      "id": "verified_case_mobilku_social_design",
+      "slug": "mobilku-social-media-visual-design",
+      "title": "Mobilku.com Social Media & Visual Design",
+      "industry": "Automotive",
+      "aliases": [
+        "mobilku",
+        "mobilku-com-social-media-and-visual-design",
+        "verified-case-mobilku-social-design"
+      ]
+    },
+    {
+      "id": "apex-global-low-latency-server-fleet",
+      "slug": "apex-global-low-latency-server-fleet",
+      "title": "Apex Global Multi-Region Low-Latency Server Fleet",
+      "industry": "Gaming Cloud Infrastructure Global",
+      "aliases": [
+        "apex-global-low-latency-server-fleet",
+        "apex-global-multi-region-low-latency-server-fleet"
+      ]
+    },
+    {
+      "id": "telkomsel-partner-devops-cicd",
+      "slug": "telkomsel-partner-devops-cicd",
+      "title": "Telekomunikasi Partner DevOps Automation & 24/7 SLA",
+      "industry": "Telekomunikasi & DevOps Indonesia",
+      "aliases": [
+        "telekomunikasi-partner-devops-automation-and-24-7-sla",
+        "telkomsel-partner-devops-cicd"
+      ]
+    },
+    {
+      "id": "rs-pondok-indah-hybrid-cloud-infra",
+      "slug": "rs-pondok-indah-hybrid-cloud-infra",
+      "title": "RS Pondok Indah Group Hybrid Cloud & PACS Archiving",
+      "industry": "Healthcare IT & Infrastruktur Medis Indonesia",
+      "aliases": [
+        "rs-pondok-indah-group-hybrid-cloud-and-pacs-archiving",
+        "rs-pondok-indah-hybrid-cloud-infra"
+      ]
+    },
+    {
+      "id": "tokopedia-kubernetes-autoscaling-infra",
+      "slug": "tokopedia-kubernetes-autoscaling-infra",
+      "title": "Toko Digital Nusantara Kubernetes Multi-Region Autoscaling",
+      "industry": "E-Commerce Cloud Architecture Indonesia",
+      "aliases": [
+        "toko-digital-nusantara-kubernetes-multi-region-autoscaling",
+        "tokopedia-kubernetes-autoscaling-infra"
+      ]
+    },
+    {
+      "id": "bank-mandiri-mitra-cloud-migration",
+      "slug": "bank-mandiri-mitra-cloud-migration",
+      "title": "Mitra Finansial Mandiri 24/7 Cloud Migration & Managed SLA",
+      "industry": "FinTech & Cloud Infrastructure Indonesia",
+      "aliases": [
+        "bank-mandiri-mitra-cloud-migration",
+        "mitra-finansial-mandiri-24-7-cloud-migration-and-managed-sla"
+      ]
+    },
+    {
+      "id": "vanguard-global-asset-erp",
+      "slug": "vanguard-global-asset-erp",
+      "title": "Vanguard Global Enterprise Resource & Portfolio ERP",
+      "industry": "Asset Management & Enterprise ERP Global",
+      "aliases": [
+        "vanguard-global-asset-erp",
+        "vanguard-global-enterprise-resource-and-portfolio-erp"
+      ]
+    },
+    {
+      "id": "distribusi-farmasi-bpom-erp",
+      "slug": "distribusi-farmasi-bpom-erp",
+      "title": "Sehat Farma BPOM CDOB Compliant Distribution ERP",
+      "industry": "Farmasi & Distribusi Medis Indonesia",
+      "aliases": [
+        "distribusi-farmasi-bpom-erp",
+        "sehat-farma-bpom-cdob-compliant-distribution-erp"
+      ]
+    },
+    {
+      "id": "omniretail-warehouse-pos-erp",
+      "slug": "omniretail-warehouse-pos-erp",
+      "title": "Retailindo Nusantara Multi-Warehouse & POS ERP",
+      "industry": "Retail FMCG & Distribusi Nasional Indonesia",
+      "aliases": [
+        "omniretail-warehouse-pos-erp",
+        "retailindo-nusantara-multi-warehouse-and-pos-erp"
+      ]
+    },
+    {
+      "id": "kalla-property-crm-sales-pipeline",
+      "slug": "kalla-property-crm-sales-pipeline",
+      "title": "Kalla Properti Multi-Tenant CRM & Sales Pipeline",
+      "industry": "Real Estate & Properti Komersial Indonesia",
+      "aliases": [
+        "kalla-properti-multi-tenant-crm-and-sales-pipeline",
+        "kalla-property-crm-sales-pipeline"
+      ]
+    },
+    {
+      "id": "pabrik-cikarang-multiplant-erp",
+      "slug": "pabrik-cikarang-multiplant-erp",
+      "title": "Astra Manufaktur Cikarang Multi-Plant ERP System",
+      "industry": "Manufaktur Otomotif & ERP Cikarang-Karawang",
+      "aliases": [
+        "astra-manufaktur-cikarang-multi-plant-erp-system",
+        "pabrik-cikarang-multiplant-erp"
+      ]
+    },
+    {
+      "id": "syncra-collaborative-design-engine",
+      "slug": "syncra-collaborative-design-engine",
+      "title": "Syncra Collaborative Canvas Web Application",
+      "industry": "Productivity & Creative SaaS Global",
+      "aliases": [
+        "syncra-collaborative-canvas-web-application",
+        "syncra-collaborative-design-engine"
+      ]
+    },
+    {
+      "id": "hrnusantara-enterprise-payroll-saas",
+      "slug": "hrnusantara-enterprise-payroll-saas",
+      "title": "HRNusantara Enterprise Payroll & PPh 21 SaaS",
+      "industry": "HRTech & Payroll SaaS Indonesia",
+      "aliases": [
+        "hrnusantara-enterprise-payroll-and-pph-21-saas",
+        "hrnusantara-enterprise-payroll-saas"
+      ]
+    },
+    {
+      "id": "tanimakmur-agritech-supply-chain",
+      "slug": "tanimakmur-agritech-supply-chain",
+      "title": "TaniMakmur Agritech Supply Chain Web Portal",
+      "industry": "Agritech & Rantai Pasok Pangan Indonesia",
+      "aliases": [
+        "tanimakmur-agritech-supply-chain",
+        "tanimakmur-agritech-supply-chain-web-portal"
+      ]
+    },
+    {
+      "id": "medikapro-hospital-emr-saas",
+      "slug": "medikapro-hospital-emr-saas",
+      "title": "MedikaPro Hospital Electronic Medical Records (EMR) SaaS",
+      "industry": "HealthTech & Rumah Sakit Indonesia",
+      "aliases": [
+        "medikapro-hospital-electronic-medical-records-emr-saas",
+        "medikapro-hospital-emr-saas"
+      ]
+    },
+    {
+      "id": "midtrans-qris-merchant-dashboard",
+      "slug": "midtrans-qris-merchant-dashboard",
+      "title": "Nusantara Pay QRIS Real-Time Merchant Dashboard",
+      "industry": "FinTech & Payment Gateway SaaS Indonesia",
+      "aliases": [
+        "midtrans-qris-merchant-dashboard",
+        "nusantara-pay-qris-real-time-merchant-dashboard"
+      ]
+    },
+    {
+      "id": "aethelgard-luxury-jewelry-boutique",
+      "slug": "aethelgard-luxury-jewelry-boutique",
+      "title": "Aethelgard High-Jewelry Digital Boutique",
+      "industry": "Luxury E-Commerce & Haute Joaillerie Global",
+      "aliases": [
+        "aethelgard-high-jewelry-digital-boutique",
+        "aethelgard-luxury-jewelry-boutique"
+      ]
+    },
+    {
+      "id": "kopi-kenangan-roastery-online",
+      "slug": "kopi-kenangan-roastery-online",
+      "title": "Kopi Kenangan Online Roastery & Bean Subscription",
+      "industry": "Retail Kopi & D2C Indonesia",
+      "aliases": [
+        "kopi-kenangan-online-roastery-and-bean-subscription",
+        "kopi-kenangan-roastery-online"
+      ]
+    },
+    {
+      "id": "jati-jepara-furniture-export-store",
+      "slug": "jati-jepara-furniture-export-store",
+      "title": "Furnitur Jati Jepara Global D2C Export Store",
+      "industry": "Mebel, Kayu Jati & Ekspor Indonesia",
+      "aliases": [
+        "furnitur-jati-jepara-global-d2c-export-store",
+        "jati-jepara-furniture-export-store"
+      ]
+    },
+    {
+      "id": "aura-skincare-headless-store",
+      "slug": "aura-skincare-headless-store",
+      "title": "Aura Kosmetika D2C Beauty Store & Subscriptions",
+      "industry": "Beauty & Wellness E-Commerce Indonesia",
+      "aliases": [
+        "aura-kosmetika-d2c-beauty-store-and-subscriptions",
+        "aura-skincare-headless-store"
+      ]
+    },
+    {
+      "id": "batik-keris-modern-ecommerce",
+      "slug": "batik-keris-modern-ecommerce",
+      "title": "Batik Keris Nusantara Headless Flagship Storefront",
+      "industry": "Retail Fashion & E-Commerce Indonesia",
+      "aliases": [
+        "batik-keris-modern-ecommerce",
+        "batik-keris-nusantara-headless-flagship-storefront"
+      ]
+    },
+    {
+      "id": "vanguard-wealth-portal",
+      "slug": "vanguard-wealth-portal",
+      "title": "Vanguard Private Wealth Management Portal",
+      "industry": "Financial Advisory & Wealth Global",
+      "aliases": [
+        "vanguard-private-wealth-management-portal",
+        "vanguard-wealth-portal"
+      ]
+    },
+    {
+      "id": "adhi-rekayasa-konstruksi-portal",
+      "slug": "adhi-rekayasa-konstruksi-portal",
+      "title": "Adhi Rekayasa Konstruksi BUMN & Infrastructure Portal",
+      "industry": "Konstruksi, Jembatan & Infrastruktur Indonesia",
+      "aliases": [
+        "adhi-rekayasa-konstruksi-bumn-and-infrastructure-portal",
+        "adhi-rekayasa-konstruksi-portal"
+      ]
+    },
+    {
+      "id": "bumi-energi-terbarukan-portal",
+      "slug": "bumi-energi-terbarukan-portal",
+      "title": "Bumi Energi Hijau Nusantara Corporate Website",
+      "industry": "Energi Terbarukan & Solar Panel Indonesia",
+      "aliases": [
+        "bumi-energi-hijau-nusantara-corporate-website",
+        "bumi-energi-terbarukan-portal"
+      ]
+    },
+    {
+      "id": "indorama-tekstil-corporate-website",
+      "slug": "indorama-tekstil-corporate-website",
+      "title": "Indorama Tekstil Industri Global Export Portal",
+      "industry": "Manufaktur Tekstil & Ekspor Indonesia",
+      "aliases": [
+        "indorama-tekstil-corporate-website",
+        "indorama-tekstil-industri-global-export-portal"
+      ]
+    },
+    {
+      "id": "samudera-logistik-maritim-portal",
+      "slug": "samudera-logistik-maritim-portal",
+      "title": "Samudera Logistik Maritim Corporate Portal",
+      "industry": "Pelayaran, Ekspedisi & Logistik Indonesia",
+      "aliases": [
+        "samudera-logistik-maritim-corporate-portal",
+        "samudera-logistik-maritim-portal"
+      ]
+    },
+    {
+      "id": "kronos-chronograph-3d-webgl",
+      "slug": "kronos-chronograph-3d-webgl",
+      "title": "Kronos Master Chronograph 3D Interactive WebGL",
+      "industry": "Haute Horlogerie & Luxury Goods Global",
+      "aliases": [
+        "kronos-chronograph-3d-webgl",
+        "kronos-master-chronograph-3d-interactive-webgl"
+      ]
+    },
+    {
+      "id": "indorobotics-agv-3d-industrial",
+      "slug": "indorobotics-agv-3d-industrial",
+      "title": "IndoRobotics Autonomous Warehouse AGV 3D Showcase",
+      "industry": "Otomasi Industri & Robotika Cikarang",
+      "aliases": [
+        "indorobotics-agv-3d-industrial",
+        "indorobotics-autonomous-warehouse-agv-3d-showcase"
+      ]
+    },
+    {
+      "id": "samudra-bali-villa-3d-showcase",
+      "slug": "samudra-bali-villa-3d-showcase",
+      "title": "Samudra Beachfront Luxury Villa 3D Virtual Experience",
+      "industry": "Real Estate & Villa Mewah Canggu Bali",
+      "aliases": [
+        "samudra-bali-villa-3d-showcase",
+        "samudra-beachfront-luxury-villa-3d-virtual-experience"
+      ]
+    },
+    {
+      "id": "senopati-penthouse-3d-architectural",
+      "slug": "senopati-penthouse-3d-architectural",
+      "title": "The Peak Senopati Luxury Penthouse 3D Architectural Render",
+      "industry": "Arsitektur & Real Estate Jakarta Selatan",
+      "aliases": [
+        "senopati-penthouse-3d-architectural",
+        "the-peak-senopati-luxury-penthouse-3d-architectural-render"
+      ]
+    },
+    {
+      "id": "lumina-esg-whitepaper-design",
+      "slug": "lumina-esg-whitepaper-design",
+      "title": "Lumina Global Climate & Carbon Whitepaper",
+      "industry": "Clean Energy & Global Think Tank",
+      "aliases": [
+        "lumina-esg-whitepaper-design",
+        "lumina-global-climate-and-carbon-whitepaper"
+      ]
+    },
+    {
+      "id": "sinar-mas-land-property-lookbook",
+      "slug": "sinar-mas-land-property-lookbook",
+      "title": "Sinar Mas Land Luxury Property Editorial Lookbook",
+      "industry": "Real Estate & Properti Mewah BSD City",
+      "aliases": [
+        "sinar-mas-land-luxury-property-editorial-lookbook",
+        "sinar-mas-land-property-lookbook"
+      ]
+    },
+    {
+      "id": "nusantara-venture-pitch-deck",
+      "slug": "nusantara-venture-pitch-deck",
+      "title": "Nusantara Capital Series B Investor Pitch Deck",
+      "industry": "Venture Capital & Startup FinTech Indonesia",
+      "aliases": [
+        "nusantara-capital-series-b-investor-pitch-deck",
+        "nusantara-venture-pitch-deck"
+      ]
+    },
+    {
+      "id": "telkom-akses-sustainability-report",
+      "slug": "telkom-akses-sustainability-report",
+      "title": "PT Telkom Akses Sustainability & Annual Report",
+      "industry": "Telekomunikasi & Korporat BUMN Indonesia",
+      "aliases": [
+        "pt-telkom-akses-sustainability-and-annual-report",
+        "telkom-akses-sustainability-report"
+      ]
+    },
+    {
+      "id": "apex-esports-championship-broadcast",
+      "slug": "apex-esports-championship-broadcast",
+      "title": "Apex Esports Global Championship Broadcast Motion",
+      "industry": "Gaming & Live Streaming Global",
+      "aliases": [
+        "apex-esports-championship-broadcast",
+        "apex-esports-global-championship-broadcast-motion"
+      ]
+    },
+    {
+      "id": "mrt-jakarta-digital-signage-motion",
+      "slug": "mrt-jakarta-digital-signage-motion",
+      "title": "MRT Jakarta Passenger Wayfinding & Digital Signage",
+      "industry": "Transportasi Publik & Smart City Indonesia",
+      "aliases": [
+        "mrt-jakarta-digital-signage-motion",
+        "mrt-jakarta-passenger-wayfinding-and-digital-signage"
+      ]
+    },
+    {
+      "id": "glowskin-d2c-social-motion-kit",
+      "slug": "glowskin-d2c-social-motion-kit",
+      "title": "GlowSkin Indonesia D2C Motion Ad Suite",
+      "industry": "Beauty & Skincare D2C Indonesia",
+      "aliases": [
+        "glowskin-d2c-social-motion-kit",
+        "glowskin-indonesia-d2c-motion-ad-suite"
+      ]
+    },
+    {
+      "id": "tokopedia-mega-promo-kinetic-motion",
+      "slug": "tokopedia-mega-promo-kinetic-motion",
+      "title": "Toko Digital Nusantara National 3D OOH & Kinetic Motion",
+      "industry": "E-Commerce & Digital Advertising Indonesia",
+      "aliases": [
+        "toko-digital-nusantara-national-3d-ooh-and-kinetic-motion",
+        "tokopedia-mega-promo-kinetic-motion"
+      ]
+    },
+    {
+      "id": "aethelgard-fine-jewelry-branding",
+      "slug": "aethelgard-fine-jewelry-branding",
+      "title": "Aethelgard High-Jewelry Global Brand System",
+      "industry": "Luxury Goods & Haute Horlogerie Global",
+      "aliases": [
+        "aethelgard-fine-jewelry-branding",
+        "aethelgard-high-jewelry-global-brand-system"
+      ]
+    },
+    {
+      "id": "titik-temu-coffee-brand-identity",
+      "slug": "titik-temu-coffee-brand-identity",
+      "title": "Kopi Titik Temu Franchise Identity System",
+      "industry": "F&B & Coffee Franchise Indonesia",
+      "aliases": [
+        "kopi-titik-temu-franchise-identity-system",
+        "titik-temu-coffee-brand-identity"
+      ]
+    },
+    {
+      "id": "danar-kencana-batik-heritage-rebrand",
+      "slug": "danar-kencana-batik-heritage-rebrand",
+      "title": "Batik Danar Kencana Modern Heritage Rebranding",
+      "industry": "Fashion Heritage & Retail Indonesia",
+      "aliases": [
+        "batik-danar-kencana-modern-heritage-rebranding",
+        "danar-kencana-batik-heritage-rebrand"
+      ]
+    },
+    {
+      "id": "kalyana-bali-hospitality-branding",
+      "slug": "kalyana-bali-hospitality-branding",
+      "title": "Kalyana Sanctuary Resorts & Spa Brand Identity",
+      "industry": "Hospitality & Luxury Wellness Bali",
+      "aliases": [
+        "kalyana-bali-hospitality-branding",
+        "kalyana-sanctuary-resorts-and-spa-brand-identity"
+      ]
+    },
+    {
+      "id": "wonderful-indonesia-eco-tourism-animation",
+      "slug": "wonderful-indonesia-eco-tourism-animation",
+      "title": "Wonderful Indonesia Eco-Tourism Campaign Motion",
+      "industry": "Pariwisata & Kebudayaan Indonesia",
+      "aliases": [
+        "wonderful-indonesia-eco-tourism-animation",
+        "wonderful-indonesia-eco-tourism-campaign-motion"
+      ]
+    },
+    {
+      "id": "vanguard-lottie-saas-kit",
+      "slug": "vanguard-lottie-saas-kit",
+      "title": "Vanguard SaaS Animated Lottie Asset Kit",
+      "industry": "Enterprise SaaS Global",
+      "aliases": [
+        "vanguard-lottie-saas-kit",
+        "vanguard-saas-animated-lottie-asset-kit"
+      ]
+    },
+    {
+      "id": "ruangedu-math-animated-curriculum",
+      "slug": "ruangedu-math-animated-curriculum",
+      "title": "RuangEdu Interactive Animated Math Series",
+      "industry": "EdTech & Animasi Edukasi Indonesia",
+      "aliases": [
+        "ruangedu-interactive-animated-math-series",
+        "ruangedu-math-animated-curriculum"
+      ]
+    },
+    {
+      "id": "qris-bi-fast-explainer-animation",
+      "slug": "qris-bi-fast-explainer-animation",
+      "title": "Asosiasi Sistem Pembayaran QRIS Explainer Series",
+      "industry": "FinTech & Edukasi Finansial Indonesia",
+      "aliases": [
+        "asosiasi-sistem-pembayaran-qris-explainer-series",
+        "qris-bi-fast-explainer-animation"
+      ]
+    },
+    {
+      "id": "hyperion-electric-commercial",
+      "slug": "hyperion-electric-commercial",
+      "title": "Hyperion GT Electric Supercar Global Launch",
+      "industry": "Automotive & CleanTech Global",
+      "aliases": [
+        "hyperion-electric-commercial",
+        "hyperion-gt-electric-supercar-global-launch"
+      ]
+    },
+    {
+      "id": "java-heritage-coffee-documentary",
+      "slug": "java-heritage-coffee-documentary",
+      "title": "Java Heritage Coffee Roasters Documentary",
+      "industry": "F&B & Kopi Nusantara Indonesia",
+      "aliases": [
+        "java-heritage-coffee-documentary",
+        "java-heritage-coffee-roasters-documentary"
+      ]
+    },
+    {
+      "id": "ayana-bali-luxury-wedding-film",
+      "slug": "ayana-bali-luxury-wedding-film",
+      "title": "The Royal Ayana Estate Bali Wedding Film",
+      "industry": "Hospitality & Luxury Wedding Bali",
+      "aliases": [
+        "ayana-bali-luxury-wedding-film",
+        "the-royal-ayana-estate-bali-wedding-film"
+      ]
+    },
+    {
+      "id": "astra-motor-commercial-tvc",
+      "slug": "astra-motor-commercial-tvc",
+      "title": "Astra Otomotif Commercial TVC Campaign",
+      "industry": "Otomotif & Komersial TVC Indonesia",
+      "aliases": [
+        "astra-motor-commercial-tvc",
+        "astra-otomotif-commercial-tvc-campaign"
+      ]
+    },
+    {
+      "id": "bursa-efek-nusantara-terminal-ui",
+      "slug": "bursa-efek-nusantara-terminal-ui",
+      "title": "Nusantara Capital Pro Trading Terminal",
+      "industry": "Finansial & Pasar Modal Indonesia",
+      "aliases": [
+        "bursa-efek-nusantara-terminal-ui",
+        "nusantara-capital-pro-trading-terminal"
+      ]
+    },
+    {
+      "id": "logistik-cepat-nusantara-driver-ui",
+      "slug": "logistik-cepat-nusantara-driver-ui",
+      "title": "Logistik Cepat Nusantara Fleet Driver App",
+      "industry": "Logistics & Supply Chain Indonesia",
+      "aliases": [
+        "logistik-cepat-nusantara-driver-ui",
+        "logistik-cepat-nusantara-fleet-driver-app"
+      ]
+    },
+    {
+      "id": "prism-ai-analytics-ui",
+      "slug": "prism-ai-analytics-ui",
+      "title": "Prism AI Enterprise Workflow Studio",
+      "industry": "Enterprise AI SaaS Global",
+      "aliases": [
+        "prism-ai-analytics-ui",
+        "prism-ai-enterprise-workflow-studio"
+      ]
+    },
+    {
+      "id": "siloam-care-telehealth-ui",
+      "slug": "siloam-care-telehealth-ui",
+      "title": "Siloam Digital Care Telemedicine App",
+      "industry": "Healthcare & MedTech Indonesia",
+      "aliases": [
+        "siloam-care-telehealth-ui",
+        "siloam-digital-care-telemedicine-app"
+      ]
+    },
+    {
+      "id": "bank-digital-nusantara-mobile",
+      "slug": "bank-digital-nusantara-mobile",
+      "title": "Bank Digital Nusantara Mobile Banking",
+      "industry": "FinTech & Perbankan Indonesia",
+      "aliases": [
+        "bank-digital-nusantara-mobile",
+        "bank-digital-nusantara-mobile-banking"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "slug": "wow-websites",
+      "title": "WOW Websites",
+      "type": "service"
+    },
+    {
+      "slug": "corporate-websites",
+      "title": "Corporate Websites",
+      "type": "service"
+    },
+    {
+      "slug": "landing-page",
+      "title": "Landing page",
+      "type": "service"
+    },
+    {
+      "slug": "mvp-development",
+      "title": "MVP Development",
+      "type": "service"
+    },
+    {
+      "slug": "web-development",
+      "title": "Web Development",
+      "type": "service"
+    },
+    {
+      "slug": "product-ux-ui-audit",
+      "title": "Product UX/UI Audit",
+      "type": "service"
+    },
+    {
+      "slug": "website-redesign",
+      "title": "Website Redesign",
+      "type": "service"
+    },
+    {
+      "slug": "website-design",
+      "title": "Website Design",
+      "type": "service"
+    },
+    {
+      "slug": "ui-ux-design",
+      "title": "UI/UX Design",
+      "type": "service"
+    },
+    {
+      "slug": "rebranding",
+      "title": "Rebranding",
+      "type": "service"
+    },
+    {
+      "slug": "graphic-design",
+      "title": "Graphic Design",
+      "type": "service"
+    },
+    {
+      "slug": "logo-design",
+      "title": "Logo Design",
+      "type": "service"
+    },
+    {
+      "slug": "brand-identity",
+      "title": "Brand Identity",
+      "type": "service"
+    },
+    {
+      "slug": "pitch-deck",
+      "title": "Pitch Deck",
+      "type": "service"
+    },
+    {
+      "slug": "team-extension",
+      "title": "TEAM EXTENSION",
+      "type": "solution"
+    },
+    {
+      "slug": "product-redesign",
+      "title": "PRODUCT REDESIGN",
+      "type": "solution"
+    },
+    {
+      "slug": "mvp-design",
+      "title": "MVP DESIGN",
+      "type": "solution"
+    }
+  ],
+  "industries": [
+    {
+      "slug": "fintech",
+      "label": "FinTech & Financial Services"
+    },
+    {
+      "slug": "healthcare",
+      "label": "Healthcare & HealthTech"
+    },
+    {
+      "slug": "saas",
+      "label": "AI, SaaS & Digital Products"
+    },
+    {
+      "slug": "commerce",
+      "label": "Commerce & Consumer"
+    },
+    {
+      "slug": "industrial",
+      "label": "Industrial & Infrastructure"
+    },
+    {
+      "slug": "mobility",
+      "label": "Mobility & Logistics"
+    },
+    {
+      "slug": "hospitality",
+      "label": "Hospitality, Property & Lifestyle"
+    },
+    {
+      "slug": "media",
+      "label": "Media, Gaming & Culture"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Linea Residence neighborhood, Paku Jaya, South Tangerang.
+Original 3D scene generated for this preview using geospatial geometry downloaded on 2027-01-02 from OpenStreetMap API bbox 106.6765,-6.246,106.6865,-6.2365. The mapped neighborhood itself is OpenStreetMap way 1239402137.
+Map data © OpenStreetMap contributors, Open Database License (ODbL 1.0).
+https://www.openstreetmap.org/copyright
+https://www.openstreetmap.org/way/1239402137
+Buildings use mapped footprints; heights and surfaces are approximate (observed tags used where available). Orientation, depth, materials and lighting are original visualization choices. Unmapped buildings are intentionally omitted. This is not aerial photography or a precise office pin.

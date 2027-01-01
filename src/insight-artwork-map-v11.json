@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "mvp-vs-prototype-vs-proof-of-concept-guide",
+    "coverImage": "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/cover-v10.webp",
+    "imageUrls": [
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/validate.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/learning-loop.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/comparison.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/decision-tree.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/framework.svg"
+    ]
+  },
+  {
+    "slug": "mvp-vs-prototype-vs-proof-of-concept",
+    "coverImage": "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/cover-v10.webp",
+    "imageUrls": [
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/validate-id.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/learning-loop-id.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/comparison-id.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/decision-tree-id.svg",
+      "/insights-v5/mvp-vs-prototype-vs-proof-of-concept/framework-id.svg"
+    ]
+  },
+  {
+    "slug": "website-cost-indonesia-guide",
+    "coverImage": "/insights-v5/website-cost-indonesia/cover-v10.webp",
+    "imageUrls": [
+      "/insights-v5/website-cost-indonesia/hero.svg",
+      "/insights-v5/website-cost-indonesia/decision-map.svg",
+      "/insights-v5/website-cost-indonesia/comparison.svg",
+      "/insights-v5/website-cost-indonesia/scenario.svg"
+    ]
+  },
+  {
+    "slug": "wordpress-vs-custom-website",
+    "coverImage": "/insights-v5/wordpress-vs-custom-website/cover-v10.webp",
+    "imageUrls": [
+      "/insights-v5/wordpress-vs-custom-website/hero.svg",
+      "/insights-v5/wordpress-vs-custom-website/decision-map.svg",
+      "/insights-v5/wordpress-vs-custom-website/requirements-map.svg",
+      "/insights-v5/wordpress-vs-custom-website/comparison.svg",
+      "/insights-v5/wordpress-vs-custom-website/scenario.svg"
+    ]
+  },
+  {
+    "slug": "corporate-website-vs-landing-page",
+    "coverImage": "/insights-v5/corporate-website-vs-landing-page/cover-v10.webp",
+    "imageUrls": [
+      "/insights-v5/corporate-website-vs-landing-page/hero.svg",
+      "/insights-v5/corporate-website-vs-landing-page/decision-map.svg",
+      "/insights-v5/corporate-website-vs-landing-page/requirements-map.svg",
+      "/insights-v5/corporate-website-vs-landing-page/comparison.svg",
+      "/insights-v5/corporate-website-vs-landing-page/scenario.svg"
+    ]
+  },
+  {
+    "slug": "choose-web-development-agency-indonesia",
+    "coverImage": "/insights-v5/choose-web-development-agency-indonesia/cover-v10.webp",
+    "imageUrls": [
+      "/insights-v5/choose-web-development-agency-indonesia/hero.svg",
+      "/insights-v5/choose-web-development-agency-indonesia/decision-map.svg",
+      "/insights-v5/choose-web-development-agency-indonesia/requirements-map.svg",
+      "/insights-v5/choose-web-development-agency-indonesia/comparison.svg",
+      "/insights-v5/choose-web-development-agency-indonesia/scenario.svg"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+/* Non-modal first-visit notice, consistent with Kapitech V11's light paper,
+   black type and rounded edge system. Both choices are equally actionable. */
+body.has-kapitech-cookie-banner{padding-bottom:var(--kapitech-cookie-banner-space,150px)}
+.kapi-cookie-v11{position:fixed;z-index:180;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(920px,calc(100% - 32px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:#fafbfc;color:#141618;border:1px solid #d2d6d9;border-radius:calc(var(--radius,24px) - 2px);padding:20px 22px;box-shadow:0 12px 48px #1012141c;animation:kapi-cookie-open .24s ease both}
+@keyframes kapi-cookie-open{from{opacity:0}to{opacity:1}}
+.kapi-cookie-v11-title{font-size:18px;line-height:1.18;font-weight:700;letter-spacing:-.026em;margin:0;color:#151719}
+.kapi-cookie-v11-description{font-size:13px;line-height:1.46;color:#535a60;margin:8px 0 0;max-width:60ch}
+.kapi-cookie-v11-links{display:flex;flex-wrap:wrap;gap:8px 17px;margin-top:9px}
+.kapi-cookie-v11-links a{font-size:12px;line-height:1.4;color:#50585e;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s}
+.kapi-cookie-v11-links a:hover{color:#101214}
+.kapi-cookie-v11-actions{display:flex;gap:8px;flex-shrink:0}
+.kapi-cookie-v11-actions button{min-height:44px;border-radius:999px;padding:10px 16px;border:1px solid #222528;color:#131517;background:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.2;cursor:pointer;transition:background-color .22s,color .22s,border-color .22s}
+.kapi-cookie-v11-actions button:is(:hover,:focus-visible){background:#151719;color:#fff;border-color:#151719}
+.kapi-cookie-v11 :is(button,a):focus-visible{outline:2px solid #7a8186;outline-offset:3px}
+@media(max-width:850px){
+ .kapi-cookie-v11{grid-template-columns:1fr;gap:15px;max-width:570px}
+ .kapi-cookie-v11-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kapi-cookie-v11-actions button{white-space:normal;overflow-wrap:break-word}
+}
+@media(max-width:480px){
+ .kapi-cookie-v11{width:calc(100% - 24px);bottom:max(10px,env(safe-area-inset-bottom));padding:15px;border-radius:18px}
+ .kapi-cookie-v11-title{font-size:16px}
+ .kapi-cookie-v11-description{font-size:12px}
+ .kapi-cookie-v11-links a{font-size:11px}
+ .kapi-cookie-v11-actions{gap:6px}
+ .kapi-cookie-v11-actions button{font-size:12px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.kapi-cookie-v11,.kapi-cookie-v11 *{animation:none!important;transition:none!important}}

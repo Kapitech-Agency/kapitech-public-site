@@ -1,0 +1,15 @@
+/* Original client brand marks on a quiet editorial field. */
+.client-logos-v7{padding-block:var(--section-space,96px);background:#fff;color:#151719}
+.client-logos-v7 .section-kicker{border-top:1px solid var(--line,#d8dadd)}
+.client-logos-intro{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.75fr);gap:var(--grid-gap,24px);align-items:end;margin:var(--heading-space,42px) 0}
+.client-logos-intro h2{font-size:clamp(43px,5.25vw,87px);font-weight:400;line-height:1.04;letter-spacing:-.058em;margin:0;}
+.client-logos-intro h2>span:last-child{color:#777c81}
+.client-logos-intro p{font-size:clamp(16px,1.3vw,20px);line-height:1.55;color:#60666c;max-width:460px;margin:0 0 5px}
+.client-logo-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #e0e1e2;border-left:1px solid #e0e1e2}
+.client-logo-cell{display:grid;min-width:0;place-items:center;position:relative;min-height:clamp(120px,12vw,185px);padding:clamp(20px,3vw,44px);border-right:1px solid #e0e1e2;border-bottom:1px solid #e0e1e2;overflow:hidden;background:#fff;transition:background-color .3s ease}
+.client-logo-cell:hover{background:#f6f6f5}
+.client-logo-cell img{display:block;width:auto;height:auto;max-width:100%;max-height:58px;object-fit:contain;image-rendering:auto}
+.client-logo-note{margin-top:16px;color:#7b8085}
+@media(max-width:900px){.client-logos-intro{grid-template-columns:1fr;gap:20px}.client-logos-intro p{margin:0}.client-logo-cell{min-height:134px;padding:24px}}
+@media(max-width:650px){.client-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.client-logo-cell{min-height:110px;padding:20px}.client-logo-cell img{max-height:49px}.client-logos-intro h2{font-size:clamp(40px,10vw,64px)}.client-logo-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.client-logo-cell{transition:none}}

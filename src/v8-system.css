@@ -1,0 +1,190 @@
+/* One measurable section rhythm, matched at every breakpoint. The
+   fullscreen hero/sticky portfolios and nested panels are deliberately
+   not forced into a static section-height contract. */
+:root{
+ --section-space:clamp(72px,5.5vw,96px);
+ --heading-space:clamp(28px,2.75vw,44px);
+ --grid-gap:clamp(16px,2vw,28px);
+ --gutter:clamp(24px,4.2vw,80px);
+ --label-row:1.6em;
+}
+main :is(.manifesto,.routes,.expertise-track,.client-logos-v7,.archive-section,.ways-out,.studio-story,.studio-capabilities,.case-gallery,.agency-journey,.agency-leadership,.agency-office,.contact-directory,.industries-v5,.ci-opportunities,.ci-network,.ci-library,.ci-contact-cta,.ci-related,.ci-reading,.ci-disciplines,.ci-culture,.contact-faq-v7,.lv7-reading,.lv7-related,.lv7-contact,.lv7-preferences){
+ padding-block:var(--section-space)!important;
+}
+main :is(.page-intro,.contact-page,.case-title,.ci-hero,.lv7-hero,.ci-detail-hero){
+ padding-block:calc(var(--header) + var(--section-space)) var(--section-space)!important;
+}
+main .ci-hero-grid{padding-block:var(--heading-space) 0}
+main .ci-hero-meta{margin-top:var(--heading-space)}
+main .service-catalog-v7.service-catalog{padding-block:var(--section-space)!important}
+main .studio-evidence{padding-top:0;padding-bottom:var(--section-space)}
+main .service-catalog-v7 .service-detail-panel{padding-bottom:var(--section-space);margin-bottom:var(--heading-space)}
+main .service-catalog-v7 .service-detail-panel:last-child{padding-bottom:0;margin-bottom:0}
+main .agency-office-v7+.ways-out{padding-top:var(--section-space)!important}
+main .agency-office .office-aerial-copy,main .contact-faq-v7 .industry-intro{margin-top:var(--heading-space);margin-bottom:var(--heading-space)}
+main .agency-office-v7 .office-aerial{padding-top:44px}
+main .page-intro .intro-grid{margin-top:var(--heading-space)}
+main .paired-heading{margin-top:var(--heading-space);margin-bottom:var(--heading-space)}
+main :is(.service-heading,.industry-intro,.agency-heading-split,.client-logos-intro){margin-block:var(--heading-space)}
+main .service-heading .paired-heading,main .industry-intro .paired-heading,main .agency-heading-split .paired-heading,main .office-aerial-copy .paired-heading{margin-block:0}
+main .principles{margin-top:var(--section-space)}
+/* Header/footer and other wrapping edges share one gutter token. */
+.wrap,.nav-shell,.footer-v6-shell{padding-inline:var(--gutter);max-width:1720px}
+.footer-v6-shell{padding-top:var(--section-space)}
+@media(max-width:1050px){:root{--section-space:72px;--heading-space:32px;--gutter:24px}}
+@media(max-width:600px){:root{--section-space:56px;--heading-space:26px;--gutter:20px}}
+@media(max-width:900px),(max-height:680px),(prefers-reduced-motion:reduce){
+ main .home-v5 .work-track,main .home-v5 .timeline-track,.home-v5 .work-track,.home-v5 .timeline-track{padding-block:var(--section-space)!important}
+ .home-v5 .work-shell,.home-v5 .timeline-stage{padding-block:0!important}
+}
+@media(min-width:901px) and (min-height:681px) and (prefers-reduced-motion:no-preference){
+ .home-v5 .work-shell{padding-bottom:var(--section-space)}
+}
+/* Label masks have two precisely equal rows. This keeps descenders and
+   accents intact at rest/end states, while the stagger is internal only. */
+.cta-editorial .cta-label-window,.nav-wave-ready .cta-label-window{height:var(--label-row);line-height:var(--label-row);min-width:0;overflow:hidden;position:relative;display:block;flex-shrink:0}
+.cta-editorial .cta-label-original,.nav-wave-ready .cta-label-original{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cta-wave{width:max-content;max-width:none;height:var(--label-row);line-height:var(--label-row);display:flex;white-space:nowrap;flex-shrink:0}
+.cta-char{height:var(--label-row);line-height:var(--label-row);overflow:hidden;display:block;flex:none}
+.cta-char-track{display:block;transform:translateY(0);transition:transform .42s var(--ease-editorial);transition-delay:0ms;will-change:transform}
+.cta-char-track>span{display:grid;place-items:center;font:inherit;line-height:var(--label-row);height:var(--label-row);white-space:pre}
+.cta-editorial:hover .cta-char-track,.cta-editorial:focus-visible .cta-char-track,.nav-wave-ready:hover .cta-char-track,.nav-wave-ready:focus-visible .cta-char-track{transform:translateY(-50%);transition-delay:var(--char-delay)}
+/* Stable nav cells; only active is filled. Hover uses wave + subtle
+   underline, never a second competing selected pill. */
+#primary-nav>a.nav-wave-ready{position:relative;transition:color .24s ease,background .24s ease;justify-content:center}
+#primary-nav>a.nav-wave-ready:not([aria-current=page]):hover,#primary-nav>a.nav-wave-ready:not([aria-current=page]):focus-visible{background:transparent!important;color:#101112}
+.site-header.dark #primary-nav>a.nav-wave-ready:not([aria-current=page]):hover,.site-header.dark #primary-nav>a.nav-wave-ready:not([aria-current=page]):focus-visible{background:transparent!important;color:#fff}
+#primary-nav>a.nav-wave-ready:not([aria-current=page]):hover:after{content:'';position:absolute;display:block!important;height:2px;width:14px;background:currentColor;left:50%;bottom:5px;transform:translateX(-50%);border-radius:999px;opacity:.45}
+#primary-nav>a.nav-wave-ready[aria-current=page]{font-weight:700}
+#primary-nav>a.nav-wave-ready[aria-current=page]:after{content:none!important;display:none!important}
+@media(max-width:1000px){#primary-nav>a.nav-wave-ready{justify-content:flex-start}#primary-nav>a.nav-wave-ready:not([aria-current=page]):hover:after{left:auto;right:12px;bottom:50%;transform:none;width:12px}}
+@media(prefers-reduced-motion:reduce){.nav-wave-ready .cta-char-track,.nav-wave-ready:hover .cta-char-track,.nav-wave-ready:focus-visible .cta-char-track,.cta-editorial .cta-char-track{transition:none!important;transform:none!important}}
+/* Same CTA contrast before, during and after hover on dark footer and
+   aerial content. No invisible glyph on a dark icon circle. */
+.site-footer-v7 .footer-contact-actions .cta-editorial.outline .arrow,.site-footer-v7 .footer-contact-actions .cta-editorial.outline:hover .arrow,.site-footer-v7 .footer-contact-actions .cta-editorial.outline:focus-visible .arrow,
+.office-aerial .cta-editorial.outline .arrow,.office-aerial .cta-editorial.outline:hover .arrow,.office-aerial .cta-editorial.outline:focus-visible .arrow{background:#f4f5f5!important;color:#141719!important}
+.site-footer-v7 .footer-contact-actions .cta-editorial.outline .arrow::before,.site-footer-v7 .footer-contact-actions .cta-editorial.outline:hover .arrow::before,.site-footer-v7 .footer-contact-actions .cta-editorial.outline:focus-visible .arrow::before,
+.office-aerial .cta-editorial.outline .arrow::before,.office-aerial .cta-editorial.outline:hover .arrow::before,.office-aerial .cta-editorial.outline:focus-visible .arrow::before{color:#141719!important}
+.cta-editorial.work-v5-explore{padding-right:6px;gap:15px}
+.cta-editorial.work-v5-explore .cta-label-window{flex:0 0 auto}
+.cta-editorial.work-v5-explore>.cta-fixed-icon{flex:0 0 auto}
+@media(max-width:520px){.cta-editorial.work-v5-explore{padding-left:13px;gap:10px}}
+/* Floating client and official partner marks. Original badge artwork
+   remains unmodified; the extra UI cards/borders are removed. */
+.client-logos-v7 .section-kicker,.client-logo-grid,.client-logo-cell{border:0!important}
+.client-logo-grid{gap:14px var(--grid-gap)}
+.client-logo-cell{background:transparent!important;padding:20px;min-height:clamp(102px,9vw,146px);border-radius:0}
+.client-logo-cell:hover{background:transparent!important}
+.client-logo-cell img{max-height:56px;width:auto}
+.client-logo-note{margin-top:var(--heading-space)}
+.footer-recognition-partner>a,.footer-badges>a{border:0!important;background:transparent!important;border-radius:0;box-shadow:none!important;height:155px;min-height:155px;padding:8px}
+.footer-recognition-partner>a:hover,.footer-badges>a:hover,.footer-recognition-partner>a:focus-visible,.footer-badges>a:focus-visible{border:0!important;background:transparent!important;box-shadow:none!important}
+.footer-recognition-partner>a>img{width:min(144px,100%);height:auto}
+.footer-badges>a>img{max-height:142px;max-width:132px}
+.footer-recognition .section-code{margin-bottom:12px}
+@media(max-width:900px){.footer-recognition-partner>a{height:68px;min-height:68px;justify-content:flex-start;width:158px;padding-left:0}.footer-badges>a{height:132px;min-height:132px}.client-logo-cell{padding:16px;min-height:104px}}
+@media(max-width:520px){.footer-badges>a{height:120px;min-height:120px}.client-logo-grid{gap:4px 12px}.client-logo-cell{min-height:96px;padding:15px}.client-logo-cell img{max-height:48px}}
+/* Compact legal line and a balanced lower identity row instead of
+   unrelated columns with oversized dead space. */
+.site-footer-v7 .footer-v7-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding-top:28px;border-top:1px solid #ffffff26}
+.site-footer-v7 .footer-v7-bottom>.footer-legal{grid-row:1;grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 26px;padding-bottom:22px;border-bottom:1px solid #ffffff1e}
+.site-footer-v7 .footer-legal a{font-size:13px;white-space:nowrap;color:#bcc0c5;text-align:center}
+.site-footer-v7 .footer-copyright-block{grid-row:2;grid-column:1;min-width:0}
+.site-footer-v7 .footer-copyright-block .footer-copyright{max-width:none}
+.site-footer-v7 .footer-copyright-block .footer-preview-note{margin-top:7px}
+.site-footer-v7 .footer-v7-bottom>.footer-up{grid-row:2;grid-column:2;align-self:center;justify-self:end}
+@media(max-width:640px){
+ .site-footer-v7 .footer-v7-bottom{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+ .site-footer-v7 .footer-v7-bottom>.footer-legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;width:100%;justify-items:center}
+ .site-footer-v7 .footer-legal a{white-space:normal;line-height:1.4;font-size:12px}
+ .site-footer-v7 .footer-v7-bottom>.footer-up{align-self:center;justify-self:center}
+}
+/* Header theme changes at section boundaries are atomic so dark-on-dark /
+   white-on-white text never appears during scroll. Internal wave is unaffected. */
+.site-header,.site-header .nav-cta,.site-header .languages,.site-header .languages>button,#primary-nav>a.nav-wave-ready{transition:none!important}
+.site-header.dark .nav-cta{background:#f2f4f5!important;color:#111!important;border-color:#f2f4f5!important}
+.site-header:not(.dark) .nav-cta{background:#151617!important;color:#fff!important;border-color:#151617!important}
+.site-header .nav-cta .arrow{background:var(--red)!important}
+.site-header .nav-cta .arrow::before{color:#fff!important}
+.site-header.dark #primary-nav a.nav-wave-ready{color:#fff}
+.site-header:not(.dark) #primary-nav a.nav-wave-ready{color:#151719}
+.schedule-field-trigger:focus-visible,.schedule-field-trigger[aria-expanded=true],.schedule-field-trigger[aria-invalid=true]{outline:0!important;border-color:#787e83!important;box-shadow:inset 0 0 0 1px #787e83!important}
+.schedule-popover{scrollbar-width:thin;scrollbar-color:#b7bdc1 transparent}
+.schedule-popover::-webkit-scrollbar{width:5px}.schedule-popover::-webkit-scrollbar-thumb{border-radius:999px;background:#b7bdc1}
+@media(max-width:560px){
+ .work-v8-home-parity .work-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px}
+ .work-v8-home-parity .work-top>div{flex:1 1 160px;min-width:0}
+ .work-v8-home-parity .work-top>#all-work{flex:0 0 auto;min-width:max-content}
+}
+.agency-office-v7{background:linear-gradient(180deg,#0b0d10df 0%,#0b0d1091 27%,#0b0d1012 52%,#0b0d1066 82%,var(--paper) 100%),url('/agency/linea-aerial-v8.webp') center 52%/cover no-repeat!important}
+.agency-office-v7 .office-aerial-credit{color:#f1f2f3;text-shadow:0 1px 4px #0008}
+.contact-office .office-aerial-image{object-position:50% 50%}
+.contact-office .office-aerial-overlay{background:linear-gradient(90deg,#0b0d10b8 0%,#0b0d103d 40%,#0b0d100a 80%),linear-gradient(0deg,#0b0d10bd 0%,transparent 40%,transparent 80%,#0b0d1070 100%)}
+
+/* V9: high-contrast dark-surface CTA treatment, including dark cards nested
+   inside white sections. Keep the paired circle and glyph colors stable
+   throughout the surface wipe and label wave. */
+:is(.dark-zone,.ci-capability-current,.ci-network-card,.ci-hero-dark,.site-footer-v7,.office-aerial) .cta-editorial.outline {
+  --cta-wash:#ffffff20;
+  color:#f4f5f5!important;
+  border-color:#ffffff55!important;
+  background:transparent!important;
+}
+:is(.dark-zone,.ci-capability-current,.ci-network-card,.ci-hero-dark,.site-footer-v7,.office-aerial) .cta-editorial.outline:is(:hover,:focus-visible) {
+  color:#fff!important;border-color:#ffffff91!important;background:transparent!important;
+}
+:is(.dark-zone,.ci-capability-current,.ci-network-card,.ci-hero-dark,.site-footer-v7,.office-aerial) .cta-editorial.outline .arrow,
+:is(.dark-zone,.ci-capability-current,.ci-network-card,.ci-hero-dark,.site-footer-v7,.office-aerial) .cta-editorial.outline:is(:hover,:focus-visible) .arrow {
+ background:#f2f3f4!important;color:#111719!important;
+}
+:is(.dark-zone,.ci-capability-current,.ci-network-card,.ci-hero-dark,.site-footer-v7,.office-aerial) .cta-editorial.outline .arrow::before,
+:is(.dark-zone,.ci-capability-current,.ci-network-card,.ci-hero-dark,.site-footer-v7,.office-aerial) .cta-editorial.outline:is(:hover,:focus-visible) .arrow::before {
+ color:#111719!important;
+}
+.ci-network-card .cta-editorial.ci-button:not(.ci-button-dark),
+.ci-network-card .cta-editorial.ci-button:not(.ci-button-dark):is(:hover,:focus-visible){color:#f4f5f5!important;background:transparent!important}
+.ci-network-card .cta-editorial.ci-button .ci-arrow,
+.ci-network-card .cta-editorial.ci-button:is(:hover,:focus-visible) .ci-arrow{background:#f2f3f4!important;color:#111719!important}
+
+/* V10 owner-approved footer hierarchy: legal navigation on the left and
+   back-to-top on the right; copyright centered beneath the shared divider. */
+.site-footer-v7 .footer-v7-bottom{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:20px 24px;padding-top:23px;
+}
+.site-footer-v7 .footer-v7-bottom>.footer-legal{
+ grid-row:1;grid-column:1;justify-content:flex-start;align-items:center;
+ flex-wrap:wrap;gap:12px 26px;padding:0;border-bottom:none;
+}
+.site-footer-v7 .footer-v7-bottom>.footer-up{
+ grid-row:1;grid-column:2;align-self:center;justify-self:end;
+ margin-top:0;
+}
+.site-footer-v7 .footer-v7-bottom>.footer-copyright-block{
+ grid-row:2;grid-column:1/-1;display:flex;flex-direction:column;
+ align-items:center;text-align:center;gap:4px;padding-top:23px;
+ border-top:1px solid #ffffff1e;
+}
+.site-footer-v7 .footer-copyright-block .footer-copyright{max-width:100%;text-align:center;margin:0}
+.site-footer-v7 .footer-copyright-block .footer-preview-note{margin-top:0;text-align:center}
+@media(max-width:640px){
+ .site-footer-v7 .footer-v7-bottom{grid-template-columns:minmax(0,1fr) auto;gap:18px 10px;text-align:left}
+ .site-footer-v7 .footer-v7-bottom>.footer-legal{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;justify-items:start;gap:11px 17px;padding-bottom:0}
+ .site-footer-v7 .footer-legal a{text-align:left}
+ .site-footer-v7 .footer-v7-bottom>.footer-up{align-self:start;justify-self:end}
+ .site-footer-v7 .footer-v7-bottom>.footer-copyright-block{padding-top:22px}
+}
+@media(max-width:520px){
+ .site-footer-v7 .footer-badges{gap:12px 8px}
+ .site-footer-v7 .footer-badges>a{height:132px;min-height:132px;padding:7px}
+ .site-footer-v7 .footer-badges>a>img{max-height:118px;max-width:100%;width:auto;height:auto;object-fit:contain}
+}
+.maintenance-v11{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:clamp(24px,7vw,100px);background:#101214;color:#f2f3f4}.maintenance-v11 h1{font-size:clamp(52px,8vw,110px);letter-spacing:-.05em}
+.site-search-v11{margin:var(--heading-space) 0;max-width:720px}.site-search-v11>label{display:block;color:#575b60;margin-bottom:10px}.site-search-v11>div{display:flex;gap:10px;align-items:center}.site-search-v11 input{flex:1;width:100%;min-width:0;border:1px solid #c6c9cd;border-radius:999px;background:#fff;padding:14px 20px;font-size:16px}.site-search-list{max-width:920px}.site-search-list>a{display:grid;grid-template-columns:100px 1fr auto;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid #cbd0d4}.site-search-list h2{font-size:clamp(22px,3vw,36px);font-weight:400;letter-spacing:-.04em}@media(max-width:600px){.site-search-list>a{grid-template-columns:1fr auto;gap:6px}.site-search-list>a>.section-code{grid-column:1/-1}}
+.case-narrative-v11{padding:var(--section-space) 0;background:var(--paper)}
+.case-narrative-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);margin-top:var(--heading-space)}
+.case-narrative-grid>article{border-top:1px solid #d3d6d8;padding:25px 0}
+.case-narrative-grid h2{font-size:clamp(28px,3.5vw,54px);line-height:1.1;letter-spacing:-.04em;margin:12px 0 16px}
+.case-narrative-grid p,.case-narrative-grid li{font-size:16px;line-height:1.65;color:#545c60;white-space:pre-line}
+.case-narrative-grid dd{font-size:20px;margin:7px 0 15px}
+@media(max-width:720px){.case-narrative-grid{grid-template-columns:1fr}}

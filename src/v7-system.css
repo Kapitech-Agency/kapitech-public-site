@@ -1,0 +1,130 @@
+/* V7 shared Kapitech UI language. Fixed exterior dimensions; movement is
+   expressed through internal typography, color, and centered icon rotation. */
+:root{
+ --type-display:clamp(62px,7.4vw,128px);
+ --type-section:clamp(48px,5.5vw,96px);
+ --type-subsection:clamp(26px,2.7vw,44px);
+ --type-card:clamp(18px,1.7vw,28px);
+ --type-body:clamp(15px,1.2vw,18px);
+ --type-label:11px;
+ --focus-field:#8a9095;
+}
+.service-catalog-v7.service-catalog{padding-top:var(--heading-space)}
+/* Header must not reflow on English/Indonesian toggle. */
+@media(min-width:1001px){
+ .nav-shell{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,1.3vw,22px)}
+ #primary-nav{display:grid;grid-template-columns:repeat(5,clamp(75px,7.25vw,108px));gap:0;justify-content:end;margin:0}
+ #primary-nav>a:not(.mobile-start){min-width:0;justify-content:center;padding-inline:6px;text-align:center;white-space:nowrap}
+ .nav-right{display:flex;gap:12px}
+ .nav-cta.cta-editorial{width:176px;min-width:176px;max-width:176px;gap:12px}
+ .nav-cta .cta-label-window{flex:1}
+}
+@media(max-width:1000px){.nav-shell{display:flex;justify-content:space-between}.nav-right{flex:0 0 auto}}
+/* Real text remains available to screen readers and translations.
+   Each visually masked grapheme rolls with an individual stagger. */
+.cta-editorial .cta-label-window{position:relative;display:block;height:1.42em;line-height:1.42;overflow:hidden}
+.cta-editorial .cta-label-original{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cta-wave{display:flex;width:max-content;max-width:none;line-height:1.42;white-space:nowrap}
+.cta-char{display:block;height:1.42em;line-height:1.42;overflow:hidden}
+.cta-char-track{display:block;transform:translate3d(0,0,0);transition:transform .42s var(--ease-editorial);transition-delay:0ms;will-change:transform}
+.cta-char-track>span{display:block;line-height:1.42;white-space:pre}
+.cta-editorial:hover .cta-char-track,.cta-editorial:focus-visible .cta-char-track{transform:translate3d(0,-50%,0);transition-delay:var(--char-delay)}
+.cta-editorial .cta-icon-glyph{display:inline-grid;place-items:center;transform-origin:50% 50%;transition:rotate .34s var(--ease-editorial);rotate:0deg}
+.cta-editorial .arrow>.cta-icon-glyph{visibility:hidden}
+.cta-editorial .arrow.cta-can-rotate::before{rotate:0deg;transition:rotate .34s var(--ease-editorial),color .25s ease!important}
+.cta-editorial:hover .arrow.cta-can-rotate::before,.cta-editorial:focus-visible .arrow.cta-can-rotate::before{rotate:-45deg}
+.cta-editorial:hover .cta-fixed-icon:not(.arrow).cta-can-rotate>.cta-icon-glyph,.cta-editorial:focus-visible .cta-fixed-icon:not(.arrow).cta-can-rotate>.cta-icon-glyph{rotate:-45deg}
+.cta-editorial .arrow[data-arrow="↓"]::before{rotate:0deg!important;transform:none!important}
+.cta-editorial :is(.cta-fixed-icon,.ci-arrow,.arrow){translate:none!important;transform:none!important}
+.cta-editorial:hover :is(.cta-fixed-icon,.ci-arrow,.arrow){translate:none!important;transform:none!important}
+.cta-editorial .ci-arrow,.cta-editorial .work-v5-explore>span:last-child{transition:background .28s,color .28s}
+.cta-editorial:active{transform:none!important;translate:none!important}
+.cta-editorial:focus-visible{outline:2px solid #777d82;outline-offset:3px}
+.hero-actions>.primary,.hero-actions>.outline{animation:cta-v7-opacity .6s .18s both;translate:none!important}
+.hero-actions>.outline{animation-delay:.32s}
+@keyframes cta-v7-opacity{from{opacity:0}to{opacity:1}}
+/* Outside the internal label wave, no interactive frame or ornament shifts. */
+:is(button,a.primary,a.outline,a.way-card,.ci-button,.service-card,.archive-row,.archive-card,.ci-feature,.ci-article-card,.ci-mail,.contact-channel):hover{translate:none!important;transform:none!important}
+:is(.way-card,.ci-feature,.ci-article-card,.ci-mail,.archive-row,.archive-card,.work-v5-index-link,.work-v5-project-link,.contact-channel):hover :is(.round,.ci-arrow,.archive-arrow,.work-v5-tab-arrow){translate:none!important}
+.way-card .round,.way-card:hover .round{transform:none!important;translate:none!important}
+.way-card .way-arrow-glyph{display:block;transform-origin:50% 50%;transition:rotate .34s var(--ease-editorial);rotate:0deg}
+.way-card:hover .way-arrow-glyph,.way-card:focus-visible .way-arrow-glyph{rotate:-45deg;transform:none!important}
+.work-v7-ways .way-card:hover .round>.way-arrow-glyph{transform:none!important;rotate:-45deg}
+.ci-feature:hover .ci-arrow,.ci-article-card:hover .ci-arrow,.ci-mail:hover .ci-arrow{transform:none!important;translate:none!important}
+.work-v5-index-link:hover span,.work-v5-project-link:hover span,.work-v5-archive .archive-row:hover .archive-arrow{translate:none!important}
+:where(input:not([type="checkbox"]):not([type="radio"]),textarea,select):focus,:where(input:not([type="checkbox"]):not([type="radio"]),textarea,select):focus-visible{
+ outline:none!important;outline-offset:0!important;border-color:var(--focus-field)!important;box-shadow:inset 0 0 0 1px var(--focus-field)!important;
+}
+.form-label :is(input,textarea,select):focus-visible{outline:none!important;box-shadow:inset 0 0 0 1px var(--focus-field)!important}
+:where(.start-option,.option-choice,.contact-option) input:focus-visible + span{outline:none!important;box-shadow:inset 0 0 0 1px var(--focus-field)!important}
+@media(prefers-reduced-motion:reduce){
+ .cta-char-track,.cta-editorial:hover .cta-char-track,.cta-editorial:focus-visible .cta-char-track{transform:none!important;transition:none!important}
+ .cta-editorial .cta-icon-glyph,.cta-editorial .arrow::before,.way-card .way-arrow-glyph{rotate:0deg!important;transition:none!important}
+}
+/* The client supplied these official recognitions. Static badge assets
+   don't embed third-party trackers; each is linked to its official page. */
+.site-footer-v7 .footer-contact-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.site-footer-v7 .footer-contact-actions .outline{color:#f2f3f4!important;border-color:#ffffff3b!important;min-height:44px;padding-left:13px;gap:8px;font-size:12px;--cta-wash:#ffffff20}
+.site-footer-v7 .footer-contact-actions .outline:hover,.site-footer-v7 .footer-contact-actions .outline:focus-visible{background:#101112!important;color:white!important;border-color:#ffffff70!important;text-decoration:none}
+.site-footer-v7 .footer-contact-actions .arrow{width:30px;height:30px;background:#f2f3f4!important}
+.site-footer-v7 .footer-contact-actions .arrow::before,.site-footer-v7 .footer-contact-actions .outline:hover .arrow::before{color:#151719!important}
+.footer-recognition{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(0,2.2fr);gap:var(--grid-gap);align-items:start;border-top:1px solid #ffffff25;padding:var(--heading-space) 0}
+.footer-recognition .section-code{color:#aeb4bb;font-size:11px;display:block;margin-bottom:18px}
+.footer-recognition-partner>a{display:inline-flex;width:144px;max-width:100%;min-height:54px;align-items:center}
+.footer-recognition-partner img{display:block;width:144px;height:auto;object-fit:contain}
+.footer-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:center;max-width:650px}
+.footer-badges>a{display:flex;align-items:center;justify-content:center;border:1px solid #ffffff26;border-radius:15px;padding:15px;background:#ffffff06;min-height:132px;transition:background .3s,border-color .3s}
+.footer-badges>a:hover,.footer-badges>a:focus-visible{background:#ffffff10;border-color:#ffffff67}
+.footer-badges img{width:100%;height:auto;max-height:142px;max-width:135px;object-fit:contain}
+.footer-v7-bottom{display:grid;grid-template-columns:minmax(220px,1fr) minmax(300px,1.25fr) auto;gap:28px;align-items:start;border-top:1px solid #ffffff27;padding-top:26px}
+.footer-copyright-block .footer-copyright{font-size:13px;line-height:1.6;color:#c5c9ce;max-width:410px}
+.site-footer-v7 .footer-legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:0;align-items:start;justify-items:start}
+.site-footer-v7 .footer-legal a{line-height:1.4;font-size:12px;color:#afb5bb;white-space:normal}
+.site-footer-v7 .footer-legal a:hover,.site-footer-v7 .footer-legal a:focus-visible{text-decoration:underline;color:#fff}
+.footer-copyright-block .footer-preview-note{margin-top:11px}
+.site-footer-v7 .footer-up{align-self:start;justify-self:end}
+@media(max-width:1050px){.footer-v7-bottom{grid-template-columns:1fr 1fr;gap:22px}.site-footer-v7 .footer-up{grid-column:1/-1;justify-self:start}}
+@media(max-width:600px){.footer-recognition{grid-template-columns:1fr;gap:26px}.footer-badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.footer-badges>a{padding:12px;min-height:108px}.footer-badges img{max-width:115px;max-height:126px}.footer-v7-bottom{grid-template-columns:1fr;gap:22px}.site-footer-v7 .footer-legal{gap:12px 16px}}
+.page-title,.ci-root .ci-hero .page-title{font-size:var(--type-display)}
+.paired-heading{font-size:var(--type-section)}
+.client-logos-intro h2{font-size:var(--type-section)}
+.service-catalog-v7 .capability-index-title h2{font-size:var(--type-card)}
+.capability-specs .section-code,.footer-recognition .section-code{font-size:var(--type-label)}
+@media(max-width:900px){:root{--type-display:clamp(48px,9.6vw,78px);--type-section:clamp(38px,7.5vw,66px);--type-subsection:clamp(26px,5.2vw,40px);--type-card:clamp(19px,4.5vw,26px)}}
+/* Matched award tile rhythm and full-width official partner display. */
+.footer-recognition{grid-template-columns:minmax(145px,1fr) minmax(0,4fr);gap:var(--grid-gap)}
+.footer-badges{max-width:none}
+.footer-recognition-partner>a{width:100%;min-height:160px;height:160px;border:1px solid #ffffff26;border-radius:15px;padding:15px;display:flex;align-items:center;justify-content:center;background:#ffffff06}
+.footer-badges>a{height:160px;min-height:160px}
+.footer-recognition-partner>a:hover,.footer-recognition-partner>a:focus-visible{background:#ffffff10;border-color:#ffffff67}
+@media(max-width:900px){.footer-recognition{grid-template-columns:1fr}.footer-recognition-partner>a{width:184px;height:84px;min-height:84px}}
+@media(max-width:600px){.footer-badges>a{height:137px;min-height:137px}}
+/* Work dropdown: custom surface, generous control padding and a stable
+   arrow. Options are neutral until hover/selected, not a pile of pills. */
+@media(min-width:901px){.work-v7-select{min-width:226px;max-width:290px}}
+.work-v7-select #work-v7-options{padding:7px;border-radius:18px}
+.work-v7-select #work-v7-options button{background:transparent;border:1px solid transparent;border-radius:11px;padding:10px 13px}
+.work-v7-select #work-v7-options button:hover,.work-v7-select #work-v7-options button:focus-visible{background:#f0f2f3;border-color:#e2e5e8}
+.work-v7-select #work-v7-options button[aria-selected=true]{background:#e9ebed;border-color:#e3e5e7}
+.work-v7-select #work-v5-industry-select{padding-inline:17px 19px}
+.work-v7-select .work-v7-chevron{transform:rotate(45deg);position:relative;top:-2px}
+.work-v7-select button[aria-expanded=true] .work-v7-chevron{rotate:180deg}
+@media(max-width:520px){.work-v7-select{min-width:152px;max-width:min(230px,65vw)}}
+/* Commissioned static mapped neighborhood, full-width Agency background.
+   Contact keeps its contained map plate. Lower edge fades into paper. */
+.agency-office-v7{background:linear-gradient(180deg,#0e1216ed 0%,#0e1216bc 26%,#0e121629 58%,#0e12169e 85%,var(--paper) 100%),url('/agency/linea-aerial-v8.webp') center 54%/cover no-repeat!important;color:#f5f5f5;position:relative;padding-bottom:var(--section-space)!important}
+.agency-office-v7 .section-kicker{color:#c2c7ca}
+.agency-office-v7 .office-aerial-copy p{color:#c8cdd1}
+.agency-office-v7 .office-aerial-copy .paired-heading span+span{color:#a6adb3}
+.agency-office-v7 .office-aerial{background:none;isolation:auto;min-height:455px;aspect-ratio:auto;border-radius:0;overflow:visible;padding:0 0 53px}
+.agency-office-v7 .office-aerial-image,.agency-office-v7 .office-aerial-overlay{visibility:hidden}
+.agency-office-v7 .office-aerial:after{display:none}
+.agency-office-v7 .office-aerial-top{top:0;left:0;right:0}
+.agency-office-v7 .office-aerial-credit{left:0;right:0;bottom:7px;max-width:780px;color:#f5f5f5}
+.agency-office-v7+.ways-out{padding-top:var(--section-space)}
+.office-aerial .agency-office-card .cta-editorial.outline{--cta-wash:#fff2;color:#fff!important}
+.office-aerial .agency-office-card .cta-editorial.outline:hover{color:#fff!important;background:#1012148c!important}
+.contact-faq-v7{padding-block:var(--section-space)}
+@media(max-width:560px){.agency-office-v7 .office-aerial{min-height:505px;padding-bottom:92px}.agency-office-v7 .office-aerial-top{left:0;right:0;gap:12px}.agency-office-v7 .office-aerial-credit{bottom:12px}}
+.agency-office-v7 .office-aerial{padding-top:44px;min-height:500px}
+@media(max-width:560px){.agency-office-v7 .office-aerial{padding-top:43px;min-height:545px}}

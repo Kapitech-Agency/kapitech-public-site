@@ -1,0 +1,454 @@
+[
+  {
+    "id": "seed_insight_mvp_vs_prototype_vs_poc_en",
+    "contentGroupId": "seed_insight_group_mvp_vs_prototype_vs_poc",
+    "language": "en",
+    "title": "MVP vs Prototype vs Proof of Concept: Which One Should Your Business Choose?",
+    "slug": "mvp-vs-prototype-vs-proof-of-concept-guide",
+    "excerpt": "Prototype, MVP, and Proof of Concept reduce different kinds of uncertainty. Learn what each validates, what it cannot prove, how to compare them, and how to choose the smallest credible experiment for your biggest product risk.",
+    "coverImage": "/insights/mvp-vs-prototype-vs-proof-of-concept/hero-en.svg",
+    "status": "published",
+    "publishedAt": "2026-10-05T11:28:10.524Z",
+    "updatedAt": "2026-10-06T05:53:07.734Z",
+    "seoTitle": "MVP vs Prototype vs PoC: Which Should Your Business Choose? | Kapitech",
+    "seoDescription": "Compare MVP, Prototype, and Proof of Concept, what each validates, and how to choose the smallest test for your biggest product risk.",
+    "ogImage": "/insights/mvp-vs-prototype-vs-proof-of-concept/hero-en.svg",
+    "canonicalUrl": "https://kapitech.id/insights/mvp-vs-prototype-vs-proof-of-concept-guide",
+    "alternateLanguages": [
+      {
+        "language": "en",
+        "slug": "mvp-vs-prototype-vs-proof-of-concept-guide"
+      },
+      {
+        "language": "id",
+        "slug": "mvp-vs-prototype-vs-proof-of-concept"
+      }
+    ],
+    "categoryId": "seed_category_product_technology",
+    "category": {
+      "id": "seed_category_product_technology",
+      "slug": "product-technology",
+      "name": {
+        "en": "Product & Technology",
+        "id": "Product & Technology"
+      },
+      "displayName": "Product & Technology",
+      "description": {
+        "en": "Practical perspectives on product, technology, and digital delivery from Kapitech Agency.",
+        "id": "Perspektif praktis tentang product, technology, dan digital delivery dari Kapitech Agency."
+      },
+      "seoTitle": {
+        "en": "Product & Technology Insights | Kapitech",
+        "id": "Product & Technology Insights | Kapitech"
+      },
+      "seoDescription": {
+        "en": "Practical insights on digital products, technology, validation, and delivery.",
+        "id": "Wawasan praktis tentang produk digital, teknologi, validasi, dan delivery."
+      },
+      "createdAt": "2026-10-05T11:28:10.524Z",
+      "updatedAt": "2026-10-05T11:28:10.524Z"
+    },
+    "author": {
+      "source": "editorial-bootstrap",
+      "localized": {
+        "bio": {
+          "en": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+          "id": "Perspektif redaksi Kapitech Agency tentang desain, teknologi, produk digital, dan pengembangan digital."
+        },
+        "name": {
+          "en": "Kapitech Editorial Team",
+          "id": "Tim Editorial Kapitech"
+        },
+        "role": {
+          "en": "Editorial",
+          "id": "Redaksi"
+        }
+      },
+      "organization": "Kapitech Agency",
+      "id": "seed_author_kapitech_editorial_team",
+      "slug": "kapitech-editorial-team",
+      "name": "Kapitech Editorial Team",
+      "role": "Editorial",
+      "bio": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+      "avatar": "",
+      "createdAt": "2026-10-05T11:19:58.880Z",
+      "updatedAt": "2026-10-05T11:19:58.880Z"
+    },
+    "readingTime": 15,
+    "isFeatured": true
+  },
+  {
+    "id": "seed_insight_technical_seo_audit_guide",
+    "contentGroupId": "seed_insight_group_how_much_does_a_website_cost_in_indonesia_a_practi",
+    "language": "en",
+    "title": "How Much Does a Website Cost in Indonesia? A Practical 2026 Budget Guide",
+    "slug": "website-cost-indonesia-guide",
+    "excerpt": "A practical guide to website costs in Indonesia: what drives the budget, how to compare quotes, what should be included, and how to avoid under-scoped projects.",
+    "coverImage": "/insights/website-cost-indonesia/hero.svg",
+    "status": "published",
+    "publishedAt": "2026-10-09T10:11:29.591Z",
+    "updatedAt": "2026-10-09T10:11:29.591Z",
+    "seoTitle": "Website Cost in Indonesia 2026: A Practical Budget Guide | Kapitech",
+    "seoDescription": "A practical guide to website costs in Indonesia: what drives the budget, how to compare quotes, what should be included, and how to avoid under-scoped projects.",
+    "ogImage": "/insights/website-cost-indonesia/hero.svg",
+    "canonicalUrl": "https://kapitech.id/insights/website-cost-indonesia-guide",
+    "alternateLanguages": [
+      {
+        "language": "en",
+        "slug": "website-cost-indonesia-guide"
+      }
+    ],
+    "categoryId": "seed_category_product_technology",
+    "category": {
+      "id": "seed_category_product_technology",
+      "slug": "product-technology",
+      "name": {
+        "en": "Product & Technology",
+        "id": "Product & Technology"
+      },
+      "displayName": "Product & Technology",
+      "description": {
+        "en": "Practical perspectives on product, technology, and digital delivery from Kapitech Agency.",
+        "id": "Perspektif praktis tentang product, technology, dan digital delivery dari Kapitech Agency."
+      },
+      "seoTitle": {
+        "en": "Product & Technology Insights | Kapitech",
+        "id": "Product & Technology Insights | Kapitech"
+      },
+      "seoDescription": {
+        "en": "Practical insights on digital products, technology, validation, and delivery.",
+        "id": "Wawasan praktis tentang produk digital, teknologi, validasi, dan delivery."
+      },
+      "createdAt": "2026-10-05T11:28:10.524Z",
+      "updatedAt": "2026-10-05T11:28:10.524Z"
+    },
+    "author": {
+      "source": "editorial-bootstrap",
+      "localized": {
+        "bio": {
+          "en": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+          "id": "Perspektif redaksi Kapitech Agency tentang desain, teknologi, produk digital, dan pengembangan digital."
+        },
+        "name": {
+          "en": "Kapitech Editorial Team",
+          "id": "Tim Editorial Kapitech"
+        },
+        "role": {
+          "en": "Editorial",
+          "id": "Redaksi"
+        }
+      },
+      "organization": "Kapitech Agency",
+      "id": "seed_author_kapitech_editorial_team",
+      "slug": "kapitech-editorial-team",
+      "name": "Kapitech Editorial Team",
+      "role": "Editorial",
+      "bio": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+      "avatar": "",
+      "createdAt": "2026-10-05T11:19:58.880Z",
+      "updatedAt": "2026-10-05T11:19:58.880Z"
+    },
+    "readingTime": 16,
+    "isFeatured": false
+  },
+  {
+    "id": "seed_insight_core_web_vitals_explained",
+    "contentGroupId": "seed_insight_group_wordpress_vs_custom_website_which_is_right_for_you",
+    "language": "en",
+    "title": "WordPress vs Custom Website: Which Is Right for Your Business?",
+    "slug": "wordpress-vs-custom-website",
+    "excerpt": "Compare WordPress and custom website development by content needs, integrations, ownership, performance, security, budget, and long-term change.",
+    "coverImage": "/insights/wordpress-vs-custom-website/hero.svg",
+    "status": "published",
+    "publishedAt": "2026-10-09T10:11:29.591Z",
+    "updatedAt": "2026-10-09T10:11:29.591Z",
+    "seoTitle": "WordPress vs Custom Website: Which Is Right for Your Business? | Kapitech",
+    "seoDescription": "Compare WordPress and custom website development by content needs, integrations, ownership, performance, security, budget, and long-term change.",
+    "ogImage": "/insights/wordpress-vs-custom-website/hero.svg",
+    "canonicalUrl": "https://kapitech.id/insights/wordpress-vs-custom-website",
+    "alternateLanguages": [
+      {
+        "language": "en",
+        "slug": "wordpress-vs-custom-website"
+      }
+    ],
+    "categoryId": "seed_category_product_technology",
+    "category": {
+      "id": "seed_category_product_technology",
+      "slug": "product-technology",
+      "name": {
+        "en": "Product & Technology",
+        "id": "Product & Technology"
+      },
+      "displayName": "Product & Technology",
+      "description": {
+        "en": "Practical perspectives on product, technology, and digital delivery from Kapitech Agency.",
+        "id": "Perspektif praktis tentang product, technology, dan digital delivery dari Kapitech Agency."
+      },
+      "seoTitle": {
+        "en": "Product & Technology Insights | Kapitech",
+        "id": "Product & Technology Insights | Kapitech"
+      },
+      "seoDescription": {
+        "en": "Practical insights on digital products, technology, validation, and delivery.",
+        "id": "Wawasan praktis tentang produk digital, teknologi, validasi, dan delivery."
+      },
+      "createdAt": "2026-10-05T11:28:10.524Z",
+      "updatedAt": "2026-10-05T11:28:10.524Z"
+    },
+    "author": {
+      "source": "editorial-bootstrap",
+      "localized": {
+        "bio": {
+          "en": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+          "id": "Perspektif redaksi Kapitech Agency tentang desain, teknologi, produk digital, dan pengembangan digital."
+        },
+        "name": {
+          "en": "Kapitech Editorial Team",
+          "id": "Tim Editorial Kapitech"
+        },
+        "role": {
+          "en": "Editorial",
+          "id": "Redaksi"
+        }
+      },
+      "organization": "Kapitech Agency",
+      "id": "seed_author_kapitech_editorial_team",
+      "slug": "kapitech-editorial-team",
+      "name": "Kapitech Editorial Team",
+      "role": "Editorial",
+      "bio": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+      "avatar": "",
+      "createdAt": "2026-10-05T11:19:58.880Z",
+      "updatedAt": "2026-10-05T11:19:58.880Z"
+    },
+    "readingTime": 16,
+    "isFeatured": false
+  },
+  {
+    "id": "seed_insight_structured_data_for_seo_guide",
+    "contentGroupId": "seed_insight_group_corporate_website_vs_landing_page_which_does_your_",
+    "language": "en",
+    "title": "Corporate Website vs Landing Page: Which Does Your Business Need?",
+    "slug": "corporate-website-vs-landing-page",
+    "excerpt": "Learn the practical difference between a corporate website and a landing page, when to use each, and how to choose based on audience, traffic, conversion, and content needs.",
+    "coverImage": "/insights/corporate-website-vs-landing-page/hero.svg",
+    "status": "published",
+    "publishedAt": "2026-10-09T10:11:29.591Z",
+    "updatedAt": "2026-10-09T10:11:29.591Z",
+    "seoTitle": "Corporate Website vs Landing Page: Which Does Your Business Need? | Kapitech",
+    "seoDescription": "Learn the practical difference between a corporate website and a landing page, when to use each, and how to choose based on audience, traffic, conversion, and content needs.",
+    "ogImage": "/insights/corporate-website-vs-landing-page/hero.svg",
+    "canonicalUrl": "https://kapitech.id/insights/corporate-website-vs-landing-page",
+    "alternateLanguages": [
+      {
+        "language": "en",
+        "slug": "corporate-website-vs-landing-page"
+      }
+    ],
+    "categoryId": "seed_category_product_technology",
+    "category": {
+      "id": "seed_category_product_technology",
+      "slug": "product-technology",
+      "name": {
+        "en": "Product & Technology",
+        "id": "Product & Technology"
+      },
+      "displayName": "Product & Technology",
+      "description": {
+        "en": "Practical perspectives on product, technology, and digital delivery from Kapitech Agency.",
+        "id": "Perspektif praktis tentang product, technology, dan digital delivery dari Kapitech Agency."
+      },
+      "seoTitle": {
+        "en": "Product & Technology Insights | Kapitech",
+        "id": "Product & Technology Insights | Kapitech"
+      },
+      "seoDescription": {
+        "en": "Practical insights on digital products, technology, validation, and delivery.",
+        "id": "Wawasan praktis tentang produk digital, teknologi, validasi, dan delivery."
+      },
+      "createdAt": "2026-10-05T11:28:10.524Z",
+      "updatedAt": "2026-10-05T11:28:10.524Z"
+    },
+    "author": {
+      "source": "editorial-bootstrap",
+      "localized": {
+        "bio": {
+          "en": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+          "id": "Perspektif redaksi Kapitech Agency tentang desain, teknologi, produk digital, dan pengembangan digital."
+        },
+        "name": {
+          "en": "Kapitech Editorial Team",
+          "id": "Tim Editorial Kapitech"
+        },
+        "role": {
+          "en": "Editorial",
+          "id": "Redaksi"
+        }
+      },
+      "organization": "Kapitech Agency",
+      "id": "seed_author_kapitech_editorial_team",
+      "slug": "kapitech-editorial-team",
+      "name": "Kapitech Editorial Team",
+      "role": "Editorial",
+      "bio": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+      "avatar": "",
+      "createdAt": "2026-10-05T11:19:58.880Z",
+      "updatedAt": "2026-10-05T11:19:58.880Z"
+    },
+    "readingTime": 16,
+    "isFeatured": false
+  },
+  {
+    "id": "seed_insight_helpful_seo_content_framework",
+    "contentGroupId": "seed_insight_group_how_to_choose_a_web_development_agency_in_indonesi",
+    "language": "en",
+    "title": "How to Choose a Web Development Agency in Indonesia: A Practical Checklist",
+    "slug": "choose-web-development-agency-indonesia",
+    "excerpt": "A practical checklist for choosing a web development agency in Indonesia, covering portfolio evidence, process, scope, technology, ownership, QA, security, and support.",
+    "coverImage": "/insights/choose-web-development-agency-indonesia/hero.svg",
+    "status": "published",
+    "publishedAt": "2026-10-09T10:11:29.591Z",
+    "updatedAt": "2026-10-09T10:11:29.591Z",
+    "seoTitle": "How to Choose a Web Development Agency in Indonesia | Kapitech",
+    "seoDescription": "A practical checklist for choosing a web development agency in Indonesia, covering portfolio evidence, process, scope, technology, ownership, QA, security, and support.",
+    "ogImage": "/insights/choose-web-development-agency-indonesia/hero.svg",
+    "canonicalUrl": "https://kapitech.id/insights/choose-web-development-agency-indonesia",
+    "alternateLanguages": [
+      {
+        "language": "en",
+        "slug": "choose-web-development-agency-indonesia"
+      }
+    ],
+    "categoryId": "seed_category_product_technology",
+    "category": {
+      "id": "seed_category_product_technology",
+      "slug": "product-technology",
+      "name": {
+        "en": "Product & Technology",
+        "id": "Product & Technology"
+      },
+      "displayName": "Product & Technology",
+      "description": {
+        "en": "Practical perspectives on product, technology, and digital delivery from Kapitech Agency.",
+        "id": "Perspektif praktis tentang product, technology, dan digital delivery dari Kapitech Agency."
+      },
+      "seoTitle": {
+        "en": "Product & Technology Insights | Kapitech",
+        "id": "Product & Technology Insights | Kapitech"
+      },
+      "seoDescription": {
+        "en": "Practical insights on digital products, technology, validation, and delivery.",
+        "id": "Wawasan praktis tentang produk digital, teknologi, validasi, dan delivery."
+      },
+      "createdAt": "2026-10-05T11:28:10.524Z",
+      "updatedAt": "2026-10-05T11:28:10.524Z"
+    },
+    "author": {
+      "source": "editorial-bootstrap",
+      "localized": {
+        "bio": {
+          "en": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+          "id": "Perspektif redaksi Kapitech Agency tentang desain, teknologi, produk digital, dan pengembangan digital."
+        },
+        "name": {
+          "en": "Kapitech Editorial Team",
+          "id": "Tim Editorial Kapitech"
+        },
+        "role": {
+          "en": "Editorial",
+          "id": "Redaksi"
+        }
+      },
+      "organization": "Kapitech Agency",
+      "id": "seed_author_kapitech_editorial_team",
+      "slug": "kapitech-editorial-team",
+      "name": "Kapitech Editorial Team",
+      "role": "Editorial",
+      "bio": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+      "avatar": "",
+      "createdAt": "2026-10-05T11:19:58.880Z",
+      "updatedAt": "2026-10-05T11:19:58.880Z"
+    },
+    "readingTime": 16,
+    "isFeatured": false
+  },
+  {
+    "id": "seed_insight_mvp_vs_prototype_vs_poc_id",
+    "contentGroupId": "seed_insight_group_mvp_vs_prototype_vs_poc",
+    "language": "id",
+    "title": "MVP vs Prototype vs Proof of Concept: Mana yang Tepat untuk Bisnis Anda?",
+    "slug": "mvp-vs-prototype-vs-proof-of-concept",
+    "excerpt": "Prototype, MVP, dan Proof of Concept mengurangi jenis ketidakpastian yang berbeda. Pahami fungsi masing-masing, perbedaannya, contoh penggunaannya, dan cara memilih eksperimen yang paling tepat sebelum menghabiskan lebih banyak waktu dan anggaran.",
+    "coverImage": "/insights/mvp-vs-prototype-vs-proof-of-concept/hero.svg",
+    "status": "published",
+    "publishedAt": "2026-10-05T11:28:10.524Z",
+    "updatedAt": "2026-10-06T07:36:03.269Z",
+    "seoTitle": "MVP vs Prototype vs PoC: Mana yang Tepat untuk Bisnis Anda? | Kapitech",
+    "seoDescription": "Pahami perbedaan MVP, Prototype, dan Proof of Concept, risiko yang diuji, dan cara memilih pendekatan validasi yang tepat untuk produk digital.",
+    "ogImage": "/insights/mvp-vs-prototype-vs-proof-of-concept/hero.svg",
+    "canonicalUrl": "https://kapitech.id/insights/mvp-vs-prototype-vs-proof-of-concept",
+    "alternateLanguages": [
+      {
+        "language": "id",
+        "slug": "mvp-vs-prototype-vs-proof-of-concept"
+      },
+      {
+        "language": "en",
+        "slug": "mvp-vs-prototype-vs-proof-of-concept-guide"
+      }
+    ],
+    "categoryId": "seed_category_product_technology",
+    "category": {
+      "id": "seed_category_product_technology",
+      "slug": "product-technology",
+      "name": {
+        "en": "Product & Technology",
+        "id": "Product & Technology"
+      },
+      "displayName": "Product & Technology",
+      "description": {
+        "en": "Practical perspectives on product, technology, and digital delivery from Kapitech Agency.",
+        "id": "Perspektif praktis tentang product, technology, dan digital delivery dari Kapitech Agency."
+      },
+      "seoTitle": {
+        "en": "Product & Technology Insights | Kapitech",
+        "id": "Product & Technology Insights | Kapitech"
+      },
+      "seoDescription": {
+        "en": "Practical insights on digital products, technology, validation, and delivery.",
+        "id": "Wawasan praktis tentang produk digital, teknologi, validasi, dan delivery."
+      },
+      "createdAt": "2026-10-05T11:28:10.524Z",
+      "updatedAt": "2026-10-05T11:28:10.524Z"
+    },
+    "author": {
+      "source": "editorial-bootstrap",
+      "localized": {
+        "bio": {
+          "en": "Editorial perspectives from Kapitech Agency on design, technology, digital products, and delivery.",
+          "id": "Perspektif redaksi Kapitech Agency tentang desain, teknologi, produk digital, dan pengembangan digital."
+        },
+        "name": {
+          "en": "Kapitech Editorial Team",
+          "id": "Tim Editorial Kapitech"
+        },
+        "role": {
+          "en": "Editorial",
+          "id": "Redaksi"
+        }
+      },
+      "organization": "Kapitech Agency",
+      "id": "seed_author_kapitech_editorial_team",
+      "slug": "kapitech-editorial-team",
+      "name": "Tim Editorial Kapitech",
+      "role": "Redaksi",
+      "bio": "Perspektif redaksi Kapitech Agency tentang desain, teknologi, produk digital, dan pengembangan digital.",
+      "avatar": "",
+      "createdAt": "2026-10-05T11:19:58.880Z",
+      "updatedAt": "2026-10-05T11:19:58.880Z"
+    },
+    "readingTime": 15,
+    "isFeatured": true
+  }
+]

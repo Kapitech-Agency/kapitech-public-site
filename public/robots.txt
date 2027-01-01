@@ -1,14 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /
 
-# Disallow internal build artifacts
-Disallow: /api/
-Disallow: /admin/
-Disallow: /ams
-Disallow: /inbox
-
-# Keep admin, integration, and internal application paths out of search.
-# Public pages and their assets remain crawlable.
-
-# Sitemap location
-Sitemap: https://kapitech.id/sitemap.xml
+# Private/staging default. The production build explicitly replaces dist/robots.txt.
